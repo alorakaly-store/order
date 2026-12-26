@@ -539,8 +539,30 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
   18%,62%{box-shadow:0 0 0 4px rgba(231,84,150,.55),0 18px 44px rgba(124,92,214,.28);
     background:rgba(255,255,255,.72)}
 }
+/* subbagian guide: report garansi & request OTP */
+.guide-subhead{font-family:Fredoka,sans-serif;font-size:21px;margin:22px 0 4px;color:var(--ink)}
+.guide-help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:12px}
+.guide-help .infocard{display:flex;flex-direction:column}
+.guide-help .infocard.claim-card{background:linear-gradient(160deg,#fff7e0,var(--card) 55%);border-color:#f2d492}
+.guide-help .infocard.otp-card{background:linear-gradient(160deg,#f1eaff,var(--card) 55%);border-color:#cdbcf7}
+.guide-steps{margin:0 0 10px;padding-left:20px}
+.guide-steps li{margin:0 0 7px}
+.guide-safe{margin-top:auto;background:rgba(255,255,255,.75);border:2px dashed var(--line);
+  border-radius:14px;padding:10px 12px;font-size:14px}
+.btn-guide-jump{width:100%;margin-top:12px;color:#fff}
+.btn-guide-jump.claim{background:linear-gradient(90deg,#e75496,#ff9a7a)}
+.btn-guide-jump.otp{background:linear-gradient(90deg,#7c5cd6,#1d9db8)}
+.btn-guide-jump:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.form-anchor{scroll-margin-top:86px}
+.form-anchor:focus{outline:none}
+.form-anchor.target-flash{animation:formFlash 2.4s ease both}
+@keyframes formFlash{
+  0%,100%{box-shadow:0 0 0 0 rgba(231,84,150,0)}
+  18%,62%{box-shadow:0 0 0 4px rgba(231,84,150,.55),0 18px 44px rgba(124,92,214,.3)}
+}
 @media(prefers-reduced-motion:reduce){
   .guide-sec.guide-flash{animation:none;box-shadow:0 0 0 4px rgba(231,84,150,.55)}
+  .form-anchor.target-flash{animation:none;box-shadow:0 0 0 4px rgba(231,84,150,.55)}
   .btn-guide:hover{transform:none}
 }
 
@@ -623,12 +645,39 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
 
   <section class="guide-sec" id="guide" tabindex="-1" aria-labelledby="guideTitle">
   <h2 class="sec" id="guideTitle">🍓 Guide / Cara Order ✿</h2>
-  <p class="secsub">🍓 ‥ cara order ── pilih app/tools → isi form → checkout &amp; bayar → akun siap dipakai. Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly perlu OTP dari awal login; Alight Motion &amp; Canva perlu email buyer; Unlock Document perlu janjian sama admin.</p>
+  <p class="secsub">🍓 ‥ cara order ── pilih app/tools → isi form → checkout &amp; bayar → akun siap dipakai. Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly perlu OTP dari awal login; Alight Motion &amp; Canva perlu email buyer; Unlock Document perlu janjian sama admin. Di bawah juga ada panduan <b>report/claim garansi</b> &amp; <b>request OTP</b> yaa.</p>
   <div class="info">
     <div class="infocard"><h3>1. Pilih app/tools 🛍️</h3><p>Pilih app/tools &amp; plan-nya di katalog. Reseller masuk pakai kode akses buat lihat harga reseller, buyer bisa tanya admin di live chat.</p></div>
     <div class="infocard"><h3>2. Isi form &amp; checkout 💬</h3><p>Isi form, checkout &amp; bayar. Format order otomatis dibuat — tinggal kirim ke WA admin / live chat. Kalau ada Alight Motion atau Canva, kolom <b>email buyer wajib diisi</b> di keranjang (atau kirim lewat live chat). Web order ini mostly akun seller, jadi plan yang dipremiumkan dari akun seller diproses manual — tunggu konfirmasi admin dulu yaa.</p>
       <div class="paychips"><span>QRIS</span><span>DANA</span><span>OVO</span><span>GoPay</span><span>ShopeePay</span><span>Bank</span></div></div>
     <div class="infocard"><h3>3. Akun siap dipakai ⚡</h3><p>Setelah pembayaran terkonfirmasi, akun siap dipakai. Yang bertanda ⚡ Instant akunnya langsung dikasih. Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly perlu OTP dari awal login — standby yaa, bisa request OTP di bawah. Alight Motion akunnya dikirim ke email buyer, Canva di-invite ke email buyer, Unlock Document dijanjikan dulu sama admin sambil kirim dokumennya.</p></div>
+  </div>
+
+  <h3 class="guide-subhead">Kalau ada kendala, ke sini yaa ✿</h3>
+  <p class="secsub">Akun bermasalah atau butuh OTP? Ikuti panduan di bawah ini, terus lompat ke form-nya.</p>
+  <div class="guide-help">
+    <article class="infocard claim-card" aria-labelledby="guideClaimTitle">
+      <h3 id="guideClaimTitle">🛠️ Report / Claim Garansi</h3>
+      <p>♥ ‥ info garansi ── wajib simpan kode invoice &amp; drop ss login yang jelas biar gampang dicek. no ss = garansi hangus.</p>
+      <ol class="guide-steps">
+        <li>Siapin <b>kode invoice</b> dari struk order kamu + <b>screenshot login yang jelas</b> pas kendalanya muncul.</li>
+        <li>Isi form Claim Garansi: kode invoice, nama aplikasi, type plan, jumlah user, email akun, password akun &amp; kendalanya. Siapin ss login-nya juga yaa.</li>
+        <li>Submit, lalu tunggu antrean <b>0–3x24 jam</b> (kendala app s.d. <b>7x24 jam</b>). Tahan follow up sebelum batas estimasi lewat, pasti dikabarin kalau beres.</li>
+      </ol>
+      <p class="guide-safe">🔒 Password cuma diisi di <b>form Claim Garansi</b> dan cuma tampil di panel Admin buat pengecekan, gak ditampilkan publik. <b>Jangan tulis password di live chat publik yaa.</b></p>
+      <button class="btn btn-guide-jump claim" type="button" data-guide-target="formClaimGaransi" aria-controls="formClaimGaransi">Lompat ke Form Claim Garansi 🛠️ ↓</button>
+    </article>
+    <article class="infocard otp-card" aria-labelledby="guideOtpTitle">
+      <h3 id="guideOtpTitle">🔐 Request OTP</h3>
+      <p>🔐 ‥ request OTP ── drop nomor faktur/invoice + email/akun + info otp jenis apa. tunggu giliran cek ya, jangan di-request berulang biar gak ke-skip.</p>
+      <ol class="guide-steps">
+        <li>Siapin <b>nomor faktur/invoice</b> order kamu.</li>
+        <li>Isi <b>email/akun</b> yang perlu OTP + <b>OTP jenis apa</b> (cth: OTP login Disney+).</li>
+        <li>Submit &amp; tunggu giliran cek. Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly perlu OTP dari awal login, jadi standby pas login pertama yaa.</li>
+      </ol>
+      <p class="guide-safe">🔒 Form Request OTP cuma butuh invoice, email/akun &amp; jenis OTP. <b>Jangan tulis password di live chat publik yaa.</b></p>
+      <button class="btn btn-guide-jump otp" type="button" data-guide-target="formRequestOtp" aria-controls="formRequestOtp">Lompat ke Form Request OTP 🔐 ↓</button>
+    </article>
   </div>
   </section>
 
@@ -649,8 +698,8 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
   <h2 class="sec" id="bantuan">Request OTP &amp; claim garansi ✿</h2>
   <p class="secsub">Isi formatnya lalu submit — claim &amp; request OTP langsung masuk ke admin, dibantu proses sesuai antrean yaa.</p>
   <div class="forms2">
-    <div class="infocard">
-      <h3>🔐 Request OTP</h3>
+    <div class="infocard form-anchor" id="formRequestOtp" tabindex="-1" aria-labelledby="formRequestOtpTitle">
+      <h3 id="formRequestOtpTitle">🔐 Request OTP</h3>
       <p>🔐 ‥ request OTP ── drop nomor faktur/invoice + email/akun + info otp jenis apa. tunggu giliran cek ya, jangan di-request berulang biar gak ke-skip.</p>
       <p><b>Perlu OTP dari awal login:</b> Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly. Alight Motion &amp; Canva gak perlu OTP, tapi perlu email buyer. Unlock Document perlu janjian sama admin + kirim dokumennya.</p>
       <div class="field"><label for="oInvoice">Nomor faktur / invoice</label><input id="oInvoice" placeholder="kode invoice order kamu"></div>
@@ -658,8 +707,8 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
       <div class="field"><label for="oType">OTP jenis apa?</label><input id="oType" placeholder="cth: OTP login Disney+, kode verifikasi Netflix"></div>
       <button class="btn btn-pink" id="oSend" type="button" style="width:100%">Kirim Request OTP ke Live Chat</button>
     </div>
-    <div class="infocard">
-      <h3>🛠️ Claim garansi</h3>
+    <div class="infocard form-anchor" id="formClaimGaransi" tabindex="-1" aria-labelledby="formClaimGaransiTitle">
+      <h3 id="formClaimGaransiTitle">🛠️ Claim garansi</h3>
       <p>🛠️ ‥ claim garansi ── isi format di bawah ini yaa. tahan follow up sebelum batas estimasi lewat, pasti dikabarin kalau beres. Antrean 0–3x24 jam, kendala app s.d. 7x24 jam.</p>
       <div class="field"><label for="gInvoice">Kode invoice</label><input id="gInvoice" placeholder="kode invoice dari struk order"></div>
       <div class="field"><label for="gApp">Nama aplikasi</label><input id="gApp" placeholder="cth: Netflix Premium"></div>
@@ -1872,6 +1921,31 @@ function goToGuide(){
   },wasAdmin?80:0);
 }
 $("guideBtn").onclick=function(){sfx("tick");goToGuide()};
+/* tombol lompat dari guide ke form claim garansi / request OTP yang sudah ada */
+var formFlashTimer=null;
+function goToGuideForm(id){
+  var card=$(id);if(!card)return;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  card.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  var flashed=false;
+  function flashForm(){
+    if(flashed)return;flashed=true;
+    card.classList.remove("target-flash");
+    void card.offsetWidth;
+    card.classList.add("target-flash");
+    clearTimeout(formFlashTimer);
+    formFlashTimer=setTimeout(function(){card.classList.remove("target-flash")},2450);
+  }
+  if(reduce)flashForm();
+  else{
+    window.addEventListener("scrollend",flashForm,{once:true});
+    setTimeout(flashForm,1200);
+  }
+  setTimeout(function(){try{card.focus({preventScroll:true})}catch(e){card.focus()}},reduce?60:650);
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-guide-target]"),function(b){
+  b.onclick=function(){sfx("tick");goToGuideForm(b.dataset.guideTarget)};
+});
 function goNav(k){
   if(k==="admin"){showAdmin(true);return}
   if(k==="chat"){openChat();return}
