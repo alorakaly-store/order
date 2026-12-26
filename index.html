@@ -470,6 +470,7 @@ html{overflow-x:clip}
 #sideMenu.open .mitem:nth-child(4){animation-delay:.14s}#sideMenu.open .mitem:nth-child(5){animation-delay:.19s}
 #sideMenu.open .mitem:nth-child(6){animation-delay:.24s}#sideMenu.open .mitem:nth-child(7){animation-delay:.29s}
 #sideMenu.open .mitem:nth-child(8){animation-delay:.34s}#sideMenu.open .mitem:nth-child(9){animation-delay:.39s}
+#sideMenu.open .mitem:nth-child(10){animation-delay:.44s}#sideMenu.open .mitem:nth-child(11){animation-delay:.49s}
 #sideMenu .mitem:hover{transform:translateX(6px) scale(1.02);border-color:var(--pink)}
 #sideMenu .mic{width:40px;height:40px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:20px}
 .sidefoot{margin-top:16px;background:rgba(255,248,231,.9);border:2px dashed var(--sun);border-radius:16px;
@@ -563,6 +564,121 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
   .btn-guide:hover{transform:none}
 }
 
+/* ===== FORM MONITORING & AKTIVASI GARANSI (original alorakaly) ===== */
+#sideMenu .mitem.monitoring-item{background:linear-gradient(90deg,#eafff0,#fff8e7);border-color:#a7e3b8}
+.guide-help .infocard.monitoring-card{background:linear-gradient(160deg,#eafff0,var(--card) 58%);border-color:#a7e3b8}
+.btn-guide-jump.monitoring{background:linear-gradient(90deg,var(--leaf-d),#1d9db8)}
+.monitoring-sec{scroll-margin-top:86px}
+.monitoring-deadline{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(120deg,#fff8e7,#eafff0);
+  border:2px dashed var(--sun);border-radius:20px;padding:15px 17px;margin:0 0 14px;font-weight:800;line-height:1.5}
+.monitoring-deadline .big{font-size:28px;line-height:1;flex:none}
+.monitoring-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:14px;align-items:start}
+.monitoring-layout>*{min-width:0;max-width:100%}
+.monitoring-card-main,.monitoring-check,.monitoring-grid>*,.app-picker,.datetime-picker{min-width:0;max-width:100%}
+.monitoring-card-main .field input,.monitoring-card-main .field textarea,.monitoring-check .field input{min-width:0;max-width:100%}
+.monitoring-card-main{background:linear-gradient(165deg,#fff,#fff5fa 52%,#f1eaff);border:2px solid var(--line);
+  border-radius:26px;padding:20px;box-shadow:0 12px 32px rgba(183,156,237,.18)}
+.monitoring-card-main h3,.monitoring-check h3{font-family:Chewy,Quicksand,sans-serif;font-weight:400;font-size:24px;margin:0 0 6px}
+.monitoring-card-main>p,.monitoring-check>p{color:var(--muted);font-weight:700;line-height:1.5;margin:0 0 8px}
+.monitoring-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.monitoring-grid .wide{grid-column:1/-1}
+.req{color:var(--berry);font-weight:900}
+.opt{color:var(--muted);font-size:12px;font-weight:800}
+.field small.help{display:block;color:var(--muted);font-weight:700;line-height:1.45;margin-top:6px}
+.choice-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.choice-chip{border:2px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:9px 14px;
+  font-family:"Baloo 2",Quicksand,sans-serif;font-weight:800;min-height:42px;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+  transition:transform .18s,border-color .18s,background .18s,color .18s}
+.choice-chip:hover{transform:translateY(-2px);border-color:var(--pink)}
+.choice-chip[aria-pressed="true"]{background:linear-gradient(90deg,var(--berry),var(--grape));border-color:transparent;color:#fff;
+  box-shadow:0 7px 18px rgba(230,59,95,.28)}
+.choice-chip:focus-visible,.picker-btn:focus-visible,.upload-box:focus-visible,.cal-day:focus-visible,
+.stepper button:focus-visible,.monitoring-filter button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.app-picker{border:2px solid var(--line);background:rgba(255,255,255,.72);border-radius:18px;padding:12px}
+.app-picker input{width:100%;border:2px solid var(--line);background:#fff;border-radius:999px;padding:11px 15px;font-weight:700;outline:none;color:var(--ink)}
+.app-picker input:focus{border-color:var(--pink)}
+#mAppChoices{max-height:178px;overflow:auto;padding:10px 2px 2px;scrollbar-width:thin}
+#mAppChoices .choice-chip{padding:8px 12px;min-height:40px;font-size:14px}
+.picker-btn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);
+  background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px;font-weight:900;min-height:52px}
+.picker-btn .when{flex:1;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.picker-btn .when small{display:block;color:var(--muted);font-weight:800}
+.picker-btn .chev{color:var(--pink-d);font-size:18px}
+.datetime-picker{margin-top:10px;border:2px solid #cdbcf7;background:#fff;border-radius:20px;padding:14px;
+  box-shadow:0 14px 34px rgba(124,92,214,.18)}
+.datetime-picker[hidden]{display:none}
+.cal-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cal-head b{flex:1;text-align:center;font-family:"Baloo 2",Quicksand,sans-serif;font-size:17px}
+.cal-head button{width:42px;height:42px;border-radius:999px;border:2px solid var(--line);background:var(--chip);font-weight:900}
+.cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-week span{text-align:center;color:var(--muted);font-size:12px;font-weight:900;padding:3px 0}
+.cal-day{border:2px solid transparent;background:#fff5fa;color:var(--ink);border-radius:12px;min-height:42px;font-weight:900;padding:4px 0}
+.cal-day:hover{border-color:var(--pink)}
+.cal-day.outside{opacity:.38}
+.cal-day.today{border-color:var(--sky)}
+.cal-day[aria-pressed="true"]{background:linear-gradient(120deg,var(--berry),var(--grape));color:#fff;border-color:transparent}
+.time-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.stepper{display:flex;align-items:center;gap:7px}
+.stepper button{width:42px;height:46px;flex:none;border-radius:14px;border:2px solid var(--line);background:var(--chip);font-size:20px;font-weight:900}
+.stepper input{width:100%;min-width:0;text-align:center;border:2px solid var(--line);background:var(--bg);border-radius:14px;
+  padding:10px 4px;font-family:"Baloo 2",Quicksand,sans-serif;font-size:20px;font-weight:800;color:var(--ink);outline:none}
+.stepper input:focus{border-color:var(--pink)}
+.picker-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.picker-actions .btn{flex:1;min-width:130px;padding:11px 14px}
+.upload-box{width:100%;border:2.5px dashed var(--pink);background:linear-gradient(140deg,#fff5fa,#f1eaff);
+  border-radius:20px;padding:20px 16px;text-align:center;color:var(--ink);font-weight:800;line-height:1.5}
+.upload-box:hover{border-color:var(--berry);background:linear-gradient(140deg,#ffeef7,#eafff0)}
+.upload-box .up-ic{display:block;font-size:34px;line-height:1.1}
+.upload-box small{display:block;color:var(--muted);font-weight:700;margin-top:4px}
+.proof-preview{margin-top:12px;border:2px solid var(--line);background:#fff;border-radius:18px;padding:12px}
+.proof-preview[hidden]{display:none}
+.proof-preview img{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:13px;background:#fff5fa}
+.proof-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:800;color:var(--muted);font-size:13.5px;line-height:1.45}
+.proof-meta .sp{flex:1}
+.monitoring-card-main .btn,.monitoring-check .btn,.btn-guide-jump{white-space:normal;line-height:1.3}
+.picker-btn{font-size:15.5px}
+.monitoring-error{display:none;background:#ffeef0;border:2px solid #ffb3c8;color:#a4133c;border-radius:16px;
+  padding:12px 14px;font-weight:900;line-height:1.45;margin:12px 0}
+.monitoring-error.show{display:block}
+.monitoring-success{display:none;background:#eafff0;border:2px solid var(--mint);border-radius:18px;
+  padding:15px 16px;font-weight:800;line-height:1.55;margin-top:14px}
+.monitoring-success.show{display:block}
+.monitoring-check{background:linear-gradient(165deg,#fff,#e9f7ff 58%,#f1eaff);border:2px solid #a8dcf5;
+  border-radius:26px;padding:20px;box-shadow:0 12px 32px rgba(110,198,232,.18);position:sticky;top:86px}
+.status-result{display:none;border-radius:18px;padding:14px 15px;margin-top:13px;font-weight:800;line-height:1.55;border:2px solid var(--line);background:#fff}
+.status-result.show{display:block}
+.status-result.wait{background:#fff8e7;border-color:var(--sun)}
+.status-result.ok{background:#eafff0;border-color:var(--mint)}
+.status-result.no{background:#ffeef0;border-color:#ffb3c8}
+.status-result .status-big{font-family:"Baloo 2",Quicksand,sans-serif;font-size:20px}
+.monitoring-filter{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.monitoring-filter button{border:2px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+  padding:8px 15px;font-family:"Baloo 2",Quicksand,sans-serif;font-weight:900;min-height:40px}
+.monitoring-filter button[aria-pressed="true"]{background:linear-gradient(90deg,var(--leaf-d),#1d9db8);color:#fff;border-color:transparent}
+.monitoring-detail{margin-top:12px;border-top:2px dashed var(--line);padding-top:12px}
+.monitoring-detail[hidden]{display:none}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:10px 0}
+.detail-grid div{background:#fff5fa;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;line-height:1.45;word-break:break-word}
+.detail-grid small{display:block;color:var(--muted);font-weight:900;margin-bottom:2px}
+.proof-admin{margin:12px 0}
+.proof-admin img{display:block;width:100%;max-height:520px;object-fit:contain;background:#fff5fa;border:2px solid var(--line);border-radius:16px;margin-top:10px}
+.admin-note{width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:11px 12px;font-weight:700;outline:none}
+.admin-note:focus{border-color:var(--pink)}
+@media(max-width:860px){
+  .monitoring-layout{grid-template-columns:minmax(0,1fr)}
+  .monitoring-check{position:static}
+}
+@media(max-width:620px){
+  .monitoring-grid{grid-template-columns:minmax(0,1fr)}
+  .monitoring-card-main,.monitoring-check{padding:16px}
+  .time-row{gap:8px}
+  .cal-day{min-height:40px;border-radius:10px}
+  .picker-actions .btn{min-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .choice-chip:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -638,7 +754,7 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
 
   <section class="guide-sec" id="guide" tabindex="-1" aria-labelledby="guideTitle">
   <h2 class="sec" id="guideTitle">🍓 Guide / Cara Order ✿</h2>
-  <p class="secsub">🍓 ‥ cara order ── pilih app/tools → isi form → checkout &amp; bayar → akun siap dipakai. Cek tanda kecil di kartunya yaa: ⚡ Instant · 🔐 OTP · 📧 Email · 📄 Janjian · 🏪 Admin. Di bawah juga ada panduan <b>report/claim garansi</b> &amp; <b>request OTP</b> yaa.</p>
+  <p class="secsub">🍓 ‥ cara order ── pilih app/tools → isi form → checkout &amp; bayar → akun siap dipakai. Cek tanda kecil di kartunya yaa: ⚡ Instant · 🔐 OTP · 📧 Email · 📄 Janjian · 🏪 Admin. Habis login, jangan lupa isi <b>Form Monitoring</b> biar garansi aktif. Di bawah juga ada panduan <b>report/claim garansi</b> &amp; <b>request OTP</b> yaa.</p>
   <div class="info">
     <div class="infocard"><h3>1. Pilih app/tools 🛍️</h3><p>Pilih app/tools &amp; plan-nya di katalog. Reseller masuk pakai kode akses buat lihat harga reseller, buyer bisa tanya admin di live chat.</p></div>
     <div class="infocard"><h3>2. Isi form &amp; checkout 💬</h3><p>Isi form, checkout &amp; bayar. Format order otomatis dibuat — tinggal kirim ke WA admin / live chat. Kalau kartunya ada tanda 📧, kolom <b>email buyer wajib diisi</b> di keranjang. Tanda 🏪 artinya diproses admin — tunggu konfirmasi dulu yaa.</p>
@@ -646,9 +762,20 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
     <div class="infocard"><h3>3. Akun siap dipakai ⚡</h3><p>Setelah pembayaran terkonfirmasi, akun siap dipakai. ⚡ langsung dikasih · 🔐 standby OTP pas login pertama · 📧 diproses ke email buyer · 📄 janjian + kirim dokumen ke admin.</p></div>
   </div>
 
-  <h3 class="guide-subhead">Kalau ada kendala, ke sini yaa ✿</h3>
-  <p class="secsub">Akun bermasalah atau butuh OTP? Ikuti panduan di bawah ini, terus lompat ke form-nya.</p>
+  <h3 class="guide-subhead">Aktifkan garansi &amp; kalau ada kendala, ke sini yaa ✿</h3>
+  <p class="secsub">Habis berhasil login, isi Form Monitoring dulu biar garansinya aktif. Akun bermasalah atau butuh OTP? Ikuti panduan di bawah ini, terus lompat ke form-nya.</p>
   <div class="guide-help">
+    <article class="infocard monitoring-card" aria-labelledby="guideMonitoringTitle">
+      <h3 id="guideMonitoringTitle">🌱 Form Monitoring &amp; Aktivasi Garansi</h3>
+      <p>Setelah akun berhasil dipakai, kirim bukti login lewat form monitoring biar admin bisa mencatat pembelian dan mengaktifkan garansinya.</p>
+      <ol class="guide-steps">
+        <li>Isi data pembelian, aplikasi, email/ID akun, paket, device, dan lokasi login.</li>
+        <li>Upload <b>screenshot bukti login yang jelas</b>.</li>
+        <li>Kirim <b>maksimal 1×24 jam setelah pembelian</b> agar garansi aktif, lalu cek statusnya pakai email/ID akun + nomor WA yang sama.</li>
+      </ol>
+      <p class="guide-safe">🔒 Screenshot bukti login hanya bisa dilihat Admin. Jangan kirim password di form monitoring yaa.</p>
+      <button class="btn btn-guide-jump monitoring" type="button" data-guide-target="formMonitoring" aria-controls="formMonitoring">Lompat ke Form Monitoring 🌱 ↓</button>
+    </article>
     <article class="infocard claim-card" aria-labelledby="guideClaimTitle">
       <h3 id="guideClaimTitle">🛠️ Report / Claim Garansi</h3>
       <p>♥ ‥ info garansi ── wajib simpan kode invoice &amp; drop ss login yang jelas biar gampang dicek. no ss = garansi hangus.</p>
@@ -718,6 +845,167 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
   </div>
 
 
+  <section class="monitoring-sec" id="monitoring" aria-labelledby="monitoringTitle">
+    <h2 class="sec" id="monitoringTitle">🌱 Form Monitoring &amp; Aktivasi Garansi ✿</h2>
+    <p class="secsub">Sudah berhasil login? Catat pembelianmu di sini biar admin gampang memantau masa garansi dan bantu kalau nanti ada kendala.</p>
+    <div class="monitoring-deadline" role="note">
+      <span class="big" aria-hidden="true">⏰</span>
+      <span>Kirim screenshot bukti login <b>maksimal 1×24 jam setelah pembelian</b> agar garansi aktif yaa kak. Pastikan screenshot-nya jelas dan menunjukkan akun/plan yang sudah berhasil dipakai.</span>
+    </div>
+
+    <div class="monitoring-layout">
+      <div class="monitoring-card-main form-anchor" id="formMonitoring" tabindex="-1" aria-labelledby="formMonitoringTitle">
+        <h3 id="formMonitoringTitle">Isi data monitoring 🌸</h3>
+        <p>Kolom bertanda <span class="req">*</span> wajib diisi. Screenshot bukti login tersimpan privat dan hanya bisa dilihat Admin.</p>
+
+        <div class="monitoring-grid">
+          <div class="field">
+            <label for="mName">Nama customer <span class="req">*</span></label>
+            <input id="mName" autocomplete="name" placeholder="nama kamu">
+          </div>
+          <div class="field">
+            <label for="mWa">Nomor WA aktif <span class="req">*</span></label>
+            <input id="mWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="cth: 0812xxxxxxxx">
+            <small class="help">Nomor ini juga dipakai buat cek status garansi.</small>
+          </div>
+          <div class="field wide">
+            <label for="mBackup">Kontak cadangan <span class="opt">(opsional)</span></label>
+            <input id="mBackup" autocomplete="off" placeholder="nomor WA lain / username Telegram / email cadangan">
+          </div>
+
+          <div class="field wide">
+            <label id="mPurchaseLabel">Tanggal &amp; jam pembelian (WIB) <span class="req">*</span></label>
+            <button class="picker-btn" id="mPurchaseBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mDateTimePicker" aria-labelledby="mPurchaseLabel mPurchaseText">
+              <span aria-hidden="true">🗓️</span>
+              <span class="when" id="mPurchaseText">Pilih tanggal &amp; jam pembelian<small>Waktu Indonesia Barat (WIB)</small></span>
+              <span class="chev" aria-hidden="true">⌄</span>
+            </button>
+            <div class="datetime-picker" id="mDateTimePicker" role="dialog" aria-modal="false" aria-labelledby="mPickerTitle" hidden>
+              <div class="cal-head">
+                <button id="mCalPrev" type="button" aria-label="Bulan sebelumnya">‹</button>
+                <b id="mPickerTitle">Pilih tanggal</b>
+                <button id="mCalNext" type="button" aria-label="Bulan berikutnya">›</button>
+              </div>
+              <div class="cal-week" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+              <div class="cal-grid" id="mCalGrid" role="group" aria-label="Tanggal pembelian"></div>
+              <div class="time-row">
+                <div class="field" style="margin:0">
+                  <label for="mHour">Jam (WIB)</label>
+                  <div class="stepper">
+                    <button id="mHourMinus" type="button" aria-label="Kurangi jam">−</button>
+                    <input id="mHour" inputmode="numeric" maxlength="2" value="00" aria-label="Jam pembelian WIB">
+                    <button id="mHourPlus" type="button" aria-label="Tambah jam">+</button>
+                  </div>
+                </div>
+                <div class="field" style="margin:0">
+                  <label for="mMinute">Menit</label>
+                  <div class="stepper">
+                    <button id="mMinuteMinus" type="button" aria-label="Kurangi menit">−</button>
+                    <input id="mMinute" inputmode="numeric" maxlength="2" value="00" aria-label="Menit pembelian">
+                    <button id="mMinutePlus" type="button" aria-label="Tambah menit">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="picker-actions">
+                <button class="btn btn-soft" id="mPickerNow" type="button">Pakai waktu sekarang</button>
+                <button class="btn btn-soft" id="mPickerCancel" type="button">Batal</button>
+                <button class="btn btn-pink" id="mPickerApply" type="button">Pakai tanggal &amp; jam ini</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field wide">
+            <label for="mAppSearch">Aplikasi yang dibeli <span class="req">*</span></label>
+            <div class="app-picker">
+              <input id="mAppSearch" type="search" placeholder="🔍 Cari aplikasi di katalog alorakaly…" autocomplete="off">
+              <div class="choice-wrap" id="mAppChoices" role="group" aria-label="Pilihan aplikasi"></div>
+            </div>
+            <div class="field" id="mAppOtherWrap" hidden style="margin-bottom:0">
+              <label for="mAppOther">Nama aplikasi lainnya <span class="req">*</span></label>
+              <input id="mAppOther" placeholder="tulis nama aplikasinya yaa">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mAccount">Email / ID akun yang diterima <span class="req">*</span></label>
+            <input id="mAccount" autocomplete="off" placeholder="email atau ID akun dari admin">
+            <small class="help">Tulis persis seperti yang diterima. Ini juga dipakai buat cek status.</small>
+          </div>
+          <div class="field">
+            <label for="mProfile">Profil / PIN / slot <span class="opt">(opsional)</span></label>
+            <input id="mProfile" autocomplete="off" placeholder="cth: Profil 2 · PIN 1234 · Slot A">
+          </div>
+
+          <div class="field wide">
+            <label id="mDurationLabel">Durasi paket <span class="req">*</span></label>
+            <div class="choice-wrap" id="mDurationChoices" role="group" aria-labelledby="mDurationLabel"></div>
+            <div class="field" id="mDurationOtherWrap" hidden style="margin-bottom:0">
+              <label for="mDurationOther">Durasi lainnya <span class="req">*</span></label>
+              <input id="mDurationOther" placeholder="cth: 14 hari, 45 hari, 2 tahun">
+            </div>
+          </div>
+
+          <div class="field wide">
+            <label id="mDeviceLabel">Tipe device untuk login <span class="req">*</span></label>
+            <div class="choice-wrap" id="mDeviceChoices" role="group" aria-labelledby="mDeviceLabel"></div>
+            <div class="field" id="mDeviceOtherWrap" hidden style="margin-bottom:0">
+              <label for="mDeviceOther">Tipe device lainnya <span class="req">*</span></label>
+              <input id="mDeviceOther" placeholder="tulis tipe device-nya yaa">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mCity">Kota lokasi login <span class="req">*</span></label>
+            <input id="mCity" autocomplete="address-level2" placeholder="cth: Jakarta Selatan">
+          </div>
+          <div class="field">
+            <label for="mProvince">Provinsi lokasi login <span class="req">*</span></label>
+            <input id="mProvince" autocomplete="address-level1" placeholder="cth: DKI Jakarta">
+          </div>
+
+          <div class="field wide">
+            <label id="mProofLabel">Screenshot bukti login <span class="req">*</span></label>
+            <input id="mProof" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+            <button class="upload-box" id="mProofBtn" type="button" aria-labelledby="mProofLabel mProofHint">
+              <span class="up-ic" aria-hidden="true">🖼️</span>
+              <span id="mProofHint">Tap buat pilih screenshot bukti login</span>
+              <small>JPG, PNG, atau WEBP · maksimal 10MB · gambar besar otomatis dikompres di browser</small>
+            </button>
+            <div class="proof-preview" id="mProofPreview" hidden>
+              <img id="mProofImg" alt="Preview screenshot bukti login yang akan dikirim">
+              <div class="proof-meta">
+                <span id="mProofMeta"></span><span class="sp"></span>
+                <button class="btn btn-soft btn-sm" id="mProofChange" type="button">Ganti gambar</button>
+                <button class="btn btn-soft btn-sm" id="mProofRemove" type="button">Hapus</button>
+              </div>
+            </div>
+            <small class="help">Pastikan nama akun/plan terlihat jelas. <b>Jangan upload screenshot yang menampilkan password.</b></small>
+          </div>
+        </div>
+
+        <div class="monitoring-error" id="mError" role="alert" aria-live="assertive"></div>
+        <button class="btn btn-pink" id="mSend" type="button" style="width:100%">Kirim Form Monitoring &amp; Aktifkan Garansi 🌱</button>
+        <div class="monitoring-success" id="mSuccess" role="status" aria-live="polite"></div>
+      </div>
+
+      <aside class="monitoring-check form-anchor" id="formMonitoringStatus" tabindex="-1" aria-labelledby="monitoringStatusTitle">
+        <h3 id="monitoringStatusTitle">Cek status garansi 🔎</h3>
+        <p>Masukin email/ID akun dan nomor WA yang sama seperti saat isi Form Monitoring.</p>
+        <div class="field">
+          <label for="mCheckAccount">Email / ID akun</label>
+          <input id="mCheckAccount" autocomplete="off" placeholder="email atau ID akun yang diterima">
+        </div>
+        <div class="field">
+          <label for="mCheckWa">Nomor WA saat isi form</label>
+          <input id="mCheckWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="cth: 0812xxxxxxxx">
+        </div>
+        <button class="btn btn-guide" id="mCheckBtn" type="button" style="width:100%">Cek Status Garansi</button>
+        <div class="status-result" id="mCheckResult" role="status" aria-live="polite"></div>
+        <p class="hint" style="text-align:left">Hasil cek hanya menampilkan status, aplikasi, dan tanggal pembelian. Data pribadi serta screenshot tidak ditampilkan di sini.</p>
+      </aside>
+    </div>
+  </section>
+
   <h2 class="sec" id="joinReseller">🍡 Join reseller ✿</h2>
   <div class="join-card">
     <h3>🍡 ﹕ open reseller @alorakalystore ── 🍓 🧸</h3>
@@ -774,6 +1062,7 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
   <button class="mitem" type="button" data-menu="katalog"><span class="mic" style="background:#e9f7ff">🛍️</span>Katalog</button>
   <button class="mitem guide-item" type="button" data-menu="guide" aria-controls="guide"><span class="mic" style="background:#e9f7ff">📖</span>Guide / Cara Order</button>
   <button class="mitem" type="button" data-menu="join"><span class="mic" style="background:#fff0f3">🍡</span>Join Reseller</button>
+  <button class="mitem monitoring-item" type="button" data-menu="monitoring" aria-controls="formMonitoring"><span class="mic" style="background:#eafff0">🌱</span>Form Monitoring</button>
   <button class="mitem" type="button" data-menu="claim"><span class="mic" style="background:#fff7e0">🛠️</span>Claim Garansi</button>
   <button class="mitem" type="button" data-menu="otp"><span class="mic" style="background:#f1eaff">🔐</span>Request OTP</button>
   <button class="mitem" type="button" data-menu="chat"><span class="mic" style="background:#eafff0">💬</span>Live Chat Admin</button>
@@ -790,7 +1079,7 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
 
   <div class="admincard" id="adminLogin">
     <h3 style="font-family:Chewy,Quicksand,sans-serif;font-weight:400;font-size:24px;margin:0 0 6px">Login admin 🔐</h3>
-    <p class="hint" style="text-align:left;margin:0 0 8px">Login pakai akun admin Supabase (email + password yang dibuat di Supabase Auth). Rekapan, chat, pendaftaran reseller, claim garansi, stok &amp; kode reseller ada di sini.</p>
+    <p class="hint" style="text-align:left;margin:0 0 8px">Login pakai akun admin Supabase (email + password yang dibuat di Supabase Auth). Rekapan, chat, pendaftaran reseller, claim garansi, monitoring aktivasi garansi, stok &amp; kode reseller ada di sini.</p>
     <div class="field"><label for="aEmail">Email admin</label><input id="aEmail" type="email" placeholder="email admin" autocomplete="username"></div>
     <div class="field"><label for="aPass">Password</label><input id="aPass" type="password" placeholder="password admin" autocomplete="current-password"></div>
     <p class="err" id="aErr"></p>
@@ -814,12 +1103,14 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
       <div class="stat"><b id="stChat">0</b><span>Chat belum dibaca</span></div>
       <div class="stat"><b id="stJoin">0</b><span>Pendaftaran reseller baru</span></div>
       <div class="stat"><b id="stClaim">0</b><span>Claim garansi baru</span></div>
+      <div class="stat"><b id="stMonitoring">0</b><span>Monitoring menunggu</span></div>
     </div>
     <div class="atabs" id="aTabs">
       <button type="button" data-tab="rekap" class="on">🧾 Rekapan Order</button>
       <button type="button" data-tab="chat">💬 Chat Buyer</button>
       <button type="button" data-tab="join">🍡 Pendaftaran Reseller</button>
       <button type="button" data-tab="claim">🛠️ Claim Garansi</button>
+      <button type="button" data-tab="monitoring">🌱 Monitoring</button>
       <button type="button" data-tab="stok">📦 Stok &amp; Harga</button>
       <button type="button" data-tab="kode">🔑 Kode Reseller</button>
       <button type="button" data-tab="setup">⚙️ Setup Backend</button>
@@ -858,6 +1149,20 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
       <div id="claimAdminList"></div>
     </div>
 
+    <div class="admincard" data-pane="monitoring" hidden>
+      <div class="adminhead"><b style="font-family:'Baloo 2',sans-serif;font-size:18px">Monitoring &amp; aktivasi garansi 🌱</b><span class="sp"></span>
+      <button class="btn btn-soft btn-sm" id="monitoringRefresh" type="button">↻ Refresh</button></div>
+      <p class="hint" style="text-align:left">Cek data pembelian dan screenshot bukti login, lalu ubah statusnya jadi <b>Aktif</b> atau <b>Ditolak</b>. Screenshot tersimpan di bucket privat dan hanya dibuka lewat signed URL saat Admin login.</p>
+      <div class="field"><input id="monitoringSearch" type="search" placeholder="🔍 Cari nama, WA, aplikasi, email/ID akun, kota…"></div>
+      <div class="monitoring-filter" id="monitoringFilter" role="group" aria-label="Filter status monitoring">
+        <button type="button" data-mfilter="semua" aria-pressed="true">Semua</button>
+        <button type="button" data-mfilter="menunggu" aria-pressed="false">Menunggu</button>
+        <button type="button" data-mfilter="aktif" aria-pressed="false">Aktif</button>
+        <button type="button" data-mfilter="ditolak" aria-pressed="false">Ditolak</button>
+      </div>
+      <div id="monitoringAdminList"></div>
+    </div>
+
     <div class="admincard" data-pane="stok" hidden>
       <div class="adminhead"><b style="font-family:'Baloo 2',sans-serif;font-size:18px">Stok &amp; harga reseller 📦</b><span class="sp"></span>
       <button class="btn btn-soft btn-sm" id="syncPrices" type="button">☁️ Sinkron Harga ke Supabase</button></div>
@@ -893,9 +1198,13 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
       <textarea class="code" id="sqlOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="sqlOut">📋 Copy SQL</button>
       <h3>2b. SQL patch revisi (database live yang sudah jalan)</h3>
-      <p class="hint" style="text-align:left">Database alorakaly yang sudah live cukup jalankan patch kecil ini sekali di SQL Editor (aman diulang): nambah tanda <b>Instant</b> per plan, tabel <b>pendaftaran reseller</b> &amp; <b>claim garansi</b> (password claim cuma bisa dibaca admin), <b>nama buyer di chat</b> + <b>cuplikan pesan terakhir</b> buat Inbox, plus <b>tanda katalog</b>: plan bertanda 🔐/📧/📄 <code>is_instant</code>-nya dimatikan, catatan per produk disimpan di <code>products.fulfillment_note</code> (DazzCam: email customer + OTP admin), dan rekapan order dapat kolom <code>buyer_email</code> + <code>order_notes</code> biar email buyer &amp; tanda order ikut tercatat. Harga katalog &amp; config gak diubah. Langkah live: upload <code>index.html</code> terbaru, jalankan patch ini sekali, lalu refresh web buyer &amp; Admin. Biar judul notif ikut memuat nama buyer + cuplikan pesan, <b>deploy ulang Edge Function</b> di langkah 4 dan <b>upload ulang <code>firebase-messaging-sw.js</code></b> di langkah 5 setelah patch ini jalan.</p>
+      <p class="hint" style="text-align:left">Database alorakaly yang sudah live cukup jalankan patch kecil ini sekali di SQL Editor (aman diulang): nambah tanda <b>Instant</b> per plan, tabel <b>pendaftaran reseller</b> &amp; <b>claim garansi</b> (password claim cuma bisa dibaca admin), <b>nama buyer di chat</b> + <b>cuplikan pesan terakhir</b> buat Inbox, plus <b>tanda katalog</b>: plan bertanda 🔐/📧/📄 <code>is_instant</code>-nya dimatikan, catatan per produk disimpan di <code>products.fulfillment_note</code> (DazzCam: email customer + OTP admin), dan rekapan order dapat kolom <code>buyer_email</code> + <code>order_notes</code> biar email buyer &amp; tanda order ikut tercatat. Patch ini juga sudah termasuk <b>Form Monitoring &amp; Aktivasi Garansi</b> lengkap dengan bucket privat <code>monitoring-proofs</code> (detailnya ada di langkah 2c). Harga katalog &amp; config gak diubah. Langkah live: upload <code>index.html</code> terbaru, jalankan patch ini sekali, lalu refresh web buyer &amp; Admin. Biar judul notif ikut memuat nama buyer + cuplikan pesan, <b>deploy ulang Edge Function</b> di langkah 4 dan <b>upload ulang <code>firebase-messaging-sw.js</code></b> di langkah 5 setelah patch ini jalan.</p>
       <textarea class="code" id="patchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="patchOut">📋 Copy SQL Patch Revisi</button>
+      <h3>2c. SQL patch Form Monitoring &amp; Aktivasi Garansi</h3>
+      <p class="hint" style="text-align:left">Jalankan patch ini <b>sekali</b> di Supabase → SQL Editor (idempotent, aman diulang) sebelum Form Monitoring dipakai live. Patch membuat tabel <code>monitoring_submissions</code>, RLS publik hanya insert, RPC cek status yang hanya mengembalikan status/tanggal/aplikasi, bucket storage privat <code>monitoring-proofs</code> (JPG/PNG/WEBP maks 10MB), policy storage, realtime Admin, dan grant <code>service_role</code>. Hanya Admin yang login (authenticated) yang bisa membaca data, mengubah status/catatan, dan membuka screenshot lewat signed URL. Pastikan pendaftaran akun publik di Supabase Auth tetap dimatikan seperti langkah 1. Harga, katalog, config, dan secret tidak diubah. Setelah SQL sukses, upload <code>index.html</code> terbaru lalu refresh web buyer &amp; Admin.</p>
+      <textarea class="code" id="monitoringPatchOut" readonly></textarea>
+      <button class="btn btn-soft btn-sm" type="button" data-copy="monitoringPatchOut">📋 Copy SQL Patch Monitoring</button>
       <h3>3. Notif admin Firebase (FCM)</h3>
       <ol>
         <li>Firebase Console → buat project → <b>Add app → Web</b> → copy <code>firebaseConfig</code> (JSON) ke kolom bawah. Buat permanen tempel ke <code>FIREBASE_CONFIG</code> di CONFIG file.</li>
@@ -1294,6 +1603,7 @@ function adminReply(text,delay){
 function autoAnswer(q){
   q=q.toLowerCase();
   if(q.indexOf("form order")>=0||q.indexOf("#order")>=0)return "💌 ‥ makasih yaps ── makasih banyak udah order & sabar nungguin antrean di @alorakalystore. Ordernya admin terima yaa kak ✿ 💳 transfer sesuai nominal + kode unik (kalau ada) biar cepat ke-deteksi, simpan bukti bayarnya ya bestie. 🧾 struk order-nya simpan buat klaim garansi, anti ribet. so grateful for your patience, balik lagi ya kapan-kapan.";
+  if(q.indexOf("monitoring")>=0&&q.indexOf("baru masuk")<0)return "🌱 Habis berhasil login, isi Form Monitoring & Aktivasi Garansi di web yaa kak. Upload screenshot bukti login maksimal 1×24 jam setelah pembelian biar garansi aktif. Statusnya bisa dicek pakai email/ID akun + nomor WA yang sama seperti saat isi form ✿";
   if(q.indexOf("request otp")>=0&&q.indexOf("invoice")>=0)return "🔐 Request OTP-nya admin terima kak, masuk antrean cek yaa. tunggu giliran cek ya, jangan di-request berulang biar gak ke-skip ✿";
   if(q.indexOf("dazzcam")>=0||q.indexOf("dazz cam")>=0)return "DazzCam bertanda 📧 Email + 🔐 OTP kak — isi email customer pas checkout, terus standby OTP admin pas login pertama yaa ✿";
   if(q.indexOf("alight")>=0)return "📧 Alight Motion akunnya dikirim ke email buyer kak. Isi email buyer pas checkout di keranjang yaa ✿";
@@ -1442,6 +1752,8 @@ document.addEventListener("click",function(e){
     case "checkoutChat": if(cartList().length)sfx("send");else sfx("fail"); return;
     case "gSend": if($("gApp").value.trim()&&$("gUsers").value.trim()&&$("gPass").value){sfx("claim");burstAt(btn,20)}else sfx("fail"); return;
     case "oSend": if($("oInvoice").value.trim()&&$("oAccount").value.trim()){sfx("claim");burstAt(btn,20)}else sfx("fail"); return;
+    case "mSend": sfx("claim"); return;
+    case "mCheckBtn": sfx("quick"); return;
     case "jSend": sfx("success"); burstAt(btn,26); return;
     case "menuBtn": sfx("whoosh"); return;
     case "menuClose": sfx("close"); return;
@@ -1487,7 +1799,7 @@ WA_NUMBER = CONFIG.WA_NUMBER;
 var SEED_PRODUCTS = JSON.parse(JSON.stringify(PRODUCTS));
 var SB = null, adminUser = null, demoAdmin = false;
 var VAR_IDS = {}, STOCK = {}, INSTANT = {}; /* STOCK["pi:vi"]=angka|null · INSTANT["pi:vi"]=true kalau akun langsung dikasih */
-var DB = { orders: [], threads: [], codes: [], applications: [], claims: [] };
+var DB = { orders: [], threads: [], codes: [], applications: [], claims: [], monitoring: [] };
 var visitorThread = null, adminThreadId = null;
 var fbMessaging = null;
 
@@ -1543,6 +1855,7 @@ function loadCatalogSB(){
       if(!state.ress)PRICES=null;
       $("prodCount").textContent=PRODUCTS.length;
       renderCats();renderCatalog();
+      if(typeof renderMonitoringApps==="function")renderMonitoringApps();
     });
   });
 }
@@ -1738,7 +2051,7 @@ function subscribeVisitor(){
     });
   },5000);
 }
-var FAQ_HINTS=["tanya harga buyer","cara order","tanya stok","promo","flash sale","join reseller","request otp","claim garansi","instant"];
+var FAQ_HINTS=["tanya harga buyer","cara order","tanya stok","promo","flash sale","join reseller","request otp","claim garansi","instant","monitoring"];
 sendChat=function(text,silent){
   if(!text.trim())return;
   bubble2(text,"me");
@@ -1752,7 +2065,7 @@ sendChat=function(text,silent){
       refreshAdmin();
     });
   }).catch(function(e){console.warn(e);toast("Pesan belum terkirim kak, coba lagi / WA admin yaa 🥺")});
-  var low=text.toLowerCase(),isFaq=FAQ_HINTS.some(function(h){return low.indexOf(h)>=0})&&low.indexOf("form")<0&&low.indexOf("#order")<0&&low.indexOf("nomor faktur")<0;
+  var low=text.toLowerCase(),isFaq=FAQ_HINTS.some(function(h){return low.indexOf(h)>=0})&&(low.indexOf("form")<0||low.indexOf("form monitoring")>=0)&&low.indexOf("baru masuk")<0&&low.indexOf("#order")<0&&low.indexOf("nomor faktur")<0;
   if(isFaq){
     var t=document.createElement("div");t.className="typing";t.innerHTML="Info otomatis <i></i><i></i><i></i>";
     setTimeout(function(){$("chatBody").appendChild(t);$("chatBody").scrollTop=1e9},350);
@@ -1873,6 +2186,581 @@ $("gSend").onclick=function(){
 };
 
 
+/* ---------- form monitoring & aktivasi garansi ---------- */
+var MONITORING_BUCKET="monitoring-proofs";
+var monitoringSelected={app:"",duration:"",device:""};
+var monitoringProof=null,monitoringSubmitting=false,monitoringChecking=false;
+var monitoringFilter="semua",monitoringOpenId="";
+function normalizeWa(v){
+  var d=String(v||"").replace(/\D/g,"");
+  if(d.indexOf("620")===0)d="62"+d.slice(3);
+  else if(d.indexOf("0")===0)d="62"+d.slice(1);
+  else if(d.indexOf("8")===0)d="62"+d;
+  return d;
+}
+function validWa(v){return /^62\d{8,14}$/.test(normalizeWa(v))}
+function fmtBytes(n){
+  n=+n||0;
+  if(n<1024)return n+" B";
+  if(n<1024*1024)return (n/1024).toFixed(n<10240?1:0).replace(".",",")+" KB";
+  return (n/(1024*1024)).toFixed(2).replace(".",",")+" MB";
+}
+function monitoringStatusLabel(s){
+  return s==="aktif"?"Aktif":s==="ditolak"?"Ditolak":"Menunggu";
+}
+function monitoringStatusChip(s){
+  var cls=s==="aktif"?"ok":s==="ditolak"?"no":"wait";
+  return '<span class="chipst '+cls+'">'+monitoringStatusLabel(s)+'</span>';
+}
+function fmtWibDateTime(v){
+  if(!v)return "-";
+  var d=new Date(v);
+  if(isNaN(d.getTime()))return "-";
+  return new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d).replace(/\./g,":")+" WIB";
+}
+function nowWibParts(){
+  var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  var o={};
+  parts.forEach(function(p){o[p.type]=p.value});
+  return {year:+o.year,month:+o.month,day:+o.day,hour:+o.hour%24,minute:+o.minute};
+}
+function purchasePartsToDate(p){
+  return new Date(Date.UTC(p.year,p.month-1,p.day,p.hour-7,p.minute,0));
+}
+function formatPurchaseParts(p){
+  var months=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  return p.day+" "+months[p.month-1]+" "+p.year+" · "+String(p.hour).padStart(2,"0")+":"+String(p.minute).padStart(2,"0")+" WIB";
+}
+var monitoringPurchase=nowWibParts();
+var monitoringDraft=Object.assign({},monitoringPurchase);
+var monitoringView={year:monitoringPurchase.year,month:monitoringPurchase.month};
+function paintPurchaseButton(){
+  $("mPurchaseText").innerHTML=esc(formatPurchaseParts(monitoringPurchase))+"<small>Tap buat ganti tanggal &amp; jam pembelian</small>";
+}
+function renderMonitoringCalendar(){
+  var months=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  $("mPickerTitle").textContent=months[monitoringView.month-1]+" "+monitoringView.year;
+  var first=new Date(Date.UTC(monitoringView.year,monitoringView.month-1,1));
+  var mondayOffset=(first.getUTCDay()+6)%7;
+  var start=new Date(Date.UTC(monitoringView.year,monitoringView.month-1,1-mondayOffset));
+  var today=nowWibParts(),html="";
+  for(var i=0;i<42;i++){
+    var d=new Date(start.getTime()+i*86400000);
+    var y=d.getUTCFullYear(),m=d.getUTCMonth()+1,day=d.getUTCDate();
+    var selected=y===monitoringDraft.year&&m===monitoringDraft.month&&day===monitoringDraft.day;
+    var isToday=y===today.year&&m===today.month&&day===today.day;
+    html+='<button class="cal-day'+(m!==monitoringView.month?" outside":"")+(isToday?" today":"")+'" type="button" data-mday="'+y+'-'+m+'-'+day+'" aria-pressed="'+(selected?"true":"false")+'" aria-label="'+day+' '+months[m-1]+' '+y+'">'+day+'</button>';
+  }
+  $("mCalGrid").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mday]"),function(b){
+    b.onclick=function(){
+      var p=b.dataset.mday.split("-");
+      monitoringDraft.year=+p[0];monitoringDraft.month=+p[1];monitoringDraft.day=+p[2];
+      monitoringView.year=monitoringDraft.year;monitoringView.month=monitoringDraft.month;
+      renderMonitoringCalendar();sfx("tick");
+    };
+  });
+  $("mHour").value=String(monitoringDraft.hour).padStart(2,"0");
+  $("mMinute").value=String(monitoringDraft.minute).padStart(2,"0");
+}
+function setMonitoringPicker(open){
+  var picker=$("mDateTimePicker");
+  if(open){
+    monitoringDraft=Object.assign({},monitoringPurchase);
+    monitoringView={year:monitoringDraft.year,month:monitoringDraft.month};
+    renderMonitoringCalendar();
+  }
+  picker.hidden=!open;
+  $("mPurchaseBtn").setAttribute("aria-expanded",open?"true":"false");
+  if(open)setTimeout(function(){picker.scrollIntoView({behavior:"smooth",block:"nearest"})},40);
+}
+function applyMonitoringPurchase(){
+  var h=parseInt($("mHour").value,10),min=parseInt($("mMinute").value,10);
+  if(isNaN(h)||h<0||h>23){showMonitoringError("Jam pembelian harus antara 00–23 WIB yaa kak.",$("mHour"));return false}
+  if(isNaN(min)||min<0||min>59){showMonitoringError("Menit pembelian harus antara 00–59 yaa kak.",$("mMinute"));return false}
+  monitoringDraft.hour=h;monitoringDraft.minute=min;
+  if(purchasePartsToDate(monitoringDraft).getTime()>Date.now()+5*60000){
+    showMonitoringError("Tanggal & jam pembelian tidak boleh dari masa depan yaa kak. Cek lagi tanggal dan jam WIB-nya.",$("mPurchaseBtn"));
+    return false;
+  }
+  monitoringPurchase=Object.assign({},monitoringDraft);
+  paintPurchaseButton();setMonitoringPicker(false);hideMonitoringError();sfx("success");
+  return true;
+}
+$("mPurchaseBtn").onclick=function(){setMonitoringPicker($("mDateTimePicker").hidden)};
+$("mCalPrev").onclick=function(){
+  monitoringView.month--;if(monitoringView.month<1){monitoringView.month=12;monitoringView.year--}
+  renderMonitoringCalendar();
+};
+$("mCalNext").onclick=function(){
+  monitoringView.month++;if(monitoringView.month>12){monitoringView.month=1;monitoringView.year++}
+  renderMonitoringCalendar();
+};
+function stepMonitoringTime(kind,delta){
+  if(kind==="hour")monitoringDraft.hour=(monitoringDraft.hour+delta+24)%24;
+  else monitoringDraft.minute=(monitoringDraft.minute+delta+60)%60;
+  $("mHour").value=String(monitoringDraft.hour).padStart(2,"0");
+  $("mMinute").value=String(monitoringDraft.minute).padStart(2,"0");
+  sfx("tick");
+}
+$("mHourMinus").onclick=function(){stepMonitoringTime("hour",-1)};
+$("mHourPlus").onclick=function(){stepMonitoringTime("hour",1)};
+$("mMinuteMinus").onclick=function(){stepMonitoringTime("minute",-1)};
+$("mMinutePlus").onclick=function(){stepMonitoringTime("minute",1)};
+$("mHour").addEventListener("change",function(){
+  var v=parseInt(this.value,10);if(!isNaN(v))monitoringDraft.hour=Math.max(0,Math.min(23,v));
+  this.value=String(monitoringDraft.hour).padStart(2,"0");
+});
+$("mMinute").addEventListener("change",function(){
+  var v=parseInt(this.value,10);if(!isNaN(v))monitoringDraft.minute=Math.max(0,Math.min(59,v));
+  this.value=String(monitoringDraft.minute).padStart(2,"0");
+});
+$("mPickerNow").onclick=function(){
+  monitoringDraft=nowWibParts();
+  monitoringView={year:monitoringDraft.year,month:monitoringDraft.month};
+  renderMonitoringCalendar();applyMonitoringPurchase();
+};
+$("mPickerCancel").onclick=function(){setMonitoringPicker(false);$("mPurchaseBtn").focus()};
+$("mPickerApply").onclick=applyMonitoringPurchase;
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!$("mDateTimePicker").hidden){setMonitoringPicker(false);$("mPurchaseBtn").focus()}
+});
+
+function renderChoiceChips(boxId,options,key,otherWrapId){
+  var box=$(boxId);if(!box)return;
+  box.innerHTML=options.map(function(opt){
+    return '<button class="choice-chip" type="button" data-mchoice="'+key+'" data-value="'+esc(opt)+'" aria-pressed="'+(monitoringSelected[key]===opt?"true":"false")+'">'+esc(opt)+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-mchoice]"),function(b){
+    b.onclick=function(){
+      monitoringSelected[key]=b.dataset.value;
+      renderChoiceChips(boxId,options,key,otherWrapId);
+      if(otherWrapId){
+        var wrap=$(otherWrapId),show=monitoringSelected[key]==="Lainnya";
+        wrap.hidden=!show;
+        if(show)setTimeout(function(){wrap.querySelector("input").focus()},40);
+      }
+      hideMonitoringError();sfx("tick");
+    };
+  });
+}
+function renderMonitoringApps(){
+  var box=$("mAppChoices");if(!box)return;
+  var q=($("mAppSearch").value||"").trim().toLowerCase();
+  var names=PRODUCTS.map(function(p){return p[0]});
+  var list=names.filter(function(n){return !q||n.toLowerCase().indexOf(q)>=0});
+  if(monitoringSelected.app&&monitoringSelected.app!=="Lainnya"&&list.indexOf(monitoringSelected.app)<0)
+    list.unshift(monitoringSelected.app);
+  list.push("Lainnya");
+  box.innerHTML=list.map(function(n){
+    return '<button class="choice-chip" type="button" data-mapp="'+esc(n)+'" aria-pressed="'+(monitoringSelected.app===n?"true":"false")+'">'+esc(n)+'</button>';
+  }).join("")||'<span style="font-weight:800;color:var(--muted)">Aplikasinya belum ketemu, pilih Lainnya yaa.</span>';
+  Array.prototype.forEach.call(box.querySelectorAll("[data-mapp]"),function(b){
+    b.onclick=function(){
+      monitoringSelected.app=b.dataset.mapp;
+      $("mAppOtherWrap").hidden=monitoringSelected.app!=="Lainnya";
+      renderMonitoringApps();hideMonitoringError();sfx("tick");
+      if(monitoringSelected.app==="Lainnya")setTimeout(function(){$("mAppOther").focus()},40);
+    };
+  });
+}
+$("mAppSearch").addEventListener("input",renderMonitoringApps);
+function renderMonitoringChoices(){
+  renderMonitoringApps();
+  renderChoiceChips("mDurationChoices",["1 hari","7 hari","1 bulan","2 bulan","3 bulan","6 bulan","1 tahun","Lifetime","Lainnya"],"duration","mDurationOtherWrap");
+  renderChoiceChips("mDeviceChoices",["Android","iPhone / iPad","Tablet Android","Windows / Mac","Smart TV","Lainnya"],"device","mDeviceOtherWrap");
+  $("mAppOtherWrap").hidden=monitoringSelected.app!=="Lainnya";
+  $("mDurationOtherWrap").hidden=monitoringSelected.duration!=="Lainnya";
+  $("mDeviceOtherWrap").hidden=monitoringSelected.device!=="Lainnya";
+}
+
+function showMonitoringError(msg,focusEl){
+  var box=$("mError");box.textContent=msg;box.classList.add("show");
+  if(focusEl)setTimeout(function(){
+    focusEl.scrollIntoView({behavior:"smooth",block:"center"});
+    if(focusEl.focus)focusEl.focus({preventScroll:true});
+  },40);
+  sfx("fail");
+}
+function hideMonitoringError(){
+  var box=$("mError");if(box){box.textContent="";box.classList.remove("show")}
+}
+function clearMonitoringProof(keepPreview){
+  if(monitoringProof&&monitoringProof.previewUrl&&!keepPreview)URL.revokeObjectURL(monitoringProof.previewUrl);
+  monitoringProof=null;
+  $("mProof").value="";
+  $("mProofPreview").hidden=true;
+  $("mProofImg").removeAttribute("src");
+  $("mProofMeta").textContent="";
+  $("mProofHint").textContent="Tap buat pilih screenshot bukti login";
+}
+function canvasToBlob(canvas,type,quality){
+  return new Promise(function(resolve){canvas.toBlob(resolve,type,quality)});
+}
+function loadProofSource(file){
+  if(window.createImageBitmap){
+    return createImageBitmap(file,{imageOrientation:"from-image"}).catch(function(){return createImageBitmap(file)})
+      .then(function(bmp){return {source:bmp,width:bmp.width,height:bmp.height,close:function(){if(bmp.close)bmp.close()}}});
+  }
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){resolve({source:img,width:img.naturalWidth,height:img.naturalHeight,close:function(){URL.revokeObjectURL(url)}})};
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("gambar tidak bisa dibaca"))};
+    img.src=url;
+  });
+}
+function processMonitoringProof(file){
+  var allowed={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+  var ext=(file.name.split(".").pop()||"").toLowerCase();
+  if(ext==="jpeg")ext="jpg";
+  if(!allowed[file.type]&&["jpg","png","webp"].indexOf(ext)<0)
+    return Promise.reject(new Error("Screenshot harus JPG, PNG, atau WEBP yaa kak."));
+  if(file.size>10*1024*1024)
+    return Promise.reject(new Error("Ukuran screenshot maksimal 10MB yaa kak. Kompres dulu atau screenshot ulang dengan ukuran lebih kecil."));
+  return loadProofSource(file).then(function(loaded){
+    var maxSide=Math.max(loaded.width,loaded.height);
+    var needsCompress=file.size>1400*1024||maxSide>2200;
+    if(!needsCompress){
+      loaded.close();
+      return {file:file,width:loaded.width,height:loaded.height,originalSize:file.size,compressed:false};
+    }
+    var scale=Math.min(1,2200/maxSide),quality=.86,attempt=0;
+    function attemptCompress(){
+      var w=Math.max(1,Math.round(loaded.width*scale)),h=Math.max(1,Math.round(loaded.height*scale));
+      var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+      var ctx=canvas.getContext("2d");
+      ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);
+      ctx.drawImage(loaded.source,0,0,w,h);
+      return canvasToBlob(canvas,"image/webp",quality).then(function(blob){
+        if(!blob||(blob.type!=="image/webp"&&blob.type!=="image/jpeg"))
+          return canvasToBlob(canvas,"image/jpeg",quality);
+        return blob;
+      }).then(function(blob){
+        if(!blob)throw new Error("gambar gagal dikompres");
+        if(blob.size>2400*1024&&attempt<4){
+          attempt++;scale*=.82;quality=Math.max(.58,quality-.08);
+          return attemptCompress();
+        }
+        var outExt=blob.type==="image/webp"?"webp":"jpg";
+        var outFile=new File([blob],"bukti-login."+outExt,{type:blob.type,lastModified:Date.now()});
+        var result={file:outFile,width:w,height:h,originalSize:file.size,compressed:outFile.size<file.size};
+        loaded.close();
+        if(outFile.size>file.size&&file.size<=10*1024*1024)
+          return {file:file,width:loaded.width,height:loaded.height,originalSize:file.size,compressed:false};
+        return result;
+      });
+    }
+    return attemptCompress();
+  });
+}
+function handleMonitoringProof(file){
+  if(!file)return;
+  hideMonitoringError();
+  $("mProofHint").textContent="Memproses screenshot…";
+  processMonitoringProof(file).then(function(result){
+    if(monitoringProof&&monitoringProof.previewUrl)URL.revokeObjectURL(monitoringProof.previewUrl);
+    result.previewUrl=URL.createObjectURL(result.file);
+    result.originalName=file.name;
+    monitoringProof=result;
+    $("mProofImg").src=result.previewUrl;
+    $("mProofPreview").hidden=false;
+    $("mProofHint").textContent="Screenshot siap dikirim ✓";
+    $("mProofMeta").textContent=file.name+" · "+result.width+"×"+result.height+"px · "+
+      (result.compressed?("dikompres "+fmtBytes(result.originalSize)+" → "+fmtBytes(result.file.size)):fmtBytes(result.file.size));
+    sfx("success");
+  }).catch(function(e){
+    clearMonitoringProof(false);
+    showMonitoringError(e.message||"Screenshot belum bisa diproses kak.",$("mProofBtn"));
+  });
+}
+$("mProofBtn").onclick=function(){$("mProof").click()};
+$("mProofChange").onclick=function(){$("mProof").click()};
+$("mProofRemove").onclick=function(){clearMonitoringProof(false);$("mProofBtn").focus()};
+$("mProof").addEventListener("change",function(){handleMonitoringProof(this.files&&this.files[0])});
+
+function monitoringValue(key,otherId){
+  return monitoringSelected[key]==="Lainnya"?$(otherId).value.trim():monitoringSelected[key];
+}
+function collectMonitoring(){
+  var data={
+    customer_name:$("mName").value.trim(),
+    whatsapp:normalizeWa($("mWa").value),
+    backup_contact:$("mBackup").value.trim()||null,
+    purchased_at:purchasePartsToDate(monitoringPurchase).toISOString(),
+    app_name:monitoringValue("app","mAppOther"),
+    account_id:$("mAccount").value.trim(),
+    profile_pin_slot:$("mProfile").value.trim()||null,
+    package_duration:monitoringValue("duration","mDurationOther"),
+    device_type:monitoringValue("device","mDeviceOther"),
+    login_city:$("mCity").value.trim(),
+    login_province:$("mProvince").value.trim()
+  };
+  if(data.customer_name.length<2)return {error:"Isi nama customer dulu yaa kak.",focus:$("mName")};
+  if(!validWa(data.whatsapp))return {error:"Nomor WA aktifnya belum valid kak. Cek lagi yaa, contohnya 0812xxxxxxxx.",focus:$("mWa")};
+  if(purchasePartsToDate(monitoringPurchase).getTime()>Date.now()+5*60000)
+    return {error:"Tanggal & jam pembelian tidak boleh dari masa depan yaa kak.",focus:$("mPurchaseBtn")};
+  if(!monitoringSelected.app)return {error:"Pilih aplikasi yang dibeli dulu yaa kak.",focus:$("mAppSearch")};
+  if(!data.app_name)return {error:"Tulis nama aplikasi lainnya dulu yaa kak.",focus:$("mAppOther")};
+  if(data.account_id.length<3)return {error:"Isi email / ID akun yang diterima dulu yaa kak.",focus:$("mAccount")};
+  if(!monitoringSelected.duration)return {error:"Pilih durasi paket dulu yaa kak.",focus:$("mDurationChoices")};
+  if(!data.package_duration)return {error:"Tulis durasi paket lainnya dulu yaa kak.",focus:$("mDurationOther")};
+  if(!monitoringSelected.device)return {error:"Pilih tipe device untuk login dulu yaa kak.",focus:$("mDeviceChoices")};
+  if(!data.device_type)return {error:"Tulis tipe device lainnya dulu yaa kak.",focus:$("mDeviceOther")};
+  if(!data.login_city)return {error:"Isi kota lokasi login dulu yaa kak.",focus:$("mCity")};
+  if(!data.login_province)return {error:"Isi provinsi lokasi login dulu yaa kak.",focus:$("mProvince")};
+  if(!monitoringProof||!monitoringProof.file)return {error:"Upload screenshot bukti login dulu yaa kak, biar garansinya bisa diaktifkan.",focus:$("mProofBtn")};
+  return {data:data};
+}
+function newUuid(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+  var b=new Uint8Array(16);crypto.getRandomValues(b);
+  b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+  var h=Array.prototype.map.call(b,function(x){return x.toString(16).padStart(2,"0")}).join("");
+  return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20);
+}
+function resetMonitoringForm(keepProofPreview){
+  ["mName","mWa","mBackup","mAppSearch","mAppOther","mAccount","mProfile","mDurationOther","mDeviceOther","mCity","mProvince"]
+    .forEach(function(id){$(id).value=""});
+  monitoringSelected={app:"",duration:"",device:""};
+  monitoringPurchase=nowWibParts();
+  monitoringDraft=Object.assign({},monitoringPurchase);
+  paintPurchaseButton();renderMonitoringChoices();
+  clearMonitoringProof(!!keepProofPreview);
+}
+$("mSend").onclick=function(){
+  if(monitoringSubmitting)return;
+  hideMonitoringError();
+  $("mSuccess").className="monitoring-success";$("mSuccess").innerHTML="";
+  var collected=collectMonitoring();
+  if(collected.error){showMonitoringError(collected.error,collected.focus);return}
+  var data=collected.data,proof=monitoringProof;
+  var btn=$("mSend"),oldText=btn.textContent;
+  monitoringSubmitting=true;btn.disabled=true;btn.textContent="Mengirim form monitoring…";
+  var late=Date.now()-new Date(data.purchased_at).getTime()>24*60*60*1000;
+  function finish(row,msg){
+    DB.monitoring.unshift(row);
+    if(adminUser)refreshAdmin();else renderMonitoringAdmin();
+    $("mCheckAccount").value=data.account_id;
+    $("mCheckWa").value=data.whatsapp;
+    var success=$("mSuccess");
+    success.innerHTML="<b>Form monitoring terkirim 🌱</b><br>"+esc(msg)+
+      "<br>Status awal: <b>Menunggu</b> · Aplikasi: <b>"+esc(data.app_name)+"</b>"+
+      (late?"<br>Catatan: pengiriman ini lebih dari 1×24 jam setelah pembelian, jadi Admin akan cek dulu kelayakan aktivasi garansinya yaa.":"")+
+      "<br>Kamu bisa cek statusnya di kotak <b>Cek status garansi</b> pakai email/ID akun + nomor WA yang sama.";
+    success.className="monitoring-success show";
+    resetMonitoringForm(!SB);
+    notify("Form monitoring terkirim 🌱 status Menunggu yaa","success");
+    confettiBurst(window.innerWidth/2,window.innerHeight*.4,80);
+    if($("chatName")&&!cleanChatName($("chatName").value))$("chatName").value=data.customer_name;
+    sendChat("🌱 Form monitoring baru masuk dari web — "+data.customer_name+" · "+data.app_name+". Cek bukti login & aktifkan garansinya di Panel Admin > Monitoring yaa min ✿",true);
+    success.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  function fail(e){
+    var msg=(e&&e.message)||String(e||"gagal mengirim");
+    if(/bucket|monitoring-proofs|monitoring_submissions|relation|schema cache|does not exist/i.test(msg))
+      msg="Form monitoring belum aktif di database kak. Admin perlu menjalankan SQL Patch Monitoring di Setup Backend dulu, lalu coba kirim lagi. Data dan screenshot kamu belum terkirim.";
+    showMonitoringError(msg,btn);
+  }
+  function done(){
+    monitoringSubmitting=false;btn.disabled=false;btn.textContent=oldText;
+  }
+  if(!SB){
+    var localRow=Object.assign({},data,{
+      id:"local-"+Date.now(),proof_path:"",proof_file_name:proof.file.name,
+      proof_mime_type:proof.file.type,proof_size_bytes:proof.file.size,
+      status:"menunggu",admin_note:null,created_at:new Date().toISOString(),_proofUrl:proof.previewUrl
+    });
+    finish(localRow,"Tercatat di sesi demo ini. Di web live, data dan screenshot tersimpan privat di Supabase setelah SQL Patch Monitoring dijalankan.");
+    done();return;
+  }
+  var id=newUuid(),now=new Date();
+  var ext=proof.file.type==="image/webp"?"webp":proof.file.type==="image/png"?"png":"jpg";
+  var path=now.getUTCFullYear()+"/"+String(now.getUTCMonth()+1).padStart(2,"0")+"/"+id+"."+ext;
+  var payload=Object.assign({},data,{
+    id:id,proof_path:path,proof_file_name:"bukti-login."+ext,
+    proof_mime_type:proof.file.type,proof_size_bytes:proof.file.size,
+    status:"menunggu",admin_note:null,reviewed_at:null
+  });
+  SB.storage.from(MONITORING_BUCKET).upload(path,proof.file,{
+    cacheControl:"3600",upsert:false,contentType:proof.file.type
+  }).then(function(up){
+    if(up.error)throw up.error;
+    return SB.from("monitoring_submissions").insert(payload);
+  }).then(function(ins){
+    if(ins.error){
+      SB.storage.from(MONITORING_BUCKET).remove([path]).then(function(){},function(){});
+      throw ins.error;
+    }
+    finish(Object.assign({},payload,{created_at:new Date().toISOString()}),
+      "Data pembelian dan screenshot bukti login sudah tersimpan privat. Admin akan cek dan mengaktifkan garansinya yaa.");
+  }).catch(fail).then(done,done);
+};
+
+function paintMonitoringCheck(row){
+  var box=$("mCheckResult");
+  if(!row){
+    box.className="status-result show no";
+    box.innerHTML="<span class=\"status-big\">Data belum ketemu 🔎</span><br>Cek lagi email/ID akun dan nomor WA-nya yaa kak. Harus sama persis seperti saat isi Form Monitoring.";
+    return;
+  }
+  var cls=row.status==="aktif"?"ok":row.status==="ditolak"?"no":"wait";
+  var note=row.status==="aktif"?"Garansi kamu sudah aktif 🌱 Simpan data pembelian dan screenshot login buat claim kalau nanti ada kendala.":
+    row.status==="ditolak"?"Pengajuan monitoring ini ditolak Admin. Chat Admin yaa kak biar dibantu cek alasannya.":
+    "Form kamu sudah masuk dan lagi menunggu dicek Admin. Tunggu sebentar yaa kak ✿";
+  box.className="status-result show "+cls;
+  box.innerHTML="<span class=\"status-big\">Status garansi: "+esc(monitoringStatusLabel(row.status))+"</span><br>"+
+    "Aplikasi: <b>"+esc(row.app_name||"-")+"</b><br>"+
+    "Tanggal pembelian: <b>"+esc(fmtWibDateTime(row.purchased_at))+"</b><br>"+
+    "Form terkirim: <b>"+esc(fmtWibDateTime(row.submitted_at||row.created_at))+"</b><br>"+esc(note);
+}
+$("mCheckBtn").onclick=function(){
+  if(monitoringChecking)return;
+  var account=$("mCheckAccount").value.trim(),wa=normalizeWa($("mCheckWa").value);
+  var box=$("mCheckResult");
+  if(account.length<3){box.className="status-result show no";box.textContent="Isi email / ID akun dulu yaa kak.";$("mCheckAccount").focus();return}
+  if(!validWa(wa)){box.className="status-result show no";box.textContent="Nomor WA-nya belum valid kak. Pakai nomor yang sama seperti saat isi form yaa.";$("mCheckWa").focus();return}
+  var btn=$("mCheckBtn"),old=btn.textContent;
+  monitoringChecking=true;btn.disabled=true;btn.textContent="Mengecek status…";
+  function done(){monitoringChecking=false;btn.disabled=false;btn.textContent=old}
+  if(!SB){
+    var found=DB.monitoring.filter(function(r){
+      return String(r.account_id||"").trim().toLowerCase()===account.toLowerCase()&&normalizeWa(r.whatsapp)===wa;
+    })[0];
+    paintMonitoringCheck(found);done();return;
+  }
+  SB.rpc("check_monitoring_status",{p_account_id:account,p_whatsapp:wa}).then(function(r){
+    if(r.error)throw r.error;
+    paintMonitoringCheck(r.data&&r.data.length?r.data[0]:null);
+    sfx("success");
+  }).catch(function(e){
+    box.className="status-result show no";
+    box.textContent=/check_monitoring_status|function|schema cache/i.test(e.message||"")
+      ?"Cek status belum aktif di database kak. Admin perlu menjalankan SQL Patch Monitoring di Setup Backend dulu yaa."
+      :"Status belum bisa dicek kak: "+(e.message||e);
+    sfx("fail");
+  }).then(done,done);
+};
+
+/* monitoring admin: daftar, cari, filter, detail, status, catatan, signed URL */
+function monitoringSearchText(r){
+  return [r.customer_name,r.whatsapp,r.backup_contact,r.app_name,r.account_id,r.profile_pin_slot,
+    r.package_duration,r.device_type,r.login_city,r.login_province,r.status,r.admin_note]
+    .join(" ").toLowerCase();
+}
+function renderMonitoringAdmin(){
+  var box=$("monitoringAdminList");if(!box)return;
+  var q=($("monitoringSearch").value||"").trim().toLowerCase();
+  var list=DB.monitoring.filter(function(r){
+    return (monitoringFilter==="semua"||r.status===monitoringFilter)&&
+      (!q||monitoringSearchText(r).indexOf(q)>=0);
+  });
+  if(!list.length){
+    box.innerHTML='<p class="empty">'+(DB.monitoring.length?
+      "Tidak ada data monitoring yang cocok sama pencarian/filter ini 🌱":
+      "Belum ada form monitoring masuk 🌱 Form dari buyer bakal nongol di sini.")+"</p>";
+    return;
+  }
+  box.innerHTML=list.map(function(r){
+    var open=String(r.id)===String(monitoringOpenId);
+    var proofHtml=r._signedUrl||r._proofUrl
+      ? '<img src="'+esc(r._signedUrl||r._proofUrl)+'" alt="Screenshot bukti login '+esc(r.customer_name||"customer")+'">'+
+        '<div class="acts"><a href="'+esc(r._signedUrl||r._proofUrl)+'" target="_blank" rel="noopener"><button class="btn btn-soft btn-sm" type="button">Buka screenshot ukuran penuh</button></a></div>'
+      : '<button class="btn btn-soft btn-sm" type="button" data-mproof="'+esc(r.id)+'">👁️ Lihat screenshot bukti login</button>';
+    return '<div class="rowitem"><div class="rhead"><b>'+esc(r.customer_name||"-")+'</b>'+
+      '<span class="chipst">'+esc(r.app_name||"-")+'</span>'+monitoringStatusChip(r.status)+
+      '<span style="flex:1"></span><small>'+esc(fmtWibDateTime(r.created_at))+'</small></div>'+
+      '<small>WA '+esc(r.whatsapp||"-")+' · akun '+esc(r.account_id||"-")+' · beli '+esc(fmtWibDateTime(r.purchased_at))+'</small>'+
+      '<div class="acts"><button class="btn btn-soft btn-sm" type="button" data-mdetail="'+esc(r.id)+'" aria-expanded="'+(open?"true":"false")+'">'+(open?"Tutup detail":"Lihat detail")+'</button>'+
+      '<a href="'+waLink(r.whatsapp,"Halo kak "+(r.customer_name||"")+" 🌱 update Form Monitoring "+(r.app_name||"")+" kamu: status garansinya "+monitoringStatusLabel(r.status)+".")+'" target="_blank" rel="noopener"><button class="btn btn-soft btn-sm" type="button">📱 Chat WA Customer</button></a></div>'+
+      '<div class="monitoring-detail" '+(open?"":"hidden")+'>'+
+        '<div class="detail-grid">'+
+          '<div><small>Nama customer</small>'+esc(r.customer_name||"-")+'</div>'+
+          '<div><small>Nomor WA</small>'+esc(r.whatsapp||"-")+'</div>'+
+          '<div><small>Kontak cadangan</small>'+esc(r.backup_contact||"-")+'</div>'+
+          '<div><small>Tanggal & jam pembelian</small>'+esc(fmtWibDateTime(r.purchased_at))+'</div>'+
+          '<div><small>Aplikasi</small>'+esc(r.app_name||"-")+'</div>'+
+          '<div><small>Email / ID akun diterima</small>'+esc(r.account_id||"-")+'</div>'+
+          '<div><small>Profil / PIN / slot</small>'+esc(r.profile_pin_slot||"-")+'</div>'+
+          '<div><small>Durasi paket</small>'+esc(r.package_duration||"-")+'</div>'+
+          '<div><small>Tipe device</small>'+esc(r.device_type||"-")+'</div>'+
+          '<div><small>Lokasi login</small>'+esc((r.login_city||"-")+", "+(r.login_province||"-"))+'</div>'+
+          '<div><small>Form terkirim</small>'+esc(fmtWibDateTime(r.created_at))+'</div>'+
+          '<div><small>Screenshot</small>'+esc(r.proof_file_name||"bukti login")+(r.proof_size_bytes?" · "+fmtBytes(r.proof_size_bytes):"")+'</div>'+
+        '</div>'+
+        '<div class="proof-admin"><b>Screenshot bukti login</b><br>'+proofHtml+'</div>'+
+        '<div class="acts"><label style="font-weight:900">Status garansi</label>'+
+          '<select data-mstatus="'+esc(r.id)+'">'+
+          ["menunggu","aktif","ditolak"].map(function(st){
+            return '<option value="'+st+'"'+(r.status===st?" selected":"")+'>'+monitoringStatusLabel(st)+'</option>';
+          }).join("")+'</select></div>'+
+        '<div class="field"><label>Catatan admin</label>'+
+          '<textarea class="admin-note" rows="3" data-mnote="'+esc(r.id)+'" placeholder="catatan internal admin, cth: bukti login jelas, garansi aktif sampai…">'+esc(r.admin_note||"")+'</textarea></div>'+
+        '<button class="btn btn-pink btn-sm" type="button" data-msave="'+esc(r.id)+'">Simpan Status &amp; Catatan</button>'+
+      '</div></div>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-mdetail]"),function(b){
+    b.onclick=function(){
+      monitoringOpenId=String(monitoringOpenId)===String(b.dataset.mdetail)?"":b.dataset.mdetail;
+      renderMonitoringAdmin();
+    };
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-mproof]"),function(b){
+    b.onclick=function(){
+      var r=DB.monitoring.filter(function(x){return String(x.id)===String(b.dataset.mproof)})[0];
+      if(!r)return;
+      if(r._proofUrl){renderMonitoringAdmin();return}
+      if(!SB||demoAdmin||!r.proof_path){toast("Screenshot cuma bisa dibuka Admin login Supabase yaa");return}
+      b.disabled=true;b.textContent="Membuka screenshot privat…";
+      SB.storage.from(MONITORING_BUCKET).createSignedUrl(r.proof_path,600).then(function(res){
+        if(res.error)throw res.error;
+        r._signedUrl=res.data.signedUrl;
+        renderMonitoringAdmin();
+      }).catch(function(e){
+        b.disabled=false;b.textContent="👁️ Lihat screenshot bukti login";
+        toast("Screenshot gagal dibuka: "+(e.message||e));
+      });
+    };
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-msave]"),function(b){
+    b.onclick=function(){
+      var r=DB.monitoring.filter(function(x){return String(x.id)===String(b.dataset.msave)})[0];
+      if(!r)return;
+      var sel=Array.prototype.filter.call(box.querySelectorAll("[data-mstatus]"),function(x){return String(x.dataset.mstatus)===String(r.id)})[0];
+      var note=Array.prototype.filter.call(box.querySelectorAll("[data-mnote]"),function(x){return String(x.dataset.mnote)===String(r.id)})[0];
+      var status=sel?sel.value:r.status,adminNote=note?note.value.trim():r.admin_note;
+      function apply(){
+        r.status=status;r.admin_note=adminNote||null;
+        if(status!=="menunggu")r.reviewed_at=new Date().toISOString();else r.reviewed_at=null;
+        renderMonitoringAdmin();renderStats();
+        toast("Monitoring "+(r.customer_name||"")+" → "+monitoringStatusLabel(status)+" 🌱");
+      }
+      if(SB&&!demoAdmin){
+        b.disabled=true;b.textContent="Menyimpan…";
+        SB.from("monitoring_submissions").update({status:status,admin_note:adminNote||null}).eq("id",r.id)
+          .then(function(res){
+            b.disabled=false;b.textContent="Simpan Status & Catatan";
+            if(res.error){toast("Gagal simpan monitoring: "+res.error.message);return}
+            apply();
+          });
+      }else apply();
+    };
+  });
+}
+$("monitoringSearch").addEventListener("input",renderMonitoringAdmin);
+Array.prototype.forEach.call(document.querySelectorAll("[data-mfilter]"),function(b){
+  b.onclick=function(){
+    monitoringFilter=b.dataset.mfilter;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-mfilter]"),function(x){
+      x.setAttribute("aria-pressed",x===b?"true":"false");
+    });
+    renderMonitoringAdmin();sfx("tick");
+  };
+});
+$("monitoringRefresh").onclick=function(){refreshAdmin();toast("Data monitoring di-refresh ↻")};
+paintPurchaseButton();
+renderMonitoringChoices();
+renderMonitoringAdmin();
+
 /* ---------- panel admin ---------- */
 function showAdmin(on){
   $("adminView").hidden=!on;
@@ -1942,8 +2830,8 @@ function goNav(k){
   if(k==="admin"){showAdmin(true);return}
   if(k==="chat"){openChat();return}
   if(k==="guide"){goToGuide();return}
-  showAdmin(false);setNav(k==="claim"||k==="otp"?"beranda":k);
-  var target=k==="katalog"?"katalog":k==="join"?"joinReseller":(k==="claim"||k==="otp")?"bantuan":null;
+  showAdmin(false);setNav(k==="claim"||k==="otp"||k==="monitoring"?"beranda":k);
+  var target=k==="katalog"?"katalog":k==="join"?"joinReseller":k==="monitoring"?"formMonitoring":(k==="claim"||k==="otp")?"bantuan":null;
   setTimeout(function(){
     if(target)document.getElementById(target).scrollIntoView({behavior:"smooth"});
     else window.scrollTo({top:0,behavior:"smooth"});
@@ -2003,6 +2891,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#aTabs button"),function
   b.onclick=function(){
     Array.prototype.forEach.call(document.querySelectorAll("#aTabs button"),function(x){x.classList.toggle("on",x===b)});
     Array.prototype.forEach.call(document.querySelectorAll("[data-pane]"),function(p){p.hidden=p.dataset.pane!==b.dataset.tab});
+    if(b.dataset.tab==="monitoring")renderMonitoringAdmin();
     if(b.dataset.tab==="stok")renderStock();
     if(b.dataset.tab==="setup")buildSetup();
   };
@@ -2019,7 +2908,8 @@ function loadAdminData(){
     SB.from("reseller_codes").select("*").order("created_at",{ascending:false}),
     SB.from("reseller_applications").select("*").order("created_at",{ascending:false}).limit(200),
     SB.from("warranty_claims").select("*").order("created_at",{ascending:false}).limit(200),
-    SB.from("chat_messages").select("thread_id,sender,body,created_at").order("created_at",{ascending:false}).limit(300)
+    SB.from("chat_messages").select("thread_id,sender,body,created_at").order("created_at",{ascending:false}).limit(300),
+    SB.from("monitoring_submissions").select("*").order("created_at",{ascending:false}).limit(300)
   ]).then(function(rs){
     if(!rs[0].error)DB.orders=rs[0].data||[];
     if(!rs[1].error){
@@ -2038,12 +2928,13 @@ function loadAdminData(){
     if(!rs[2].error)DB.codes=rs[2].data||[];
     if(!rs[3].error)DB.applications=rs[3].data||[];
     if(!rs[4].error)DB.claims=rs[4].data||[];
+    if(rs[6]&&!rs[6].error)DB.monitoring=rs[6].data||[];
   });
 }
 function refreshAdmin(){
   if(!adminUser)return;
   loadAdminData().then(function(){
-    renderStats();renderOrders();renderThreads();renderCodes();renderApplications();renderClaims();
+    renderStats();renderOrders();renderThreads();renderCodes();renderApplications();renderClaims();renderMonitoringAdmin();
     if(adminThreadId)renderAdminMessages();
   });
 }
@@ -2064,6 +2955,7 @@ function subscribeAdmin(){
     })
     .on("postgres_changes",{event:"INSERT",schema:"public",table:"reseller_applications"},function(){if(!adminUser)return;refreshAdmin();notify("🍡 Pendaftaran reseller baru","receive")})
     .on("postgres_changes",{event:"INSERT",schema:"public",table:"warranty_claims"},function(){if(!adminUser)return;refreshAdmin();notify("🛠️ Claim garansi baru","receive")})
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"monitoring_submissions"},function(p){if(!adminUser)return;refreshAdmin();notify("🌱 Form monitoring baru — "+((p.new&&p.new.customer_name)||"customer")+" · "+((p.new&&p.new.app_name)||"app"),"receive")})
     .subscribe();
 }
 function renderStats(){
@@ -2081,6 +2973,7 @@ function renderStats(){
   }catch(e){}
   $("stJoin").textContent=DB.applications.filter(function(a){return a.status==="pending"}).length;
   $("stClaim").textContent=DB.claims.filter(function(c){return c.status==="baru"}).length;
+  if($("stMonitoring"))$("stMonitoring").textContent=DB.monitoring.filter(function(m){return m.status==="menunggu"}).length;
 }
 function statusChip(s){
   var cls=s==="done"||s==="paid"?"ok":s==="batal"?"no":"wait";
@@ -2569,6 +3462,225 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b
 
 /* ---------- SQL + Edge Function + SW (panduan setup) ---------- */
 function sqlEsc(s){return String(s).replace(/'/g,"''")}
+/* SQL Form Monitoring dipakai di SQL lengkap, SQL patch revisi, dan
+   textarea patch monitoring tersendiri. Idempotent: aman dijalankan ulang.
+   Model admin sama seperti panel lain: hanya akun Supabase Auth yang
+   dibuat admin dan pendaftaran publik dimatikan. */
+function monitoringSQL(){
+  return String.raw`-- ===== PATCH FORM MONITORING & AKTIVASI GARANSI ALORAKALY =====
+-- Jalankan di Supabase > SQL Editor (idempotent, aman diulang).
+-- Publik/anon hanya bisa INSERT form + upload screenshot.
+-- Hanya Admin login (authenticated) yang bisa membaca data, mengubah
+-- status/catatan, dan membuka screenshot lewat signed URL.
+-- Pastikan Authentication > Providers > Email > Allow new users to
+-- sign up tetap MATI, supaya authenticated hanya akun Admin.
+-- Harga, katalog, config, dan secret tidak diubah patch ini.
+
+create extension if not exists pgcrypto;
+
+create table if not exists public.monitoring_submissions (
+  id uuid primary key default gen_random_uuid(),
+  customer_name text not null check (char_length(trim(customer_name)) between 2 and 100),
+  whatsapp text not null check (whatsapp ~ '^62[0-9]{8,14}$'),
+  backup_contact text check (backup_contact is null or char_length(backup_contact) <= 160),
+  purchased_at timestamptz not null check (purchased_at >= timestamptz '2020-01-01 00:00:00+00'),
+  app_name text not null check (char_length(trim(app_name)) between 1 and 120),
+  account_id text not null check (char_length(trim(account_id)) between 3 and 160),
+  profile_pin_slot text check (profile_pin_slot is null or char_length(profile_pin_slot) <= 120),
+  package_duration text not null check (char_length(trim(package_duration)) between 1 and 80),
+  device_type text not null check (char_length(trim(device_type)) between 1 and 80),
+  login_city text not null check (char_length(trim(login_city)) between 1 and 100),
+  login_province text not null check (char_length(trim(login_province)) between 1 and 100),
+  proof_path text not null unique check (
+    proof_path ~ '^[0-9]{4}/[0-9]{2}/[0-9a-fA-F-]{36}\.(jpg|png|webp)$'
+  ),
+  proof_file_name text check (proof_file_name is null or char_length(proof_file_name) <= 160),
+  proof_mime_type text not null check (proof_mime_type in ('image/jpeg','image/png','image/webp')),
+  proof_size_bytes integer not null check (proof_size_bytes > 0 and proof_size_bytes <= 10485760),
+  status text not null default 'menunggu'
+    check (status in ('menunggu','aktif','ditolak')),
+  admin_note text check (admin_note is null or char_length(admin_note) <= 2000),
+  reviewed_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_monitoring_status_created
+  on public.monitoring_submissions (status, created_at desc);
+create index if not exists idx_monitoring_account_whatsapp
+  on public.monitoring_submissions (lower(trim(account_id)), whatsapp, created_at desc);
+create index if not exists idx_monitoring_created
+  on public.monitoring_submissions (created_at desc);
+
+comment on table public.monitoring_submissions is
+  'Form Monitoring & Aktivasi Garansi alorakaly. Publik hanya insert; Admin login membaca dan mengubah status.';
+comment on column public.monitoring_submissions.proof_path is
+  'Path screenshot bukti login di bucket privat monitoring-proofs.';
+
+create or replace function public.touch_monitoring_submission()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  new.updated_at := now();
+  if new.status in ('aktif','ditolak') and new.reviewed_at is null then
+    new.reviewed_at := now();
+  elsif new.status = 'menunggu' then
+    new.reviewed_at := null;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_touch_monitoring_submission
+  on public.monitoring_submissions;
+create trigger trg_touch_monitoring_submission
+  before update on public.monitoring_submissions
+  for each row execute function public.touch_monitoring_submission();
+
+alter table public.monitoring_submissions enable row level security;
+
+-- Cabut akses bawaan, lalu beri izin seminimal mungkin.
+revoke all on table public.monitoring_submissions from public, anon, authenticated;
+grant usage on schema public to anon, authenticated, service_role;
+grant insert on table public.monitoring_submissions to anon;
+grant select, insert, update, delete
+  on table public.monitoring_submissions to authenticated;
+grant all on table public.monitoring_submissions to service_role;
+
+-- Publik hanya boleh mengirim form baru berstatus menunggu.
+-- Tidak ada policy select/update/delete untuk anon.
+drop policy if exists p_monitoring_public_insert
+  on public.monitoring_submissions;
+create policy p_monitoring_public_insert
+  on public.monitoring_submissions
+  for insert
+  to anon
+  with check (
+    status = 'menunggu'
+    and admin_note is null
+    and reviewed_at is null
+  );
+
+-- Admin login: baca semua, ubah status/catatan, hapus bila perlu.
+drop policy if exists p_monitoring_admin_all
+  on public.monitoring_submissions;
+create policy p_monitoring_admin_all
+  on public.monitoring_submissions
+  for all
+  to authenticated
+  using (true)
+  with check (true);
+
+-- Cek status publik yang aman:
+-- wajib cocok email/ID akun + nomor WA, hasil hanya status,
+-- aplikasi, tanggal pembelian, dan tanggal form terkirim.
+create or replace function public.check_monitoring_status(
+  p_account_id text,
+  p_whatsapp text
+)
+returns table (
+  status text,
+  app_name text,
+  purchased_at timestamptz,
+  submitted_at timestamptz
+)
+language sql
+security definer
+set search_path = public, pg_temp
+as $$
+  with raw as (
+    select
+      lower(trim(coalesce(p_account_id, ''))) as account_id,
+      regexp_replace(coalesce(p_whatsapp, ''), '\D', '', 'g') as digits
+  ),
+  input as (
+    select
+      account_id,
+      case
+        when digits like '620%' then '62' || substr(digits, 4)
+        when digits like '0%' then '62' || substr(digits, 2)
+        when digits like '8%' then '62' || digits
+        else digits
+      end as whatsapp
+    from raw
+  )
+  select
+    m.status,
+    m.app_name,
+    m.purchased_at,
+    m.created_at as submitted_at
+  from public.monitoring_submissions m
+  join input i
+    on lower(trim(m.account_id)) = i.account_id
+   and m.whatsapp = i.whatsapp
+  where char_length(i.account_id) >= 3
+    and i.whatsapp ~ '^62[0-9]{8,14}$'
+  order by m.created_at desc
+  limit 1;
+$$;
+
+revoke all on function public.check_monitoring_status(text, text) from public;
+grant execute on function public.check_monitoring_status(text, text)
+  to anon, authenticated, service_role;
+
+-- Bucket screenshot bukti login: privat, maks 10MB, hanya gambar.
+insert into storage.buckets (
+  id, name, public, file_size_limit, allowed_mime_types
+) values (
+  'monitoring-proofs',
+  'monitoring-proofs',
+  false,
+  10485760,
+  array['image/jpeg','image/png','image/webp']
+)
+on conflict (id) do update set
+  name = excluded.name,
+  public = false,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+-- Publik hanya upload ke path acak yyyy/mm/uuid.ext.
+-- Tidak ada policy select/update/delete storage untuk anon.
+drop policy if exists p_monitoring_proofs_public_insert
+  on storage.objects;
+create policy p_monitoring_proofs_public_insert
+  on storage.objects
+  for insert
+  to anon
+  with check (
+    bucket_id = 'monitoring-proofs'
+    and name ~ '^[0-9]{4}/[0-9]{2}/[0-9a-fA-F-]{36}\.(jpg|png|webp)$'
+  );
+
+-- Admin login boleh membaca untuk signed URL, mengganti, dan menghapus.
+drop policy if exists p_monitoring_proofs_admin_all
+  on storage.objects;
+create policy p_monitoring_proofs_admin_all
+  on storage.objects
+  for all
+  to authenticated
+  using (bucket_id = 'monitoring-proofs')
+  with check (bucket_id = 'monitoring-proofs');
+
+-- service_role melewati RLS untuk kebutuhan backend/Edge Function;
+-- grant tabel dan RPC di atas memastikan aksesnya eksplisit.
+
+-- Realtime panel Admin untuk form monitoring baru.
+do $$
+begin
+  alter publication supabase_realtime
+    add table public.monitoring_submissions;
+exception
+  when duplicate_object then null;
+end $$;
+
+-- Cek cepat setelah Run (opsional):
+-- select id, name, public, file_size_limit, allowed_mime_types
+--   from storage.buckets where id = 'monitoring-proofs';
+-- select status, count(*) from public.monitoring_submissions group by status;`;
+}
 function buildSQL(){
   var seed=SEED_PRODUCTS.map(function(p,i){
     return "insert into public.products (name,category,description,color,sort) values ('"+sqlEsc(p[0])+"','"+sqlEsc(p[1])+"','"+sqlEsc(p[3])+"','"+sqlEsc(p[2])+"',"+i+") on conflict (name) do nothing;";
@@ -2766,6 +3878,8 @@ function buildSQL(){
 "do $$ begin",
 "  alter publication supabase_realtime add table public.warranty_claims;",
 "exception when duplicate_object then null; end $$;",
+"",
+monitoringSQL(),
 "",
 "-- ===== seed katalog alorakaly (harga & stok diisi dari panel admin) =====",
 seed,
@@ -3111,12 +4225,16 @@ function buildPatchSQL(){
 "-- cek hasil (opsional):",
 "-- select p.name, p.fulfillment_note, bool_or(coalesce(v.is_instant,false)) as ada_instant",
 "--   from public.products p left join public.variants v on v.product_id=p.id",
-"--  where p.fulfillment_note is not null group by p.name, p.fulfillment_note order by p.name;"
+"--  where p.fulfillment_note is not null group by p.name, p.fulfillment_note order by p.name;",
+"",
+"-- 8) Form Monitoring & Aktivasi Garansi + bucket privat bukti login",
+monitoringSQL()
   ].join("\n");
 }
 function buildSetup(){
   if($("sqlOut")&&!$("sqlOut").value)$("sqlOut").value=buildSQL();
   if($("patchOut"))$("patchOut").value=buildPatchSQL();
+  if($("monitoringPatchOut"))$("monitoringPatchOut").value=monitoringSQL();
   if($("edgeOut"))$("edgeOut").value=EDGE_CODE;
   if($("fcmSwOut"))$("fcmSwOut").value=FCM_SW;
   if($("swOut"))$("swOut").value=PWA_FILES;
