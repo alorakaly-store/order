@@ -684,6 +684,55 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
   .choice-chip:hover{transform:none}
 }
 
+
+/* ===== KATALOG GESER SAMPING (pilihan Laura, gaya WIbuyyyy) =====
+   Tiap kategori jadi satu baris horizontal: swipe di HP, panah/drag
+   di laptop, snap halus per kartu, halaman tidak ikut overflow. */
+#katalog{min-width:0}
+.catrow{min-width:0}
+.cathead{display:flex;align-items:center;gap:10px;margin:30px 0 0}
+.cathead h2.sec{margin:0;min-width:0}
+.swipehint{flex:none;white-space:nowrap;font-family:"Baloo 2",Quicksand,sans-serif;font-weight:800;
+  font-size:12.5px;color:var(--pink-d);background:rgba(255,255,255,.82);
+  border:1.5px dashed var(--pink);border-radius:999px;padding:4px 11px}
+.swipehint .arr{display:inline-block;animation:swipeNudge 1.6s ease-in-out infinite}
+@keyframes swipeNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.railnav{margin-left:auto;display:flex;gap:7px;flex:none}
+.railnav button{width:42px;height:42px;min-height:42px;border-radius:999px;border:2px solid var(--line);
+  background:#fff;color:var(--pink-d);font-size:25px;line-height:1;font-weight:900;display:grid;place-items:center;
+  box-shadow:0 6px 16px rgba(231,84,150,.16);transition:transform .18s cubic-bezier(.34,1.56,.64,1),opacity .18s,border-color .18s}
+.railnav button:hover:not(:disabled){transform:translateY(-2px) scale(1.07);border-color:var(--pink)}
+.railnav button:active:not(:disabled){transform:scale(.9)}
+.railnav button:disabled{opacity:.32;box-shadow:none;cursor:default}
+.catrow.no-overflow .railnav,.catrow.no-overflow .swipehint,.catrow.no-overflow .railbar{display:none}
+#catalog .grid{display:flex;overflow-x:auto;overflow-y:hidden;gap:14px;
+  margin:0 -16px;padding:14px 16px 16px;scroll-snap-type:x proximity;scroll-padding-left:16px;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+#catalog .grid::-webkit-scrollbar{display:none}
+#catalog .grid.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+#catalog .grid:focus-visible{outline:3px solid rgba(255,126,182,.55);outline-offset:-3px;border-radius:22px}
+#catalog .grid .card{flex:0 0 min(320px,84vw);scroll-snap-align:start;min-width:0}
+#catalog .card .top>div{min-width:0}
+#catalog .card:active{transform:scale(.985)}
+#catalog .var{flex-wrap:wrap;gap:6px}
+#catalog .var .vl{min-width:104px}
+.railbar{height:6px;border-radius:99px;background:rgba(183,156,237,.22);margin:0 2px;overflow:hidden}
+.railbar i{display:block;height:100%;width:30%;border-radius:99px;
+  background:linear-gradient(90deg,var(--berry),var(--pink),var(--grape),var(--sky));
+  transition:transform .12s linear;will-change:transform}
+/* chip kategori ikut satu baris geser samping */
+.cats{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px;
+  scroll-snap-type:x proximity;scroll-padding-left:16px;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;scroll-snap-align:start}
+@media(min-width:900px){#catalog .grid .card{flex-basis:324px}}
+@media(max-width:560px){
+  .cathead{gap:7px}
+  .swipehint{font-size:11.5px;padding:4px 9px}
+  .railnav button{width:38px;height:38px;min-height:38px;font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){#catalog .grid{scroll-behavior:auto}.swipehint .arr{animation:none}}
 </style>
 </head>
 <body>
@@ -761,7 +810,7 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
   <h2 class="sec" id="guideTitle">🍓 Guide / Cara Order ✿</h2>
   <p class="secsub">🍓 ‥ cara order ── pilih app/tools → isi form → checkout &amp; bayar → akun siap dipakai. Cek tanda kecil di kartunya yaa: ⚡ Instant · 🔐 OTP · 📧 Email · 📄 Janjian · 🏪 Admin. Habis login, jangan lupa isi <b>Form Monitoring</b> biar garansi aktif. Di bawah juga ada panduan <b>report/claim garansi</b> &amp; <b>request OTP</b> yaa.</p>
   <div class="info">
-    <div class="infocard"><h3>1. Pilih app/tools 🛍️</h3><p>Pilih app/tools &amp; plan-nya di katalog. Reseller masuk pakai kode akses buat lihat harga reseller, buyer bisa tanya admin di live chat.</p></div>
+    <div class="infocard"><h3>1. Pilih app/tools 🛍️</h3><p>Pilih app/tools &amp; plan-nya di katalog — tiap kategori digeser ke samping yaa. Reseller masuk pakai kode akses buat lihat harga reseller, buyer bisa tanya admin di live chat.</p></div>
     <div class="infocard"><h3>2. Isi form &amp; checkout 💬</h3><p>Isi form, checkout &amp; bayar. Format order otomatis dibuat — tinggal kirim ke WA admin / live chat. Kalau kartunya ada tanda 📧, kolom <b>email buyer wajib diisi</b> di keranjang. Tanda 🏪 artinya diproses admin — tunggu konfirmasi dulu yaa.</p>
       <div class="paychips"><span>QRIS</span><span>DANA</span><span>OVO</span><span>GoPay</span><span>ShopeePay</span><span>Bank</span></div></div>
     <div class="infocard"><h3>3. Akun siap dipakai ⚡</h3><p>Setelah pembayaran terkonfirmasi, akun siap dipakai. ⚡ langsung dikasih · 🔐 standby OTP pas login pertama · 📧 diproses ke email buyer · 📄 janjian + kirim dokumen ke admin.</p></div>
@@ -1477,6 +1526,62 @@ function beep(){sfx("receive")}
 function notify(t,sound){toast(t);if(sound)sfx(sound);if(navigator.vibrate)navigator.vibrate([60,40,60])}
 function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();return Promise.resolve()}
 
+/* ===== katalog geser samping: header kategori + panah + progress ===== */
+function railOpen(cat){var c=escHtml(cat);
+  return '<section class="catrow" aria-label="Kategori '+c+'"><div class="cathead"><h2 class="sec">'+c+'</h2>'+
+  '<span class="swipehint" aria-hidden="true">geser <span class="arr">\u2192</span></span>'+
+  '<div class="railnav"><button type="button" data-rail="-1" aria-label="Geser kategori '+c+' ke kiri">\u2039</button>'+
+  '<button type="button" data-rail="1" aria-label="Geser kategori '+c+' ke kanan">\u203a</button></div></div>'+
+  '<div class="grid rail" tabindex="0" role="region" aria-label="Daftar '+c+', geser ke samping">'}
+function railClose(){return '</div><div class="railbar" aria-hidden="true"><i></i></div></section>'}
+function initRails(){
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll("#catalog .catrow"),function(row){
+    var rail=row.querySelector(".rail"),bar=row.querySelector(".railbar i"),btns=row.querySelectorAll("[data-rail]");
+    if(!rail||!btns.length)return;
+    function update(){
+      var max=rail.scrollWidth-rail.clientWidth,over=max>8;
+      row.classList.toggle("no-overflow",!over);
+      btns[0].disabled=rail.scrollLeft<=4;
+      btns[1].disabled=!over||rail.scrollLeft>=max-4;
+      if(bar){var w=over?Math.max(12,rail.clientWidth/rail.scrollWidth*100):100;
+        bar.style.width=w+"%";
+        bar.style.transform="translateX("+(over?(rail.scrollLeft/max)*(100-w)/w*100:0)+"%)"}
+    }
+    var tick=false;
+    rail.addEventListener("scroll",function(){
+      if(tick)return;tick=true;
+      requestAnimationFrame(function(){tick=false;update()});
+    },{passive:true});
+    Array.prototype.forEach.call(btns,function(b){
+      b.onclick=function(){rail.scrollBy({left:(+b.dataset.rail)*Math.max(260,rail.clientWidth*.82),
+        behavior:reduce?"auto":"smooth"})};
+    });
+    /* drag pakai mouse di laptop; sentuhan HP tetap scroll bawaan */
+    var down=false,moved=false,startX=0,startL=0;
+    rail.addEventListener("pointerdown",function(e){
+      if(e.pointerType!=="mouse"||e.button!==0)return;
+      down=true;moved=false;startX=e.clientX;startL=rail.scrollLeft});
+    rail.addEventListener("pointermove",function(e){
+      if(!down)return;var dx=e.clientX-startX;
+      if(!moved&&Math.abs(dx)>7){moved=true;rail.classList.add("dragging");
+        try{rail.setPointerCapture(e.pointerId)}catch(err){}}
+      if(moved)rail.scrollLeft=startL-dx});
+    function endDrag(){
+      if(!down)return;down=false;rail.classList.remove("dragging");
+      if(moved){var kill=function(ev){ev.preventDefault();ev.stopPropagation()};
+        document.addEventListener("click",kill,{capture:true,once:true});
+        setTimeout(function(){document.removeEventListener("click",kill,{capture:true})},80)}}
+    rail.addEventListener("pointerup",endDrag);
+    rail.addEventListener("pointercancel",endDrag);
+    update();requestAnimationFrame(update);setTimeout(update,550);
+  });
+  if(!window.__railResize){window.__railResize=1;
+    window.addEventListener("resize",function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#catalog .rail"),function(r){
+        r.dispatchEvent(new Event("scroll"))})})}
+}
+
 /* katalog */
 function renderCats(){$("cats").innerHTML=CATS.map(function(c){return '<button type="button" data-cat="'+c+'" class="'+(state.cat===c?"on":"")+'">'+c+'</button>'}).join("");
   Array.prototype.forEach.call($("cats").children,function(b){b.onclick=function(){state.cat=b.dataset.cat;renderCats();renderCatalog()}})}
@@ -1485,7 +1590,7 @@ function renderCatalog(){
   PRODUCTS.forEach(function(p,pi){
     if(state.cat!=="Semua"&&p[1]!==state.cat)return;
     if(state.q&&(p[0]+" "+p[1]+" "+p[3]).toLowerCase().indexOf(state.q)<0)return;
-    if(p[1]!==lastCat){if(lastCat)html+="</div>";html+='<h2 class="sec">'+p[1]+'</h2><div class="grid">';lastCat=p[1]}
+    if(p[1]!==lastCat){if(lastCat)html+=railClose();html+=railOpen(p[1]);lastCat=p[1]}
     shown++;
     html+='<article class="card"><div class="top"><div class="avatar" style="background:'+p[2]+'">'+p[0].charAt(0)+'</div><div><h3>'+p[0]+appBadge(p[0])+'</h3><div class="cat">'+p[1]+'</div></div></div><p class="desc">'+p[3]+'</p><div class="vars">';
     if(state.ress){
@@ -1495,8 +1600,8 @@ function renderCatalog(){
     }
     html+="</div></article>";
   });
-  if(lastCat)html+="</div>";
-  $("catalog").innerHTML=html;$("empty").hidden=shown>0;
+  if(lastCat)html+=railClose();
+  $("catalog").innerHTML=html;$("empty").hidden=shown>0;initRails();
   Array.prototype.forEach.call(document.querySelectorAll("[data-add]"),function(b){b.onclick=function(){var s=b.dataset.add.split(":");addCart(+s[0],+s[1])}});
   Array.prototype.forEach.call(document.querySelectorAll("[data-ask]"),function(b){b.onclick=function(){openChat();sendChat("Halo kak, mau tanya harga buyer "+b.dataset.ask+" dong ✿",true)}});
   observeReveals();
@@ -1737,7 +1842,7 @@ function observeReveals(){
 }
 /* ripple di tombol */
 document.addEventListener("pointerdown",function(e){
-  var btn=e.target.closest?e.target.closest(".btn,.add,.cats button,.quick button,.mode button,.qty button,.chatfoot button"):null;
+  var btn=e.target.closest?e.target.closest(".btn,.add,.railnav button,.cats button,.quick button,.mode button,.qty button,.chatfoot button"):null;
   if(!btn||RM)return;
   var r=btn.getBoundingClientRect(),size=Math.max(r.width,r.height);
   var rip=document.createElement("span");rip.className="ripple";
@@ -1750,6 +1855,7 @@ document.addEventListener("click",function(e){
   if(e.target.id==="overlay"){sfx("close");return}
   var btn=e.target.closest?e.target.closest("button,a"):null;
   if(!btn)return;
+  if(btn.hasAttribute("data-rail")){sfx("whoosh");return}
   if(btn.hasAttribute("data-add")){sfx("coin");burstAt(btn,16);flyToCart(btn);return}
   if(btn.hasAttribute("data-ask")){sfx("ask");return}
   if(btn.hasAttribute("data-cat")){var sib=Array.prototype.indexOf.call(btn.parentNode.children,btn);sfx("tick",Math.max(0,sib));return}
@@ -1900,7 +2006,7 @@ renderCatalog = function(){
     if(state.cat!=="Semua"&&p[1]!==state.cat)return;
     if(state.q&&(p[0]+" "+p[1]+" "+p[3]).toLowerCase().indexOf(state.q)<0)return;
     if(state.instantOnly&&!productHasInstant(pi))return;
-    if(p[1]!==lastCat){if(lastCat)html+="</div>";html+='<h2 class="sec">'+esc(p[1])+'</h2><div class="grid">';lastCat=p[1]}
+    if(p[1]!==lastCat){if(lastCat)html+=railClose();html+=railOpen(p[1]);lastCat=p[1]}
     shown++;
     var anyInstant=productHasInstant(pi);
     html+='<article class="card"><div class="top"><div class="avatar" style="background:'+esc(p[2])+'">'+esc(p[0].charAt(0))+'</div><div><h3>'+esc(p[0])+(anyInstant?' <span class="instantbadge">⚡ Instant</span>':(appBadge(p[0])||' <span class="manualbadge">🏪 Admin</span>'))+'</h3><div class="cat">'+esc(p[1])+'</div></div></div><p class="desc">'+esc(p[3])+'</p><div class="vars">';
@@ -1918,8 +2024,8 @@ renderCatalog = function(){
     }
     html+="</div></article>";
   });
-  if(lastCat)html+="</div>";
-  $("catalog").innerHTML=html;$("empty").hidden=shown>0;
+  if(lastCat)html+=railClose();
+  $("catalog").innerHTML=html;$("empty").hidden=shown>0;initRails();
   if(state.instantOnly&&!shown)$("empty").innerHTML="Belum ada plan ⚡ Instant kak 🥺 Plan lain tetap bisa order sesuai tanda di kartunya yaa.";
   Array.prototype.forEach.call(document.querySelectorAll("[data-add]"),function(b){b.onclick=function(){var s=b.dataset.add.split(":");addCart(+s[0],+s[1])}});
   Array.prototype.forEach.call(document.querySelectorAll("[data-ask]"),function(b){b.onclick=function(){openChat();sendChat("Halo kak, mau tanya harga buyer "+b.dataset.ask+" dong ✿",true)}});
