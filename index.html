@@ -433,6 +433,11 @@ h2.sec{background:linear-gradient(90deg,var(--berry),var(--grape),#1d9db8,var(--
 .passwrap{display:flex;gap:8px}.passwrap input{flex:1;min-width:0}
 .passwrap button{flex:none;border:2px solid var(--line);background:var(--chip);border-radius:14px;padding:0 14px;font-weight:900}
 .pwchip{font-family:ui-monospace,Menlo,monospace;background:#2b2140;color:#ffeef7;border-radius:10px;padding:3px 10px;font-weight:700;word-break:break-all}
+.codebox{border:2px dashed var(--pink);background:#fff5fa;border-radius:16px;padding:12px 14px;margin-top:10px;font-weight:800}
+.codebox b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:.5px;color:var(--pink-d);word-break:break-all;margin:2px 0}
+.codebox .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.codebox a{text-decoration:none}
+.codebox .btn-green,.rowitem .acts .btn-green{width:auto}
 .instanttoggle{border:2px dashed var(--lav);background:#f7f3ff;color:var(--muted);border-radius:999px;
   padding:8px 15px;font-weight:900;font-family:"Baloo 2",Quicksand,sans-serif;min-height:38px}
 .instanttoggle[aria-pressed="true"]{background:linear-gradient(90deg,#ffe066,#ffb26b);border:2px solid #f5a623;color:#5b3a00;
@@ -1139,7 +1144,7 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
 
     <div class="admincard" data-pane="join" hidden>
       <b style="font-family:'Baloo 2',sans-serif;font-size:18px">Pendaftaran reseller 🍡</b>
-      <p class="hint" style="text-align:left">Form join reseller dari web masuk ke sini. <b>Acc / Tolak</b> di sini, lalu invite grup &amp; pemberian kode akses tetap manual dari admin (chat WA pendaftar, buat kode di tab Kode Reseller).</p>
+      <p class="hint" style="text-align:left">Form join reseller dari web masuk ke sini. Klik <b>✓ Acc + Kode Otomatis</b> — kode akses urut berikutnya (<b>ALORA-RESS-001</b>, lalu <b>002</b>, dst) langsung dibuat dan terhubung ke nama/WA pendaftar, tampil siap <b>copy</b> atau <b>kirim WA berisi kode</b>. Invite grup tetap manual dari admin.</p>
       <div id="joinAdminList"></div>
     </div>
 
@@ -1173,10 +1178,16 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
 
     <div class="admincard" data-pane="kode" hidden>
       <b style="font-family:'Baloo 2',sans-serif;font-size:18px">Kode akses reseller 🔑</b>
-      <div class="field"><label for="kCode">Kode baru</label><input id="kCode" placeholder="cth: ALORA-RESS-01" style="text-transform:uppercase"></div>
-      <div class="field"><label for="kLabel">Label / nama reseller</label><input id="kLabel" placeholder="nama toko reseller"></div>
+      <p class="hint" style="text-align:left">Kode otomatis urut <b>ALORA-RESS-001</b> → <b>002</b> → <b>003</b> dst, gak perlu ngetik nomor manual lagi. Nomor berikutnya ngikutin nomor <b>ALORA-RESS-###</b> terbesar yang sudah ada dan dikunci server pas dibuat, jadi dua admin barengan gak bentrok. Kode lama/manual tetap bisa dipakai.</p>
+      <p class="hint" style="text-align:left">Kode otomatis berikutnya: <b id="kNext">ALORA-RESS-001</b> <span>(pratinjau dari daftar saat ini; nomor final dikunci server)</span></p>
+      <div class="field"><label for="kLabel">Label / nama reseller</label><input id="kLabel" placeholder="nama / nama toko reseller"></div>
+      <div class="field"><label for="kWa">No. WA reseller (boleh kosong, buat tombol kirim kode)</label><input id="kWa" type="tel" inputmode="tel" placeholder="cth: 0812xxxxxxx"></div>
       <div class="field"><label for="kExp">Berlaku sampai (boleh kosong)</label><input id="kExp" type="date"></div>
-      <button class="btn btn-pink" id="kAdd" type="button" style="width:100%">Buat Kode Reseller</button>
+      <button class="btn btn-pink" id="kAuto" type="button" style="width:100%">🔑 Buat Kode Otomatis</button>
+      <div class="codebox" id="kAutoResult" hidden></div>
+      <p class="hint" style="text-align:left;margin-top:16px">Mau kode custom? Kode manual tetap bisa dibuat di bawah ini.</p>
+      <div class="field"><label for="kCode">Kode manual</label><input id="kCode" placeholder="cth: KODE-MANUAL-01" style="text-transform:uppercase"></div>
+      <button class="btn btn-soft" id="kAdd" type="button" style="width:100%">Buat Kode Manual</button>
       <div id="codeList" style="margin-top:12px"></div>
     </div>
 
@@ -1190,7 +1201,7 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
         <li><b>Authentication → Users → Add user</b>: buat email + password admin. Lalu <b>Authentication → Providers → Email</b>: matikan <i>Allow new users to sign up</i> biar cuma admin yang bisa login.</li>
         <li><b>Project Settings → API</b>: copy <b>anon public key</b>, tempel di kolom ini lalu klik Sambungkan. Buat permanen, tempel juga ke <code>SUPABASE_ANON_KEY</code> di CONFIG dalam file <code>index.html</code> sebelum upload ke GitHub.</li>
         <li>Login admin, buka mode Reseller pakai kode lama, lalu tab <b>Stok &amp; Harga → Sinkron Harga ke Supabase</b>.</li>
-        <li>Buat kode reseller baru di tab <b>Kode Reseller</b> — kode itu yang membuka harga dari database.</li>
+        <li>Buat kode reseller di tab <b>Kode Reseller → 🔑 Buat Kode Otomatis</b> (urut <b>ALORA-RESS-001</b>, <b>002</b>, dst) — kode itu yang membuka harga dari database. Acc pendaftaran di tab <b>Pendaftaran Reseller</b> juga otomatis membuat kode berikutnya buat pendaftar itu.</li>
       </ol>
       <div class="field"><label for="cfgAnon">Supabase anon public key</label><input id="cfgAnon" placeholder="eyJhbGciOi…"></div>
       <button class="btn btn-pink btn-sm" id="cfgConnect" type="button">Sambungkan Supabase</button>
@@ -1198,13 +1209,17 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
       <textarea class="code" id="sqlOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="sqlOut">📋 Copy SQL</button>
       <h3>2b. SQL patch revisi (database live yang sudah jalan)</h3>
-      <p class="hint" style="text-align:left">Database alorakaly yang sudah live cukup jalankan patch kecil ini sekali di SQL Editor (aman diulang): nambah tanda <b>Instant</b> per plan, tabel <b>pendaftaran reseller</b> &amp; <b>claim garansi</b> (password claim cuma bisa dibaca admin), <b>nama buyer di chat</b> + <b>cuplikan pesan terakhir</b> buat Inbox, plus <b>tanda katalog</b>: plan bertanda 🔐/📧/📄 <code>is_instant</code>-nya dimatikan, catatan per produk disimpan di <code>products.fulfillment_note</code> (DazzCam: email customer + OTP admin), dan rekapan order dapat kolom <code>buyer_email</code> + <code>order_notes</code> biar email buyer &amp; tanda order ikut tercatat. Patch ini juga sudah termasuk <b>Form Monitoring &amp; Aktivasi Garansi</b> lengkap dengan bucket privat <code>monitoring-proofs</code> (detailnya ada di langkah 2c). Harga katalog &amp; config gak diubah. Langkah live: upload <code>index.html</code> terbaru, jalankan patch ini sekali, lalu refresh web buyer &amp; Admin. Biar judul notif ikut memuat nama buyer + cuplikan pesan, <b>deploy ulang Edge Function</b> di langkah 4 dan <b>upload ulang <code>firebase-messaging-sw.js</code></b> di langkah 5 setelah patch ini jalan.</p>
+      <p class="hint" style="text-align:left">Database alorakaly yang sudah live cukup jalankan patch kecil ini sekali di SQL Editor (aman diulang): nambah tanda <b>Instant</b> per plan, tabel <b>pendaftaran reseller</b> &amp; <b>claim garansi</b> (password claim cuma bisa dibaca admin), <b>nama buyer di chat</b> + <b>cuplikan pesan terakhir</b> buat Inbox, plus <b>tanda katalog</b>: plan bertanda 🔐/📧/📄 <code>is_instant</code>-nya dimatikan, catatan per produk disimpan di <code>products.fulfillment_note</code> (DazzCam: email customer + OTP admin), dan rekapan order dapat kolom <code>buyer_email</code> + <code>order_notes</code> biar email buyer &amp; tanda order ikut tercatat. Patch ini juga sudah termasuk <b>Form Monitoring &amp; Aktivasi Garansi</b> lengkap dengan bucket privat <code>monitoring-proofs</code> (detailnya ada di langkah 2c) dan <b>Kode Reseller Otomatis</b> <code>ALORA-RESS-001</code>, <code>002</code>, dst lewat RPC atomik khusus Admin (detailnya ada di langkah 2d). Form <b>Join Reseller</b> &amp; <b>Claim Garansi</b> bersifat insert-only buat publik (anon cuma boleh insert, tanpa select/returning; Admin login yang membaca/mengubah) — kalau notif pendaftaran masuk tapi daftar Admin kosong, upload <code>index.html</code> terbaru lalu jalankan patch ini lagi. Harga katalog &amp; config gak diubah. Langkah live: upload <code>index.html</code> terbaru, jalankan patch ini sekali, lalu refresh web buyer &amp; Admin. Biar judul notif ikut memuat nama buyer + cuplikan pesan, <b>deploy ulang Edge Function</b> di langkah 4 dan <b>upload ulang <code>firebase-messaging-sw.js</code></b> di langkah 5 setelah patch ini jalan.</p>
       <textarea class="code" id="patchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="patchOut">📋 Copy SQL Patch Revisi</button>
       <h3>2c. SQL patch Form Monitoring &amp; Aktivasi Garansi</h3>
       <p class="hint" style="text-align:left">Jalankan patch ini <b>sekali</b> di Supabase → SQL Editor (idempotent, aman diulang) sebelum Form Monitoring dipakai live. Patch membuat tabel <code>monitoring_submissions</code>, RLS publik hanya insert, RPC cek status yang hanya mengembalikan status/tanggal/aplikasi, bucket storage privat <code>monitoring-proofs</code> (JPG/PNG/WEBP maks 10MB), policy storage, realtime Admin, dan grant <code>service_role</code>. Hanya Admin yang login (authenticated) yang bisa membaca data, mengubah status/catatan, dan membuka screenshot lewat signed URL. Pastikan pendaftaran akun publik di Supabase Auth tetap dimatikan seperti langkah 1. Harga, katalog, config, dan secret tidak diubah. Setelah SQL sukses, upload <code>index.html</code> terbaru lalu refresh web buyer &amp; Admin.</p>
       <textarea class="code" id="monitoringPatchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="monitoringPatchOut">📋 Copy SQL Patch Monitoring</button>
+      <h3>2d. SQL patch Kode Reseller Otomatis (ALORA-RESS-001, 002, …)</h3>
+      <p class="hint" style="text-align:left">Jalankan patch ini <b>sekali</b> di Supabase → SQL Editor (idempotent, aman diulang) sebelum tombol <b>Buat Kode Otomatis</b> / Acc pendaftaran dipakai live. Patch menambah kolom <code>whatsapp</code> + <code>application_id</code> di <code>reseller_codes</code> dan RPC <code>create_next_reseller_code(label, whatsapp, expires, application_id)</code> yang <b>hanya bisa dipanggil Admin login (authenticated)</b> — anon/publik ditolak. Nomor urut dikunci <code>pg_advisory_xact_lock</code> di dalam RPC, jadi dua admin yang klik bersamaan antre dan tidak bentrok; nomor berikutnya mengikuti nomor <b>ALORA-RESS-###</b> terbesar yang sudah ada, kode lama/manual tetap bisa dipakai. Acc pendaftaran yang sama dua kali mengembalikan kode yang sama, tidak dobel. Patch ini juga memastikan form Join Reseller insert-only buat publik (grant insert anon + policy pending, tanpa select publik; Admin authenticated yang select/update). Pastikan pendaftaran akun publik di Supabase Auth tetap dimatikan seperti langkah 1. Harga, katalog, config, dan secret tidak diubah. Setelah SQL sukses, upload <code>index.html</code> terbaru, refresh Admin, lalu tes: buat kode otomatis (dapat nomor berikutnya), buat lagi (nomornya naik satu), dan Acc satu pendaftaran buat cek kodenya tampil siap copy + tombol kirim WA.</p>
+      <textarea class="code" id="autoCodePatchOut" readonly></textarea>
+      <button class="btn btn-soft btn-sm" type="button" data-copy="autoCodePatchOut">📋 Copy SQL Patch Kode Otomatis</button>
       <h3>3. Notif admin Firebase (FCM)</h3>
       <ol>
         <li>Firebase Console → buat project → <b>Add app → Web</b> → copy <code>firebaseConfig</code> (JSON) ke kolom bawah. Buat permanen tempel ke <code>FIREBASE_CONFIG</code> di CONFIG file.</li>
@@ -2116,7 +2131,10 @@ function scrollToId(id){showAdmin(false);setTimeout(function(){document.getEleme
 $("quickJoin").onclick=function(){$("chatPanel").classList.remove("open");state.chatOpen=false;scrollToId("joinReseller")};
 $("quickClaim").onclick=function(){$("chatPanel").classList.remove("open");state.chatOpen=false;scrollToId("bantuan")};
 
-/* join reseller: form publik -> daftar Admin (acc/tolak), invite grup + kode manual */
+/* join reseller: form publik -> daftar Admin; acc = kode otomatis urut, invite grup manual.
+   Insert TANPA .select() returning: anon cuma boleh insert dan tidak boleh
+   select reseller_applications, jadi insert+returning gagal/rollback dan
+   daftar Admin kosong padahal ping live chat jalan. Jangan ditambah lagi. */
 $("jSend").onclick=function(){
   var name=$("jName").value.trim(),platform=$("jPlatform").value,
       shop=$("jShop").value.trim(),wa=$("jWa").value.trim();
@@ -2124,8 +2142,9 @@ $("jSend").onclick=function(){
   if(!shop){toast("Isi username / link toko dulu yaa kak 🍡");$("jShop").focus();return}
   if(wa.replace(/\D/g,"").length<9){toast("Isi no. WA aktif yang bener yaa, buat invite grup 🍓");$("jWa").focus();return}
   var row={id:"local-"+Date.now(),name:name,platform:platform,shop:shop,wa:wa,status:"pending",created_at:new Date().toISOString()};
-  function done(msg){
-    DB.applications.unshift(row);refreshAdmin();
+  function done(msg,saved){
+    if(!saved)DB.applications.unshift(row);
+    refreshAdmin();
     $("jDone").hidden=false;
     $("jName").value="";$("jShop").value="";$("jWa").value="";
     notify(msg||"Pendaftaran reseller terkirim ke mimin 🍡✿","success");
@@ -2136,7 +2155,7 @@ $("jSend").onclick=function(){
   }
   if(SB){
     SB.from("reseller_applications").insert({name:name,platform:platform,shop:shop,wa:wa,status:"pending"})
-      .select().single().then(function(r){
+      .then(function(r){
         if(r.error){
           /* tabel belum dibuat (SQL patch belum dijalankan): jangan sampai hilang, titip ke live chat */
           openChat();
@@ -2146,12 +2165,15 @@ $("jSend").onclick=function(){
           toast("Form terkirim ke live chat admin 🍡 (daftar Admin aktif setelah SQL patch dijalankan)");
           $("jDone").hidden=false;return;
         }
-        row=r.data;done();
+        done(null,true);
       }).catch(function(){toast("Gagal kirim kak, coba lagi / chat admin yaa 🥺")});
   }else done("Pendaftaran tercatat di sesi demo ini 🍡 (live setelah Supabase + SQL patch aktif)");
 };
 
-/* claim garansi: masuk daftar Admin, password TIDAK pernah tampil publik / di chat */
+/* claim garansi: masuk daftar Admin, password TIDAK pernah tampil publik / di chat.
+   Insert TANPA .select() returning juga: anon cuma boleh insert dan tidak
+   boleh select warranty_claims (password hanya Admin), jadi returning
+   bikin claim gagal masuk Admin. */
 $("gSend").onclick=function(){
   var app=$("gApp").value.trim(),users=$("gUsers").value.trim(),pass=$("gPass").value;
   if(!app){toast("Isi nama aplikasinya dulu yaa kak 🛠️");$("gApp").focus();return}
@@ -2160,8 +2182,9 @@ $("gSend").onclick=function(){
   var row={id:"local-"+Date.now(),invoice:$("gInvoice").value.trim(),app_name:app,
     plan_type:$("gType").value,user_count:users,account_email:$("gEmail").value.trim(),
     account_password:pass,issue:$("gIssue").value.trim(),status:"baru",created_at:new Date().toISOString()};
-  function done(msg){
-    DB.claims.unshift(row);refreshAdmin();
+  function done(msg,saved){
+    if(!saved)DB.claims.unshift(row);
+    refreshAdmin();
     $("gPass").value="";$("gIssue").value="";
     notify(msg||"Claim garansi terkirim ke admin 🛠️ antrean 0–3x24 jam yaa","claim");
     sendChat("🛠️ Claim garansi baru masuk dari form web — "+app+" ("+row.plan_type+", "+users+" user, invoice "+(row.invoice||"-")+"). Detail + password ada di Panel Admin > Claim Garansi yaa min ✿",true);
@@ -2169,7 +2192,7 @@ $("gSend").onclick=function(){
   if(SB){
     SB.from("warranty_claims").insert({invoice:row.invoice,app_name:app,plan_type:row.plan_type,
       user_count:users,account_email:row.account_email,account_password:pass,issue:row.issue,status:"baru"})
-      .select().single().then(function(r){
+      .then(function(r){
         if(r.error){
           openChat();
           sendChat(["🛠️ FORM GARANSI — @alorakalystore","✿ Kode Invoice : "+(row.invoice||"-"),
@@ -2180,7 +2203,7 @@ $("gSend").onclick=function(){
           toast("Claim terkirim ke live chat admin 🛠️ password belum ikut — kirim ke admin setelah diminta yaa");
           return;
         }
-        row=r.data;done();
+        done(null,true);
       }).catch(function(){toast("Gagal kirim kak, coba lagi / chat admin yaa 🥺")});
   }else done("Claim tercatat di sesi demo ini 🛠️ (live setelah Supabase + SQL patch aktif)");
 };
@@ -2892,6 +2915,8 @@ Array.prototype.forEach.call(document.querySelectorAll("#aTabs button"),function
     Array.prototype.forEach.call(document.querySelectorAll("#aTabs button"),function(x){x.classList.toggle("on",x===b)});
     Array.prototype.forEach.call(document.querySelectorAll("[data-pane]"),function(p){p.hidden=p.dataset.pane!==b.dataset.tab});
     if(b.dataset.tab==="monitoring")renderMonitoringAdmin();
+    if(b.dataset.tab==="kode")renderCodes();
+    if(b.dataset.tab==="join")renderApplications();
     if(b.dataset.tab==="stok")renderStock();
     if(b.dataset.tab==="setup")buildSetup();
   };
@@ -3151,16 +3176,110 @@ $("syncPrices").onclick=function(){
   Promise.all(jobs).then(function(){toast("Harga reseller tersinkron ke Supabase ☁️✓");sfx("success")});
 };
 
-/* kode reseller */
+/* kode reseller otomatis: ALORA-RESS-001, 002, 003, dst.
+   Nomor final dibuat + dikunci server lewat RPC Supabase
+   create_next_reseller_code (pg_advisory_xact_lock di dalam RPC),
+   jadi dua admin yang klik bersamaan tidak bentrok dan nomor
+   berikutnya mengikuti ALORA-RESS-### terbesar yang sudah ada.
+   Hitungan lokal di bawah cuma buat pratinjau + mode demo sesi ini;
+   data live tidak pernah menghitung nomor dari daftar browser. */
+function waLink(num,text){
+  var d=String(num||"").replace(/\D/g,"");
+  if(d.indexOf("0")===0)d="62"+d.slice(1);
+  else if(d.indexOf("8")===0)d="62"+d;
+  return "https://wa.me/"+d+(text?"?text="+encodeURIComponent(text):"");
+}
+function nextCodePreview(){
+  var max=0;
+  DB.codes.forEach(function(c){
+    var m=/^ALORA-RESS-(\d+)$/i.exec(String(c.code||"").trim());
+    if(m)max=Math.max(max,parseInt(m[1],10)||0);
+  });
+  var n=String(max+1);
+  while(n.length<3)n="0"+n;
+  return "ALORA-RESS-"+n;
+}
+function codeForApplication(a){
+  if(!a)return null;
+  return DB.codes.filter(function(c){
+    return c.application_id&&String(c.application_id)===String(a.id);
+  })[0]||null;
+}
+function resellerCodeWaText(name,code){
+  return "Halo kak "+name+" 🍡 pendaftaran reseller @alorakalystore-nya sudah di-acc yaa. "+
+    "Kode akses reseller kamu: "+code+" 🔑 Pakai kode itu di web alorakaly mode Reseller "+
+    "buat buka harga reseller yaa. Invite group resellernya menyusul dari mimin ✿";
+}
+function bindCodeCopyButtons(scope){
+  Array.prototype.forEach.call((scope||document).querySelectorAll("[data-codecopy]"),function(b){
+    b.onclick=function(){
+      copyText(b.dataset.codecopy).then(function(){toast("Kode "+b.dataset.codecopy+" tersalin 📋🔑")});
+    };
+  });
+}
+function showAutoCodeResult(row){
+  var box=$("kAutoResult");if(!box||!row)return;
+  box.hidden=false;
+  box.innerHTML="<span>Kode aksesnya siap dikirim 🔑</span><b>"+esc(row.code)+"</b>"+
+    "<small>"+esc(row.label||"-")+(row.whatsapp?" · WA "+esc(row.whatsapp):"")+"</small>"+
+    '<div class="acts"><button class="btn btn-pink btn-sm" type="button" data-codecopy="'+esc(row.code)+'">📋 Copy Kode</button>'+
+    (row.whatsapp?'<a href="'+waLink(row.whatsapp,resellerCodeWaText(String(row.label||"kak").replace(/\s*\(.*\)\s*$/,""),row.code))+'" target="_blank" rel="noopener"><button class="btn btn-green btn-sm" type="button">📱 Kirim WA Berisi Kode</button></a>':"")+
+    "</div>";
+  bindCodeCopyButtons(box);
+}
+function upsertLocalCode(row){
+  var ix=-1;
+  DB.codes.forEach(function(c,i){if(String(c.id)===String(row.id))ix=i});
+  if(ix>=0)DB.codes[ix]=row;else DB.codes.unshift(row);
+}
+function createAutoResellerCode(opts){
+  opts=opts||{};
+  if(SB&&!demoAdmin){
+    var appId=opts.application_id||null;
+    if(appId&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(appId)))appId=null;
+    return SB.rpc("create_next_reseller_code",{
+      p_label:opts.label||null,
+      p_whatsapp:opts.whatsapp||null,
+      p_expires_at:opts.expires_at||null,
+      p_application_id:appId
+    }).then(function(r){
+      if(r.error)throw r.error;
+      var row=Array.isArray(r.data)?r.data[0]:r.data;
+      if(!row||!row.code)throw new Error("kode kosong dari server");
+      upsertLocalCode(row);
+      return row;
+    });
+  }
+  /* mode demo lokal: nomor urut dari daftar sesi ini saja */
+  if(opts.application_id){
+    var existing=codeForApplication({id:opts.application_id});
+    if(existing)return Promise.resolve(existing);
+  }
+  var row={id:"local-"+Date.now(),code:nextCodePreview(),label:opts.label||"",
+    whatsapp:opts.whatsapp||"",application_id:opts.application_id||null,
+    expires_at:opts.expires_at||null,active:true,created_at:new Date().toISOString()};
+  DB.codes.unshift(row);
+  return Promise.resolve(row);
+}
+function autoCodeErrorToast(e){
+  var msg=(e&&e.message)||String(e||"");
+  if(/create_next_reseller_code|schema cache|PGRST202|does not exist/i.test(msg))
+    toast("Kode otomatis belum aktif — jalankan SQL patch 2d (Kode Reseller Otomatis) di Setup Backend dulu yaa 🔑");
+  else toast("Gagal buat kode otomatis: "+msg);
+}
 function renderCodes(){
+  if($("kNext"))$("kNext").textContent=nextCodePreview();
   $("codeList").innerHTML=DB.codes.length?DB.codes.map(function(c){
     var expired=c.expires_at&&new Date(c.expires_at)<new Date();
     return '<div class="rowitem"><div class="rhead"><b>'+esc(c.code)+'</b>'+
       '<span class="chipst '+(c.active&&!expired?"ok":"no")+'">'+(expired?"kedaluwarsa":c.active?"aktif":"nonaktif")+'</span></div>'+
-      '<small>'+esc(c.label||"-")+(c.expires_at?" · sampai "+fmtTime(c.expires_at):"")+'</small>'+
-      '<div class="acts"><button class="btn btn-soft btn-sm" type="button" data-codetoggle="'+esc(c.id)+'">'+(c.active?"Nonaktifkan":"Aktifkan")+'</button>'+
+      '<small>'+esc(c.label||"-")+(c.whatsapp?" · WA "+esc(c.whatsapp):"")+(c.expires_at?" · sampai "+fmtTime(c.expires_at):"")+'</small>'+
+      '<div class="acts"><button class="btn btn-soft btn-sm" type="button" data-codecopy="'+esc(c.code)+'">📋 Copy Kode</button>'+
+      (c.whatsapp?'<a href="'+waLink(c.whatsapp,resellerCodeWaText(String(c.label||"kak").replace(/\s*\(.*\)\s*$/,""),c.code))+'" target="_blank" rel="noopener"><button class="btn btn-soft btn-sm" type="button">📱 Kirim WA Berisi Kode</button></a>':"")+
+      '<button class="btn btn-soft btn-sm" type="button" data-codetoggle="'+esc(c.id)+'">'+(c.active?"Nonaktifkan":"Aktifkan")+'</button>'+
       '<button class="btn btn-soft btn-sm" type="button" data-codedel="'+esc(c.id)+'">Hapus</button></div></div>';
-  }).join(""):'<p class="empty">Belum ada kode reseller dari database 🔑 Buat di atas yaa.</p>';
+  }).join(""):'<p class="empty">Belum ada kode reseller 🔑 Klik Buat Kode Otomatis di atas, mulai dari ALORA-RESS-001 yaa.</p>';
+  bindCodeCopyButtons($("codeList"));
   Array.prototype.forEach.call(document.querySelectorAll("[data-codetoggle]"),function(b){
     b.onclick=function(){
       var c=DB.codes.filter(function(x){return String(x.id)===b.dataset.codetoggle})[0];
@@ -3170,61 +3289,127 @@ function renderCodes(){
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-codedel]"),function(b){
     b.onclick=function(){
-      DB.codes=DB.codes.filter(function(x){return String(x.id)!==b.dataset.codedel});renderCodes();
+      DB.codes=DB.codes.filter(function(x){return String(x.id)!==b.dataset.codedel});renderCodes();renderApplications();
       if(SB&&!demoAdmin)SB.from("reseller_codes").delete().eq("id",b.dataset.codedel).then(function(){});
     };
   });
 }
+$("kAuto").onclick=function(){
+  var btn=this;
+  btn.disabled=true;btn.textContent="Membuat kode… 🔑";
+  createAutoResellerCode({
+    label:$("kLabel").value.trim(),
+    whatsapp:$("kWa").value.trim(),
+    expires_at:$("kExp").value?new Date($("kExp").value+"T23:59:59").toISOString():null
+  }).then(function(row){
+    btn.disabled=false;btn.textContent="🔑 Buat Kode Otomatis";
+    renderCodes();showAutoCodeResult(row);
+    $("kLabel").value="";$("kWa").value="";$("kExp").value="";
+    toast("Kode "+row.code+" dibuat 🔑 tinggal copy / kirim WA");
+    sfx("success");
+  }).catch(function(e){
+    btn.disabled=false;btn.textContent="🔑 Buat Kode Otomatis";
+    autoCodeErrorToast(e);
+  });
+};
 $("kAdd").onclick=function(){
   var code=$("kCode").value.trim().toUpperCase();
-  if(!code){toast("Isi kodenya dulu 🔑");return}
+  if(!code){toast("Isi kode manualnya dulu 🔑");return}
+  if(DB.codes.some(function(c){return String(c.code).toUpperCase()===code})){
+    toast("Kode "+code+" sudah ada kak 🔑");return;
+  }
   var row={id:"local-"+Date.now(),code:code,label:$("kLabel").value.trim(),
+    whatsapp:$("kWa").value.trim(),
     expires_at:$("kExp").value?new Date($("kExp").value+"T23:59:59").toISOString():null,active:true};
-  function done(){DB.codes.unshift(row);renderCodes();$("kCode").value="";toast("Kode reseller "+code+" dibuat 🔑")}
+  function done(){
+    upsertLocalCode(row);renderCodes();showAutoCodeResult(row);
+    $("kCode").value="";$("kLabel").value="";$("kWa").value="";$("kExp").value="";
+    toast("Kode manual "+code+" dibuat 🔑");
+  }
   if(SB&&!demoAdmin){
-    SB.from("reseller_codes").insert({code:row.code,label:row.label,expires_at:row.expires_at}).select().single()
-      .then(function(r){if(r.error){toast("Gagal: "+r.error.message);return}row=r.data;done()});
+    var payload={code:row.code,label:row.label,expires_at:row.expires_at};
+    if(row.whatsapp)payload.whatsapp=row.whatsapp;
+    SB.from("reseller_codes").insert(payload).select().single()
+      .then(function(r){
+        if(r.error&&row.whatsapp&&/whatsapp|column/i.test(r.error.message||"")){
+          /* patch kode otomatis belum jalan: kode manual tetap bisa dibuat tanpa kolom WA */
+          delete payload.whatsapp;
+          return SB.from("reseller_codes").insert(payload).select().single();
+        }
+        return r;
+      })
+      .then(function(r){
+        if(r.error){
+          toast(/duplicate|unique/i.test(r.error.message||"")
+            ?"Kode "+code+" sudah ada kak 🔑":"Gagal: "+r.error.message);
+          return;
+        }
+        row=r.data;done();
+      });
   }else done();
 };
 
-/* pendaftaran reseller: acc/tolak di Admin, invite grup + kode akses manual */
-function waLink(num,text){
-  var d=String(num||"").replace(/\D/g,"");
-  if(d.indexOf("0")===0)d="62"+d.slice(1);
-  else if(d.indexOf("8")===0)d="62"+d;
-  return "https://wa.me/"+d+(text?"?text="+encodeURIComponent(text):"");
+/* pendaftaran reseller: acc = kode otomatis urut berikutnya langsung
+   dibuat + terhubung nama/WA pendaftar; invite grup tetap manual */
+function approveApplication(a,btn){
+  if(btn){btn.disabled=true;btn.textContent="Membuat kode… 🔑"}
+  createAutoResellerCode({
+    label:a.name+(a.shop?" ("+a.shop+")":""),
+    whatsapp:a.wa||"",
+    application_id:a.id
+  }).then(function(row){
+    a.status="approved";
+    renderApplications();renderCodes();renderStats();showAutoCodeResult(row);
+    toast("Di-acc 🍡 kode "+row.code+" buat "+a.name+" — tinggal copy / kirim WA 🔑");
+    sfx("success");
+    if(SB&&!demoAdmin)refreshAdmin();
+  }).catch(function(e){
+    /* RPC gagal (mis. patch 2d belum jalan): pendaftaran tidak di-acc
+       setengah dan nomor tidak dihitung dari browser */
+    renderApplications();
+    autoCodeErrorToast(e);
+  });
 }
 function renderApplications(){
   var box=$("joinAdminList");if(!box)return;
   box.innerHTML=DB.applications.length?DB.applications.map(function(a){
     var cls=a.status==="approved"?"ok":a.status==="rejected"?"no":"wait";
     var label=a.status==="approved"?"sudah di-acc":a.status==="rejected"?"ditolak":"menunggu acc";
+    var linked=codeForApplication(a);
+    var codeBox="";
+    if(linked){
+      codeBox='<div class="codebox"><span>Kode aksesnya 🔑</span><b>'+esc(linked.code)+'</b>'+
+        '<div class="acts"><button class="btn btn-pink btn-sm" type="button" data-codecopy="'+esc(linked.code)+'">📋 Copy Kode</button>'+
+        '<a href="'+waLink(a.wa,resellerCodeWaText(a.name,linked.code))+'" target="_blank" rel="noopener"><button class="btn btn-green btn-sm" type="button">📱 Kirim WA Berisi Kode</button></a></div></div>';
+    }else if(a.status==="approved"){
+      codeBox='<div class="codebox"><span>Sudah di-acc, kode aksesnya belum dibuat.</span>'+
+        '<div class="acts"><button class="btn btn-pink btn-sm" type="button" data-jcode="'+esc(a.id)+'">🔑 Buat Kode Otomatis</button></div></div>';
+    }
     return '<div class="rowitem"><div class="rhead"><b>'+esc(a.name)+'</b><span class="chipst '+cls+'">'+label+'</span></div>'+
       '<small>'+esc(a.platform||"-")+' · '+esc(a.shop||"-")+' · WA '+esc(a.wa||"-")+' · '+fmtTime(a.created_at)+'</small>'+
-      '<div class="acts"><button class="btn btn-pink btn-sm" type="button" data-japprove="'+esc(a.id)+'">✓ Acc Reseller</button>'+
-      '<button class="btn btn-soft btn-sm" type="button" data-jreject="'+esc(a.id)+'">Tolak</button>'+
-      '<a href="'+waLink(a.wa,"Halo kak "+a.name+" 🍡 pendaftaran reseller @alorakalystore-nya sudah di-acc yaa. Ini link invite group resellernya, kode aksesnya menyusul dari mimin ✿")+'" target="_blank" rel="noopener"><button class="btn btn-soft btn-sm" type="button">📱 Chat WA / Invite Grup</button></a>'+
-      '<button class="btn btn-soft btn-sm" type="button" data-jcode="'+esc(a.id)+'">🔑 Buat Kode Aksesnya</button></div></div>';
+      codeBox+
+      '<div class="acts">'+
+      (a.status!=="approved"?'<button class="btn btn-pink btn-sm" type="button" data-japprove="'+esc(a.id)+'">✓ Acc + Kode Otomatis</button>':"")+
+      (a.status!=="rejected"?'<button class="btn btn-soft btn-sm" type="button" data-jreject="'+esc(a.id)+'">Tolak</button>':"")+
+      '<a href="'+waLink(a.wa,"Halo kak "+a.name+" 🍡 pendaftaran reseller @alorakalystore-nya sudah di-acc yaa. Ini link invite group resellernya ✿")+'" target="_blank" rel="noopener"><button class="btn btn-soft btn-sm" type="button">📱 Chat WA / Invite Grup</button></a>'+
+      '</div></div>';
   }).join(""):'<p class="empty">Belum ada pendaftaran reseller masuk 🍡 Form join di web bakal nongol di sini.</p>';
-  function setStatus(id,status){
-    var a=DB.applications.filter(function(x){return String(x.id)===String(id)})[0];
-    if(a)a.status=status;
-    renderApplications();renderStats();
-    if(SB&&!demoAdmin)SB.from("reseller_applications").update({status:status}).eq("id",id)
-      .then(function(r){if(r.error)toast("Gagal update: "+r.error.message)});
-    toast(status==="approved"?"Di-acc 🍡 jangan lupa invite grup + kasih kode akses manual yaa":"Pendaftaran ditolak");
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-japprove]"),function(b){b.onclick=function(){setStatus(b.dataset.japprove,"approved")}});
-  Array.prototype.forEach.call(document.querySelectorAll("[data-jreject]"),function(b){b.onclick=function(){setStatus(b.dataset.jreject,"rejected")}});
-  Array.prototype.forEach.call(document.querySelectorAll("[data-jcode]"),function(b){
+  bindCodeCopyButtons(box);
+  Array.prototype.forEach.call(box.querySelectorAll("[data-japprove],[data-jcode]"),function(b){
     b.onclick=function(){
-      var a=DB.applications.filter(function(x){return String(x.id)===b.dataset.jcode})[0];
-      if(!a)return;
-      Array.prototype.forEach.call(document.querySelectorAll("#aTabs button"),function(x){if(x.dataset.tab==="kode")x.click()});
-      $("kLabel").value=a.name+" ("+(a.shop||"")+")";
-      $("kCode").value="ALORA-"+String(a.name).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
-      $("kCode").focus();
-      toast("Kode buat "+a.name+" — cek lagi lalu klik Buat Kode Reseller 🔑");
+      var id=b.dataset.japprove||b.dataset.jcode;
+      var a=DB.applications.filter(function(x){return String(x.id)===String(id)})[0];
+      if(a)approveApplication(a,b);
+    };
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-jreject]"),function(b){
+    b.onclick=function(){
+      var a=DB.applications.filter(function(x){return String(x.id)===String(b.dataset.jreject)})[0];
+      if(a)a.status="rejected";
+      renderApplications();renderStats();
+      if(SB&&!demoAdmin)SB.from("reseller_applications").update({status:"rejected"}).eq("id",b.dataset.jreject)
+        .then(function(r){if(r.error)toast("Gagal update: "+r.error.message)});
+      toast("Pendaftaran ditolak");
     };
   });
 }
@@ -3681,6 +3866,195 @@ end $$;
 --   from storage.buckets where id = 'monitoring-proofs';
 -- select status, count(*) from public.monitoring_submissions group by status;`;
 }
+/* SQL Kode Reseller Otomatis dipakai di SQL lengkap, SQL patch revisi,
+   dan textarea patch tersendiri (2d). Idempotent: aman dijalankan ulang.
+   RPC create_next_reseller_code hanya untuk Admin login
+   (authenticated); nomor urut dikunci pg_advisory_xact_lock supaya
+   dua admin bersamaan tidak bentrok, dan mengikuti nomor
+   ALORA-RESS-### terbesar yang sudah ada (kode manual lama tetap
+   bisa dipakai). Model admin sama seperti panel lain: pendaftaran
+   akun publik Supabase Auth harus tetap dimatikan. */
+function autoCodeSQL(){
+  return String.raw`-- ===== PATCH KODE RESELLER OTOMATIS ALORAKALY =====
+-- Kode urut ALORA-RESS-001, 002, 003, dst — admin tidak perlu
+-- mengetik nomor manual lagi.
+-- Jalankan SEKALI di Supabase > SQL Editor (idempotent, aman diulang)
+-- sebelum tombol Buat Kode Otomatis / Acc pendaftaran dipakai live.
+-- RPC create_next_reseller_code HANYA bisa dipanggil Admin login
+-- (authenticated); anon/publik ditolak di dalam fungsi + grant.
+-- Nomor dikunci pg_advisory_xact_lock di dalam RPC: dua admin yang
+-- klik bersamaan antre sampai transaksi pertama selesai, jadi nomor
+-- tidak bentrok. Nomor berikutnya = nomor ALORA-RESS-### terbesar
+-- yang sudah ada + 1, jadi kode lama/manual tetap bisa dipakai dan
+-- ikut dihitung. Acc pendaftaran yang sama dua kali mengembalikan
+-- kode yang sama (application_id unik), tidak membuat kode dobel.
+-- Pastikan Authentication > Providers > Email > Allow new users to
+-- sign up tetap MATI, supaya authenticated hanya akun Admin.
+-- Harga, katalog, config, dan secret tidak diubah patch ini.
+
+create extension if not exists pgcrypto;
+
+create table if not exists public.reseller_applications (
+  id uuid primary key default gen_random_uuid(),
+  name text not null, platform text, shop text, wa text not null,
+  status text default 'pending' check (status in ('pending','approved','rejected')),
+  created_at timestamptz default now());
+create table if not exists public.reseller_codes (
+  id uuid primary key default gen_random_uuid(),
+  code text unique not null, label text, active boolean default true,
+  expires_at timestamptz, created_at timestamptz default now());
+
+-- kode terhubung ke nama/WA pendaftar
+alter table public.reseller_codes add column if not exists whatsapp text;
+alter table public.reseller_codes add column if not exists application_id uuid;
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+     where conname = 'reseller_codes_application_id_fkey'
+       and conrelid = 'public.reseller_codes'::regclass
+  ) then
+    alter table public.reseller_codes
+      add constraint reseller_codes_application_id_fkey
+      foreign key (application_id)
+      references public.reseller_applications(id) on delete set null;
+  end if;
+end $$;
+create unique index if not exists uq_reseller_codes_application_id
+  on public.reseller_codes (application_id) where application_id is not null;
+create index if not exists idx_reseller_codes_code_upper
+  on public.reseller_codes (upper(code));
+
+alter table public.reseller_applications enable row level security;
+alter table public.reseller_codes enable row level security;
+drop policy if exists p_join_insert on public.reseller_applications;
+create policy p_join_insert on public.reseller_applications
+  for insert to anon with check (status = 'pending');
+drop policy if exists p_admin_join on public.reseller_applications;
+create policy p_admin_join on public.reseller_applications
+  for all to authenticated using (true) with check (true);
+-- form publik insert-only: anon cuma boleh INSERT (tanpa select/
+-- returning, form web tidak pakai .select() setelah insert), Admin
+-- login (authenticated) yang select/update. Tanpa select publik,
+-- daftar pendaftaran tidak bisa dibaca orang lain.
+revoke all on table public.reseller_applications
+  from public, anon, authenticated;
+grant usage on schema public to anon, authenticated, service_role;
+grant insert on table public.reseller_applications to anon;
+grant select, insert, update, delete
+  on table public.reseller_applications to authenticated;
+grant all on table public.reseller_applications to service_role;
+drop policy if exists p_admin_codes on public.reseller_codes;
+create policy p_admin_codes on public.reseller_codes
+  for all to authenticated using (true) with check (true);
+
+-- tabel kode tidak bisa diakses anon/publik sama sekali;
+-- harga reseller tetap hanya keluar lewat get_reseller_catalog
+revoke all on table public.reseller_codes from public, anon;
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete
+  on table public.reseller_codes to authenticated;
+grant all on table public.reseller_codes to service_role;
+
+create or replace function public.create_next_reseller_code(
+  p_label text default null,
+  p_whatsapp text default null,
+  p_expires_at timestamptz default null,
+  p_application_id uuid default null
+)
+returns table (
+  id uuid, code text, label text, whatsapp text,
+  application_id uuid, active boolean,
+  expires_at timestamptz, created_at timestamptz
+)
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_next integer;
+  v_code text;
+  v_row public.reseller_codes%rowtype;
+begin
+  if coalesce(auth.role(), '') <> 'authenticated' or auth.uid() is null then
+    raise exception 'hanya Admin login yang bisa membuat kode reseller'
+      using errcode = '42501';
+  end if;
+
+  -- kunci transaksi: pemanggil bersamaan antre di sini sampai
+  -- transaksi pemegang kunci commit, jadi nomor tidak bentrok
+  perform pg_advisory_xact_lock(
+    hashtext('alorakaly:create_next_reseller_code'));
+
+  if p_application_id is not null then
+    if not exists (
+      select 1 from public.reseller_applications a
+       where a.id = p_application_id
+    ) then
+      raise exception 'pendaftaran reseller tidak ditemukan'
+        using errcode = 'P0002';
+    end if;
+    -- acc ulang / dua admin acc pendaftar yang sama: kode yang sama
+    select c.* into v_row
+      from public.reseller_codes c
+     where c.application_id = p_application_id
+     limit 1;
+    if found then
+      update public.reseller_applications a
+         set status = 'approved'
+       where a.id = p_application_id;
+      return query select v_row.id, v_row.code, v_row.label,
+        v_row.whatsapp, v_row.application_id,
+        coalesce(v_row.active, true), v_row.expires_at, v_row.created_at;
+      return;
+    end if;
+  end if;
+
+  -- nomor berikutnya mengikuti ALORA-RESS-### terbesar yang sudah ada
+  select coalesce(max(
+           (substring(upper(c.code) from '^ALORA-RESS-([0-9]+)$'))::integer
+         ), 0) + 1
+    into v_next
+    from public.reseller_codes c
+   where upper(c.code) ~ '^ALORA-RESS-[0-9]+$';
+  v_code := 'ALORA-RESS-' || case
+    when v_next < 1000 then lpad(v_next::text, 3, '0')
+    else v_next::text end;
+
+  insert into public.reseller_codes
+    (code, label, whatsapp, application_id, active, expires_at)
+  values (
+    v_code,
+    nullif(left(trim(coalesce(p_label, '')), 160), ''),
+    nullif(left(trim(coalesce(p_whatsapp, '')), 40), ''),
+    p_application_id, true, p_expires_at)
+  returning * into v_row;
+
+  if p_application_id is not null then
+    update public.reseller_applications a
+       set status = 'approved'
+     where a.id = p_application_id;
+  end if;
+
+  return query select v_row.id, v_row.code, v_row.label,
+    v_row.whatsapp, v_row.application_id,
+    coalesce(v_row.active, true), v_row.expires_at, v_row.created_at;
+end;
+$$;
+
+revoke all on function
+  public.create_next_reseller_code(text, text, timestamptz, uuid)
+  from public, anon;
+grant execute on function
+  public.create_next_reseller_code(text, text, timestamptz, uuid)
+  to authenticated;
+
+-- cek cepat setelah Run (opsional):
+-- select code, label, whatsapp, application_id, active, created_at
+--   from public.reseller_codes order by created_at desc limit 10;
+-- Tes RPC-nya dari web Admin login (tombol Buat Kode Otomatis),
+-- bukan dari SQL Editor, karena RPC menolak selain authenticated.`;
+}
 function buildSQL(){
   var seed=SEED_PRODUCTS.map(function(p,i){
     return "insert into public.products (name,category,description,color,sort) values ('"+sqlEsc(p[0])+"','"+sqlEsc(p[1])+"','"+sqlEsc(p[3])+"','"+sqlEsc(p[2])+"',"+i+") on conflict (name) do nothing;";
@@ -3741,7 +4115,9 @@ function buildSQL(){
 "  created_at timestamptz default now());",
 "create table if not exists public.reseller_codes (",
 "  id uuid primary key default gen_random_uuid(),",
-"  code text unique not null, label text, active boolean default true,",
+"  code text unique not null, label text, whatsapp text,",
+"  application_id uuid references public.reseller_applications(id) on delete set null,",
+"  active boolean default true,",
 "  expires_at timestamptz, created_at timestamptz default now());",
 "create table if not exists public.admin_devices (",
 "  id uuid primary key default gen_random_uuid(),",
@@ -3780,18 +4156,31 @@ function buildSQL(){
 "drop policy if exists p_admin_messages on public.chat_messages;",
 "create policy p_admin_messages on public.chat_messages for all to authenticated using (true) with check (true);",
 "drop policy if exists p_join_insert on public.reseller_applications;",
-"create policy p_join_insert on public.reseller_applications for insert with check (status='pending');",
+"create policy p_join_insert on public.reseller_applications for insert to anon with check (status='pending');",
 "drop policy if exists p_admin_join on public.reseller_applications;",
 "create policy p_admin_join on public.reseller_applications for all to authenticated using (true) with check (true);",
 "-- claim: publik cuma bisa kirim, TIDAK bisa baca (password aman di admin)",
 "drop policy if exists p_claim_insert on public.warranty_claims;",
-"create policy p_claim_insert on public.warranty_claims for insert with check (status='baru');",
+"create policy p_claim_insert on public.warranty_claims for insert to anon with check (status='baru');",
 "drop policy if exists p_admin_claims on public.warranty_claims;",
 "create policy p_admin_claims on public.warranty_claims for all to authenticated using (true) with check (true);",
 "drop policy if exists p_admin_codes on public.reseller_codes;",
 "create policy p_admin_codes on public.reseller_codes for all to authenticated using (true) with check (true);",
 "drop policy if exists p_admin_devices on public.admin_devices;",
 "create policy p_admin_devices on public.admin_devices for all to authenticated using (true) with check (true);",
+"",
+"-- form publik insert-only: anon cuma boleh INSERT (tanpa select/returning,",
+"-- jadi form web tidak pakai .select() setelah insert), Admin login",
+"-- (authenticated) yang select/update. Jangan beri select publik.",
+"revoke all on table public.reseller_applications from public, anon, authenticated;",
+"grant usage on schema public to anon, authenticated, service_role;",
+"grant insert on table public.reseller_applications to anon;",
+"grant select, insert, update, delete on table public.reseller_applications to authenticated;",
+"grant all on table public.reseller_applications to service_role;",
+"revoke all on table public.warranty_claims from public, anon, authenticated;",
+"grant insert on table public.warranty_claims to anon;",
+"grant select, insert, update, delete on table public.warranty_claims to authenticated;",
+"grant all on table public.warranty_claims to service_role;",
 "",
 "-- harga reseller hanya keluar kalau kode valid",
 "drop function if exists public.get_reseller_catalog(text);",
@@ -3880,6 +4269,8 @@ function buildSQL(){
 "exception when duplicate_object then null; end $$;",
 "",
 monitoringSQL(),
+"",
+autoCodeSQL(),
 "",
 "-- ===== seed katalog alorakaly (harga & stok diisi dari panel admin) =====",
 seed,
@@ -4103,7 +4494,7 @@ function buildPatchSQL(){
   return [
 "-- ===== PATCH REVISI ALORAKALY: join reseller + claim garansi + Instant + nama buyer chat =====",
 "-- Jalankan SEKALI di Supabase > SQL Editor (aman diulang).",
-"-- Invite grup & pemberian kode akses tetap manual admin.",
+"-- Invite grup tetap manual admin; kode akses dibuat otomatis urut (bagian 9).",
 "-- Password claim cuma bisa dibaca admin login (tidak ada policy select publik).",
 "",
 "-- 1) tanda Instant per plan/varian (default mati = bukan Instant, diproses admin)",
@@ -4117,7 +4508,7 @@ function buildPatchSQL(){
 "  created_at timestamptz default now());",
 "alter table public.reseller_applications enable row level security;",
 "drop policy if exists p_join_insert on public.reseller_applications;",
-"create policy p_join_insert on public.reseller_applications for insert with check (status='pending');",
+"create policy p_join_insert on public.reseller_applications for insert to anon with check (status='pending');",
 "drop policy if exists p_admin_join on public.reseller_applications;",
 "create policy p_admin_join on public.reseller_applications for all to authenticated using (true) with check (true);",
 "",
@@ -4130,9 +4521,22 @@ function buildPatchSQL(){
 "  created_at timestamptz default now());",
 "alter table public.warranty_claims enable row level security;",
 "drop policy if exists p_claim_insert on public.warranty_claims;",
-"create policy p_claim_insert on public.warranty_claims for insert with check (status='baru');",
+"create policy p_claim_insert on public.warranty_claims for insert to anon with check (status='baru');",
 "drop policy if exists p_admin_claims on public.warranty_claims;",
 "create policy p_admin_claims on public.warranty_claims for all to authenticated using (true) with check (true);",
+"",
+"-- form publik insert-only: anon cuma boleh INSERT (tanpa select/returning,",
+"-- jadi form web tidak pakai .select() setelah insert), Admin login",
+"-- (authenticated) yang select/update. Jangan beri select publik.",
+"revoke all on table public.reseller_applications from public, anon, authenticated;",
+"grant usage on schema public to anon, authenticated, service_role;",
+"grant insert on table public.reseller_applications to anon;",
+"grant select, insert, update, delete on table public.reseller_applications to authenticated;",
+"grant all on table public.reseller_applications to service_role;",
+"revoke all on table public.warranty_claims from public, anon, authenticated;",
+"grant insert on table public.warranty_claims to anon;",
+"grant select, insert, update, delete on table public.warranty_claims to authenticated;",
+"grant all on table public.warranty_claims to service_role;",
 "",
 "-- 4) katalog publik + katalog reseller ikut membawa tanda Instant",
 "create or replace view public.public_variants as",
@@ -4228,13 +4632,17 @@ function buildPatchSQL(){
 "--  where p.fulfillment_note is not null group by p.name, p.fulfillment_note order by p.name;",
 "",
 "-- 8) Form Monitoring & Aktivasi Garansi + bucket privat bukti login",
-monitoringSQL()
+monitoringSQL(),
+"",
+"-- 9) Kode Reseller Otomatis ALORA-RESS-001, 002, dst (RPC atomik, Admin saja)",
+autoCodeSQL()
   ].join("\n");
 }
 function buildSetup(){
   if($("sqlOut")&&!$("sqlOut").value)$("sqlOut").value=buildSQL();
   if($("patchOut"))$("patchOut").value=buildPatchSQL();
   if($("monitoringPatchOut"))$("monitoringPatchOut").value=monitoringSQL();
+  if($("autoCodePatchOut"))$("autoCodePatchOut").value=autoCodeSQL();
   if($("edgeOut"))$("edgeOut").value=EDGE_CODE;
   if($("fcmSwOut"))$("fcmSwOut").value=FCM_SW;
   if($("swOut"))$("swOut").value=PWA_FILES;
