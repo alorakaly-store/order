@@ -897,6 +897,90 @@ footer{padding-bottom:18px}
 #psMeta{margin-top:6px}
 #psVars .vl{display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex:1 1 auto;min-width:0}
 #psVars .vname{line-height:1.3;overflow-wrap:anywhere}
+
+/* ===== DROPDOWN CUSTOM: BOTTOM SHEET GEMES PINK-UNGU =====
+   Semua <select> bawaan HP diganti tombol + bottom sheet custom
+   (platform Join Reseller, payment checkout, type plan claim,
+   status Admin order/claim/monitoring). Select aslinya tetap ada
+   tersembunyi di DOM, jadi nilai form/checkout tidak berubah. */
+select[data-pick]{position:absolute!important;width:1px!important;height:1px!important;
+  opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important}
+.pick-btn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+  border:2px solid var(--line);background:linear-gradient(120deg,#fff,#fff5fa 55%,#f3efff);
+  color:var(--ink);border-radius:14px;padding:9px 10px 9px 14px;min-height:52px;
+  font-family:"Baloo 2",Quicksand,sans-serif;font-weight:800;font-size:16px;
+  box-shadow:0 4px 14px rgba(183,156,237,.14);
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
+.pick-btn:hover{transform:translateY(-1px);border-color:var(--pink);
+  box-shadow:0 8px 20px rgba(231,84,150,.22)}
+.pick-btn:active{transform:scale(.98)}
+.pick-btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.pick-btn[aria-expanded="true"]{border-color:var(--pink-d)}
+.pick-ic{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;
+  font-size:17px;background:linear-gradient(120deg,#ffeef7,#f1eaff);border:2px dashed var(--pink)}
+.pick-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick-chev{width:30px;height:30px;flex:none;border-radius:999px;display:grid;place-items:center;
+  color:#fff;font-size:14px;font-weight:900;line-height:1;
+  background:linear-gradient(120deg,var(--berry),var(--pink),var(--grape));
+  box-shadow:0 4px 12px rgba(230,59,95,.4);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.pick-btn[aria-expanded="true"] .pick-chev{transform:rotate(180deg)}
+.acts .pick-btn{width:auto;min-width:158px;min-height:46px;border-radius:999px;padding:6px 8px 6px 12px;font-size:15px}
+.acts .pick-ic{width:30px;height:30px;border-radius:999px;font-size:15px}
+.pick-scrim{position:fixed;inset:0;z-index:89;background:rgba(43,33,64,.55);
+  backdrop-filter:blur(3px);opacity:0;transition:opacity .25s ease}
+.pick-scrim.open{opacity:1}
+.pick-scrim[hidden]{display:none}
+#pickSheet{left:0;right:0;bottom:0;z-index:90;max-width:520px;margin-inline:auto;
+  max-height:min(86dvh,640px);border-radius:28px 28px 0 0;
+  padding:24px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(170deg,#fff,#fff5fa 52%,#f3efff);
+  border-top:3px solid var(--pink);
+  transform:translateY(108%);opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform .45s cubic-bezier(.34,1.25,.64,1),opacity .25s ease,visibility 0s linear .45s;
+  display:flex;flex-direction:column}
+#pickSheet.open{transform:none;opacity:1;visibility:visible;pointer-events:auto;
+  transition:transform .45s cubic-bezier(.34,1.25,.64,1),opacity .25s ease}
+#pickSheet::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
+  width:46px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--lav))}
+.pick-head{display:flex;align-items:center;gap:12px;padding-right:48px}
+.pick-head-ic{width:48px;height:48px;flex:none;border-radius:16px;display:grid;place-items:center;
+  font-size:23px;color:#fff;background:linear-gradient(120deg,var(--berry),var(--pink),var(--grape));
+  box-shadow:0 8px 20px rgba(230,59,95,.38)}
+#pickTitle{font-family:Chewy,Quicksand,sans-serif;font-weight:400;font-size:25px;line-height:1.12;margin:0}
+#pickSub{color:var(--muted);font-weight:800;font-size:13.5px;margin:2px 0 0}
+.pick-opts{display:grid;gap:9px;margin-top:16px;overflow-y:auto;padding:2px 2px 4px;min-height:0;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pick-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:58px;
+  border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:18px;
+  padding:10px 14px;font-family:"Baloo 2",Quicksand,sans-serif;font-size:16.5px;font-weight:800;
+  animation:popIn .45s cubic-bezier(.34,1.4,.64,1) both;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s,background .2s}
+.pick-opt:hover{transform:translateY(-2px) scale(1.012);border-color:var(--pink);
+  box-shadow:0 10px 22px rgba(183,156,237,.28)}
+.pick-opt:active{transform:scale(.98)}
+.pick-opt:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.pick-opt .pick-ic{width:40px;height:40px;border-radius:13px;font-size:19px}
+.pick-opt .pick-check{margin-left:auto;width:30px;height:30px;flex:none;border-radius:999px;
+  display:grid;place-items:center;font-size:15px;font-weight:900;
+  border:2px dashed var(--line);color:transparent;background:#fff5fa;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s,border-color .2s}
+.pick-opt[aria-selected="true"]{background:linear-gradient(110deg,var(--berry),var(--pink) 52%,var(--grape));
+  border-color:transparent;color:#fff;box-shadow:0 12px 26px rgba(230,59,95,.42)}
+.pick-opt[aria-selected="true"] .pick-ic{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.65)}
+.pick-opt[aria-selected="true"] .pick-check{background:#fff;border:2px solid #fff;color:var(--pink-d);transform:scale(1.12) rotate(-6deg)}
+.pick-cancel{width:100%;margin-top:14px;min-height:50px;flex:none}
+@media(min-width:760px){
+  #pickSheet{bottom:20px;border-radius:28px;border:3px solid var(--pink);
+    padding-bottom:18px;box-shadow:0 26px 60px rgba(43,33,64,.35)}
+}
+@media(prefers-reduced-motion:reduce){
+  #pickSheet,.pick-scrim,.pick-btn,.pick-opt,.pick-chev{transition:none}
+  .pick-opt{animation:none}
+}
+/* menu Admin di menu bawah: cuma tampil di perangkat yang sudah login */
+#appNav button[hidden]{display:none!important}
+#navAdmin{border-color:var(--line);background:#fff5fa;color:var(--pink-d)}
+#navAdmin.on{background:linear-gradient(120deg,var(--berry),var(--pink),var(--grape));color:#fff;border-color:transparent}
 </style>
 </head>
 <body>
@@ -917,6 +1001,7 @@ footer{padding-bottom:18px}
   <button type="button" data-nav="chat"><span class="ic">💬</span>Chat<span class="nbadge" id="navChatBadge" hidden>1</span></button>
   <button type="button" data-nav="join"><span class="ic">🍡</span>Join Reseller</button>
   <button type="button" data-nav="monitoring"><span class="ic">🌱</span>Form Monitoring</button>
+  <button type="button" data-nav="admin" id="navAdmin" hidden><span class="ic">🛠️</span>Admin<span class="nbadge" id="navAdminBadge" hidden>1</span></button>
 </nav>
 
 <main class="wrap">
@@ -1328,6 +1413,7 @@ footer{padding-bottom:18px}
     <div class="field"><label for="aPass">Password</label><input id="aPass" type="password" placeholder="password admin" autocomplete="current-password"></div>
     <p class="err" id="aErr"></p>
     <button class="btn btn-pink" id="aLogin" type="button" style="width:100%">Masuk Panel Admin</button>
+    <p class="hint" id="aRestore" hidden>Memulihkan sesi Admin di perangkat ini… ✿</p>
     <button class="btn btn-soft" id="aDemo" type="button" style="width:100%;margin-top:9px">Lihat Demo Lokal (data sesi ini saja)</button>
     <p class="hint">Supabase belum tersambung? Isi anon key di tab Setup setelah masuk demo, atau tempel di CONFIG dalam file sebelum upload.</p>
   </div>
@@ -1546,6 +1632,18 @@ footer{padding-bottom:18px}
     <a class="wb-choice web" href="https://wibibwno13-sudo.github.io/wibuyyyy-store/" target="_blank" rel="noopener noreferrer"><span class="wb-ic" aria-hidden="true">🌐</span><span>Buka Web WIbuyyyy</span><span class="wb-arrow" aria-hidden="true">↗</span></a>
   </div>
   <button class="btn btn-soft wb-close" data-close type="button">Tutup</button>
+</section>
+
+
+<div class="pick-scrim" id="pickScrim" hidden></div>
+<section class="sheet" id="pickSheet" role="dialog" aria-modal="true" aria-labelledby="pickTitle" aria-hidden="true">
+  <button class="x pick-x" type="button" aria-label="Tutup pilihan">✕</button>
+  <div class="pick-head">
+    <div class="pick-head-ic" id="pickHeadIc" aria-hidden="true">✿</div>
+    <div><h2 id="pickTitle">Pilih</h2><p id="pickSub">Tap salah satu yaa ✿</p></div>
+  </div>
+  <div class="pick-opts" id="pickOpts" role="listbox" aria-labelledby="pickTitle"></div>
+  <button class="btn btn-soft pick-cancel" type="button">Batal</button>
 </section>
 
 <button id="chatFab" type="button">💬 Live Chat<span class="badge" id="chatBadge" hidden>1</span></button>
@@ -2164,6 +2262,7 @@ document.addEventListener("click",function(e){
   var btn=e.target.closest?e.target.closest("button,a"):null;
   if(!btn)return;
   if(btn.hasAttribute("data-nav")){return} /* suara tick dari handler menu bar */
+  if(btn.classList&&(btn.classList.contains("pick-btn")||btn.classList.contains("pick-opt")||btn.classList.contains("pick-x")||btn.classList.contains("pick-cancel"))){return} /* suara dari handler bottom sheet pilihan */
   if(btn.hasAttribute("data-open")){sfx("whoosh");burstAt(btn,10);return}
   if(btn.hasAttribute("data-add")){sfx("coin");burstAt(btn,16);flyToCart(btn);return}
   if(btn.hasAttribute("data-ask")){sfx("ask");return}
@@ -2259,7 +2358,14 @@ function sbStatus(txt,live){var e=$("sbStatus");if(e){e.textContent=txt;e.classL
 function initSupabase(anonKey){
   if(!anonKey){sbStatus("Mode demo lokal — anon key belum diisi");return Promise.resolve(false)}
   if(!window.supabase||!window.supabase.createClient){sbStatus("Library Supabase gagal dimuat");return Promise.resolve(false)}
-  SB = window.supabase.createClient(CONFIG.SUPABASE_URL, anonKey, {auth:{persistSession:false}});
+  /* Sesi Admin tersimpan permanen di perangkat ini (persistSession)
+     sampai Admin klik Keluar/Logout — pindah halaman, tutup-buka
+     web, dan klik notif tidak minta login ulang. Perangkat publik
+     yang belum pernah login tidak menyimpan sesi apa pun. */
+  SB = window.supabase.createClient(CONFIG.SUPABASE_URL, anonKey,
+    {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,
+           storageKey:"alorakaly-admin-session"}});
+  restoreAdminSession();
   return SB.from("products").select("id").limit(1).then(function(r){
     if(r.error){sbStatus("Supabase error: "+r.error.message);SB=null;return false}
     sbStatus("Supabase tersambung ✓",true);
@@ -3419,9 +3525,53 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-admin-logo]"),func
     logo.addEventListener(ev,cancel);
   });
 });
+/* Menu Admin di menu bawah cuma muncul di perangkat yang sudah
+   login Admin, dan tetap ada saat pindah halaman. Publik yang
+   belum login tidak melihatnya sama sekali. */
+function syncAdminNav(){
+  var b=$("navAdmin");if(!b)return;
+  b.hidden=!adminUser;
+  if(adminUser&&!$("adminView").hidden)setNav("admin");
+}
+function clearAdminUI(){
+  var wasInPanel=!$("adminView").hidden;
+  adminUser=null;demoAdmin=false;
+  $("adminPanel").hidden=true;$("adminLogin").hidden=false;
+  var r=$("aRestore");if(r)r.hidden=true;
+  var badge=$("navAdminBadge");if(badge)badge.hidden=true;
+  syncAdminNav();
+  if(wasInPanel)showAdmin(false);
+}
+var authListenerClient=null;
+function restoreAdminSession(){
+  if(!SB||!SB.auth)return;
+  /* ada sesi tersimpan dari login sebelumnya? kasih tanda lagi
+     dipulihkan biar form login tidak terasa minta login ulang */
+  try{
+    if(window.localStorage&&localStorage.getItem("alorakaly-admin-session")){
+      var r=$("aRestore");if(r)r.hidden=false;
+    }
+  }catch(e){}
+  if(authListenerClient!==SB){
+    authListenerClient=SB;
+    SB.auth.onAuthStateChange(function(event,session){
+      if(session&&session.user){demoAdmin=false;enterAdmin(session.user.email||"admin")}
+      else if(event==="SIGNED_OUT")clearAdminUI();
+    });
+  }
+  SB.auth.getSession().then(function(res){
+    var session=res&&res.data&&res.data.session;
+    if(session&&session.user){demoAdmin=false;enterAdmin(session.user.email||"admin")}
+    else{var r=$("aRestore");if(r)r.hidden=true}
+  }).catch(function(){var r=$("aRestore");if(r)r.hidden=true});
+}
 function enterAdmin(who){
+  if(adminUser===who&&!$("adminPanel").hidden){syncAdminNav();return}
   adminUser=who;
   $("adminLogin").hidden=true;$("adminPanel").hidden=false;
+  var r=$("aRestore");if(r)r.hidden=true;
+  if($("aPass"))$("aPass").value="";
+  syncAdminNav();
   $("adminWho").textContent=demoAdmin?"Demo lokal (belum tersimpan ke server)":("Admin: "+who);
   buildSetup();refreshAdmin();subscribeAdmin();
   /* Izin notif sudah granted dari aktivasi sebelumnya: pasang handler
@@ -3450,10 +3600,10 @@ $("aLogin").onclick=function(){
   });
 };
 $("aLogout").onclick=function(){
-  if(SB&&!demoAdmin)SB.auth.signOut();
-  adminUser=null;demoAdmin=false;
-  $("adminPanel").hidden=true;$("adminLogin").hidden=false;
-  showAdmin(false);
+  var sb=SB,wasDemo=demoAdmin;
+  clearAdminUI(); /* menu Admin langsung hilang dari menu bawah */
+  if(sb&&!wasDemo)sb.auth.signOut(); /* sesi tersimpan dihapus permanen */
+  toast("Sudah keluar Admin 🛠️ Menu Admin disembunyikan sampai login lagi yaa");
 };
 Array.prototype.forEach.call(document.querySelectorAll("#aTabs button"),function(b){
   b.onclick=function(){
@@ -3536,6 +3686,8 @@ function renderStats(){
   $("stPending").textContent=DB.orders.filter(function(o){return o.status==="proses"}).length;
   var unreadTotal=DB.threads.reduce(function(a,t){return a+(t.unread_admin||0)},0);
   $("stChat").textContent=unreadTotal;
+  var nab=$("navAdminBadge");
+  if(nab){nab.hidden=!adminUser||unreadTotal<=0;nab.textContent=unreadTotal>99?"99+":String(unreadTotal)}
   adminBadgeCount=unreadTotal;
   try{
     if(unreadTotal>0&&navigator.setAppBadge)navigator.setAppBadge(unreadTotal).catch(function(){});
@@ -5331,6 +5483,233 @@ renderCatalog();
 if(CONFIG.SUPABASE_ANON_KEY)initSupabase(CONFIG.SUPABASE_ANON_KEY);
 else sbStatus("Mode demo lokal — isi anon key di Setup");
 
+</script>
+<script>
+/* ===== DROPDOWN CUSTOM: BOTTOM SHEET GEMES PINK-UNGU =====
+   Semua <select> bawaan HP (platform Join Reseller, payment
+   checkout, type plan claim garansi, status Admin order/claim/
+   monitoring, dan select lain yang muncul belakangan) diganti
+   tombol + bottom sheet custom. Select aslinya tetap di DOM
+   tersembunyi dan nilainya yang diubah, lalu event change
+   dikirim seperti biasa — jadi nilai form, checkout, dan
+   monitoring tidak berubah sama sekali. */
+(function(){
+  var sheet=document.getElementById("pickSheet"),
+      scrim=document.getElementById("pickScrim"),
+      optsBox=document.getElementById("pickOpts"),
+      titleEl=document.getElementById("pickTitle"),
+      subEl=document.getElementById("pickSub"),
+      headIc=document.getElementById("pickHeadIc");
+  if(!sheet||!scrim||!optsBox)return;
+
+  var ICONS={
+    "WhatsApp":"💬","Instagram":"📸","TikTok":"🎵","X":"𝕏","Telegram":"✈️","Lainnya":"✿",
+    "QRIS":"🧾","SPay":"🧡","GoPay":"💙","DANA":"💎","SeaBank":"🌊","Neo Bank":"💜","OVO":"🟣","BCA":"🏦",
+    "Sharing":"👥","Private":"🔒","Individual":"🙋","Family":"👨‍👩‍👧","Member":"🌸","Designer":"🎨","Lifetime":"♾️",
+    "proses":"⏳","paid":"💸","done":"✅","batal":"✖️",
+    "baru":"✨","selesai":"✅","ditolak":"🚫",
+    "menunggu":"⏳","aktif":"✅"
+  };
+  var TITLES={
+    jPlatform:["Platform jualan 🍡","Jualan utamanya di platform mana kak?"],
+    fPay:["Payment 💳","Mau bayar pakai apa kak?"],
+    gType:["Type plan 🛠️","Type plan akun yang bermasalah yaa"]
+  };
+  function iconFor(label,value){
+    return ICONS[value]||ICONS[label]||"✿";
+  }
+  function cleanLabel(t){
+    return String(t||"").replace(/^[•\s]+/,"").replace(/\s+/g," ").trim();
+  }
+  function titleFor(sel){
+    if(sel.id&&TITLES[sel.id])return TITLES[sel.id];
+    if(sel.hasAttribute("data-ostatus"))return ["Status order 🧾","Ubah status order ini jadi…"];
+    if(sel.hasAttribute("data-cstatus"))return ["Status claim 🛠️","Ubah status claim ini jadi…"];
+    if(sel.hasAttribute("data-mstatus"))return ["Status garansi 🌱","Ubah status monitoring ini jadi…"];
+    var lab=labelFor(sel);
+    return [lab?cleanLabel(lab.textContent):"Pilih","Tap salah satu yaa ✿"];
+  }
+  function labelFor(sel){
+    if(sel.id){
+      var l=document.querySelector('label[for="'+sel.id+'"]');
+      if(l)return l;
+    }
+    var wrap=sel.closest?sel.closest(".acts,.field"):null;
+    return wrap?wrap.querySelector("label"):null;
+  }
+  function selectedOption(sel){
+    return sel.options[sel.selectedIndex]||sel.options[0]||null;
+  }
+  function syncTrigger(sel){
+    var btn=sel._pickBtn;if(!btn)return;
+    var opt=selectedOption(sel);
+    var label=opt?opt.textContent.trim():"";
+    btn.querySelector(".pick-val").textContent=label;
+    btn.querySelector(".pick-ic").textContent=iconFor(label,sel.value);
+    btn.setAttribute("aria-label",titleFor(sel)[0].replace(/\s*[^\w\s]+\s*$/,"")+": "+label+". Tap buat ganti pilihan");
+  }
+
+  var openSel=null,openBtn=null,lastFocus=null;
+  function openPicker(sel,btn){
+    openSel=sel;openBtn=btn;lastFocus=btn;
+    syncTrigger(sel);
+    var t=titleFor(sel);
+    titleEl.textContent=t[0];subEl.textContent=t[1];
+    var cur=selectedOption(sel);
+    headIc.textContent=cur?iconFor(cur.textContent.trim(),sel.value):"✿";
+    optsBox.innerHTML="";
+    Array.prototype.forEach.call(sel.options,function(opt,i){
+      var label=opt.textContent.trim();
+      var b=document.createElement("button");
+      b.type="button";b.className="pick-opt";b.setAttribute("role","option");
+      b.setAttribute("aria-selected",opt===cur?"true":"false");
+      b.style.animationDelay=Math.min(i*45,360)+"ms";
+      var ic=document.createElement("span");ic.className="pick-ic";ic.setAttribute("aria-hidden","true");
+      ic.textContent=iconFor(label,opt.value);
+      var tx=document.createElement("span");tx.textContent=label;
+      var ck=document.createElement("span");ck.className="pick-check";ck.setAttribute("aria-hidden","true");
+      ck.textContent="✓";
+      b.appendChild(ic);b.appendChild(tx);b.appendChild(ck);
+      b.onclick=function(){choose(opt)};
+      optsBox.appendChild(b);
+    });
+    scrim.hidden=false;
+    /* paksa reflow biar animasi naiknya jalan */
+    void sheet.offsetWidth;
+    scrim.classList.add("open");
+    sheet.classList.add("open");
+    sheet.setAttribute("aria-hidden","false");
+    btn.setAttribute("aria-expanded","true");
+    if(typeof sfx==="function")sfx("whoosh");
+    if(navigator.vibrate)try{navigator.vibrate(25)}catch(e){}
+    var target=optsBox.querySelector('[aria-selected="true"]')||optsBox.querySelector(".pick-opt");
+    setTimeout(function(){if(target)target.focus()},60);
+  }
+  function closePicker(refocus){
+    if(!openSel)return;
+    var btn=openBtn;
+    openSel=null;openBtn=null;
+    scrim.classList.remove("open");
+    sheet.classList.remove("open");
+    sheet.setAttribute("aria-hidden","true");
+    if(btn)btn.setAttribute("aria-expanded","false");
+    setTimeout(function(){if(!sheet.classList.contains("open"))scrim.hidden=true},300);
+    if(refocus!==false&&btn&&document.contains(btn))btn.focus();
+  }
+  function choose(opt){
+    var sel=openSel;if(!sel)return;
+    var changed=sel.value!==opt.value;
+    if(changed)sel.value=opt.value;
+    syncTrigger(sel);
+    if(typeof sfx==="function")sfx(changed?"toggleUp":"tick");
+    if(navigator.vibrate)try{navigator.vibrate(changed?[35,40,35]:25)}catch(e){}
+    closePicker(true);
+    if(changed){
+      /* handler lama (onchange status Admin dll) tetap jalan persis
+         seperti dropdown bawaan; nilai yang dibaca form sama */
+      sel.dispatchEvent(new Event("input",{bubbles:true}));
+      sel.dispatchEvent(new Event("change",{bubbles:true}));
+      syncTrigger(sel);
+    }
+  }
+  scrim.addEventListener("click",function(){
+    if(typeof sfx==="function")sfx("close");
+    closePicker(true);
+  });
+  sheet.querySelector(".pick-x").addEventListener("click",function(){
+    if(typeof sfx==="function")sfx("close");
+    closePicker(true);
+  });
+  sheet.querySelector(".pick-cancel").addEventListener("click",function(){
+    if(typeof sfx==="function")sfx("close");
+    closePicker(true);
+  });
+  /* Escape & panah keyboard: tutup/bergerak di sheet ini saja,
+     sheet di belakangnya (keranjang dll) tidak ikut ketutup */
+  document.addEventListener("keydown",function(e){
+    if(!openSel)return;
+    if(e.key==="Escape"){
+      e.preventDefault();e.stopPropagation();
+      if(typeof sfx==="function")sfx("close");
+      closePicker(true);
+      return;
+    }
+    if(e.key!=="ArrowDown"&&e.key!=="ArrowUp"&&e.key!=="Home"&&e.key!=="End")return;
+    var items=Array.prototype.slice.call(optsBox.querySelectorAll(".pick-opt"));
+    if(!items.length)return;
+    e.preventDefault();
+    var i=items.indexOf(document.activeElement);
+    if(e.key==="Home")i=0;
+    else if(e.key==="End")i=items.length-1;
+    else if(e.key==="ArrowDown")i=i<0?0:Math.min(i+1,items.length-1);
+    else i=i<0?items.length-1:Math.max(i-1,0);
+    items[i].focus();
+  },true);
+  /* geser sheet ke bawah buat nutup (swipe HP) */
+  var dragY=null;
+  sheet.addEventListener("touchstart",function(e){
+    if(optsBox.scrollTop>0){dragY=null;return}
+    dragY=e.touches[0].clientY;
+  },{passive:true});
+  sheet.addEventListener("touchmove",function(e){
+    if(dragY==null)return;
+    var dy=e.touches[0].clientY-dragY;
+    if(dy>0)sheet.style.transform="translateY("+dy+"px)";
+  },{passive:true});
+  sheet.addEventListener("touchend",function(e){
+    if(dragY==null)return;
+    var dy=e.changedTouches[0].clientY-dragY;
+    dragY=null;sheet.style.transform="";
+    if(dy>90){if(typeof sfx==="function")sfx("close");closePicker(true)}
+  },{passive:true});
+
+  function enhance(sel){
+    if(sel.hasAttribute("data-pick"))return;
+    sel.setAttribute("data-pick","1");
+    sel.setAttribute("aria-hidden","true");
+    sel.tabIndex=-1;
+    var btn=document.createElement("button");
+    btn.type="button";btn.className="pick-btn";
+    btn.setAttribute("aria-haspopup","dialog");
+    btn.setAttribute("aria-expanded","false");
+    btn.setAttribute("aria-controls","pickSheet");
+    var ic=document.createElement("span");ic.className="pick-ic";ic.setAttribute("aria-hidden","true");
+    var val=document.createElement("span");val.className="pick-val";
+    var chev=document.createElement("span");chev.className="pick-chev";chev.setAttribute("aria-hidden","true");
+    chev.textContent="▾";
+    btn.appendChild(ic);btn.appendChild(val);btn.appendChild(chev);
+    sel._pickBtn=btn;
+    if(sel.parentNode)sel.parentNode.insertBefore(btn,sel.nextSibling);
+    btn.addEventListener("click",function(){openPicker(sel,btn)});
+    sel.addEventListener("change",function(){syncTrigger(sel)});
+    var lab=labelFor(sel);
+    if(lab&&sel.id){
+      lab.addEventListener("click",function(e){e.preventDefault();openPicker(sel,btn)});
+    }
+    syncTrigger(sel);
+  }
+  function enhanceAll(root){
+    var list=(root||document).querySelectorAll? (root||document).querySelectorAll("select:not([data-pick])"):[];
+    Array.prototype.forEach.call(list,enhance);
+  }
+  enhanceAll(document);
+  /* select Admin dirender ulang tiap data berubah — yang baru
+     muncul langsung ikut diganti bottom sheet custom */
+  var queued=false;
+  var mo=new MutationObserver(function(muts){
+    var need=false;
+    muts.forEach(function(m){
+      Array.prototype.forEach.call(m.addedNodes,function(n){
+        if(n.nodeType!==1)return;
+        if(n.tagName==="SELECT"||(n.querySelector&&n.querySelector("select:not([data-pick])")))need=true;
+      });
+    });
+    if(!need||queued)return;
+    queued=true;
+    requestAnimationFrame(function(){queued=false;enhanceAll(document)});
+  });
+  mo.observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
