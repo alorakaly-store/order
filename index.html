@@ -1011,9 +1011,12 @@ select[data-pick]{position:absolute!important;width:1px!important;height:1px!imp
   font-size:clamp(19px,4.6vw,26px);line-height:1.35;color:var(--ink)}
 .hero p.hero-tagline .tg1,.hero p.hero-tagline .tg2{
   background-size:220% auto;-webkit-background-clip:text;background-clip:text;
-  color:transparent;animation:gradMove 5s ease infinite}
-.hero p.hero-tagline .tg1{background-image:linear-gradient(90deg,#e63b5f,#ff7eb6,#7c5cd6,#e63b5f)}
-.hero p.hero-tagline .tg2{background-image:linear-gradient(90deg,#7c5cd6,#1d9db8,#58a05c,#7c5cd6);
+  color:#8e245d;animation:gradMove 5s ease infinite;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 2px 7px rgba(190,24,93,.28))}
+@supports((-webkit-background-clip:text) or (background-clip:text)){
+  .hero p.hero-tagline .tg1,.hero p.hero-tagline .tg2{color:transparent}}
+.hero p.hero-tagline .tg1{background-image:linear-gradient(90deg,#c2185b,#e91e63,#6a1b9a,#c2185b)}
+.hero p.hero-tagline .tg2{background-image:linear-gradient(90deg,#4527a0,#0277bd,#2e7d32,#4527a0);
   animation-delay:-2.5s}
 .hero p.hero-tagline::before,.hero p.hero-tagline::after{
   position:absolute;line-height:1;pointer-events:none;
@@ -1540,7 +1543,7 @@ select[data-pick]{position:absolute!important;width:1px!important;height:1px!imp
     <div class="admincard" data-pane="stok" hidden>
       <div class="adminhead"><b style="font-family:'Baloo 2',sans-serif;font-size:18px">Stok &amp; harga buyer + reseller 📦</b><span class="sp"></span>
       <button class="btn btn-soft btn-sm" id="syncPrices" type="button">☁️ Sinkron Harga ke Supabase</button></div>
-      <p class="hint" style="text-align:left">Harga <b>buyer</b> (pricelist gambar Laura) dan harga <b>reseller</b> diedit terpisah di bawah ini — jangan sampai tertukar yaa. Stok kosong = belum diatur, stok 0 = habis (tombol keranjang mati). Tombol <b>⚡ Instant</b> per plan: nyalakan buat plan yang akunnya langsung dikasih. Plan bertanda 🔐 OTP, 📧 Email, atau 📄 Janjian dikunci bukan Instant. DazzCam bertanda 📧 + 🔐 sekaligus. Plan yang sama di buyer &amp; reseller berbagi stok yang sama. Harga buyer tersimpan ke database setelah SQL patch <b>2e Pricelist Buyer</b> di Setup Backend dijalankan; sebelum itu harga buyer tampil dari pricelist bawaan web. Buat sinkron harga reseller: buka mode Reseller dulu pakai kode akses, lalu klik sinkron.</p>
+      <p class="hint" style="text-align:left">Harga <b>buyer</b> (pricelist gambar Laura) dan harga <b>reseller</b> diedit terpisah di bawah ini — jangan sampai tertukar yaa. Stok kosong = belum diatur, stok 0 = habis (tombol keranjang mati). Tombol <b>⚡ Instant</b> per plan: nyalakan buat plan yang akunnya langsung dikasih. Plan bertanda 🔐 OTP, 📧 Email, atau 📄 Janjian dikunci bukan Instant. DazzCam bertanda 📧 + 🔐 sekaligus. Plan yang sama di buyer &amp; reseller berbagi stok yang sama. Harga buyer tersimpan ke database setelah SQL patch <b>2e Pricelist Buyer</b> di Setup Backend dijalankan; sebelum itu harga buyer tampil dari pricelist bawaan web. Harga reseller masuk database lewat SQL patch <b>2f Pricelist Reseller</b> di Setup Backend; sebelum patch itu jalan mode Reseller tampil “Tanya Harga” karena <code>reseller_price</code> masih kosong.</p>
       <div class="field"><input id="stockSearch" type="search" placeholder="🔍 Cari app / plan…"></div>
       <div id="stockList"></div>
     </div>
@@ -1569,7 +1572,7 @@ select[data-pick]{position:absolute!important;width:1px!important;height:1px!imp
         <li>Buka Supabase → <b>SQL Editor</b> → paste SQL di bawah → <b>Run</b> (sekali saja; aman diulang).</li>
         <li><b>Authentication → Users → Add user</b>: buat email + password admin. Lalu <b>Authentication → Providers → Email</b>: matikan <i>Allow new users to sign up</i> biar cuma admin yang bisa login.</li>
         <li><b>Project Settings → API</b>: copy <b>anon public key</b>, tempel di kolom ini lalu klik Sambungkan. Buat permanen, tempel juga ke <code>SUPABASE_ANON_KEY</code> di CONFIG dalam file <code>index.html</code> sebelum upload ke GitHub.</li>
-        <li>Login admin, buka mode Reseller pakai kode lama, lalu tab <b>Stok &amp; Harga → Sinkron Harga ke Supabase</b>.</li>
+        <li>Isi harga katalog ke database: jalankan SQL patch <b>2e Pricelist Buyer</b> dan <b>2f Pricelist Reseller</b> di bawah (sekali, aman diulang). Patch 2f terkunci kode pembuka dari WIbuyyyy — buka dulu di langkah 2f sebelum menyalin SQL lengkap/patch revisi, biar bagian harga reseller-nya ikut terisi. Sesudah itu harga buyer &amp; reseller diedit dari tab <b>Stok &amp; Harga</b>.</li>
         <li>Buat kode reseller di tab <b>Kode Reseller → 🔑 Buat Kode Otomatis</b> (urut <b>ALORA-RESS-001</b>, <b>002</b>, dst) — kode itu yang membuka harga dari database. Acc pendaftaran di tab <b>Pendaftaran Reseller</b> juga otomatis membuat kode berikutnya buat pendaftar itu.</li>
       </ol>
       <div class="field"><label for="cfgAnon">Supabase anon public key</label><input id="cfgAnon" placeholder="eyJhbGciOi…"></div>
@@ -1578,7 +1581,7 @@ select[data-pick]{position:absolute!important;width:1px!important;height:1px!imp
       <textarea class="code" id="sqlOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="sqlOut">📋 Copy SQL</button>
       <h3>2b. SQL patch revisi (database live yang sudah jalan)</h3>
-      <p class="hint" style="text-align:left">Database alorakaly yang sudah live cukup jalankan patch kecil ini sekali di SQL Editor (aman diulang): nambah tanda <b>Instant</b> per plan, tabel <b>pendaftaran reseller</b> &amp; <b>claim garansi</b> (password claim cuma bisa dibaca admin), <b>nama buyer di chat</b> + <b>cuplikan pesan terakhir</b> buat Inbox, plus <b>tanda katalog</b>: plan bertanda 🔐/📧/📄 <code>is_instant</code>-nya dimatikan, catatan per produk disimpan di <code>products.fulfillment_note</code> (DazzCam: email customer + OTP admin), dan rekapan order dapat kolom <code>buyer_email</code> + <code>order_notes</code> biar email buyer &amp; tanda order ikut tercatat. Patch ini juga sudah termasuk <b>Form Monitoring &amp; Aktivasi Garansi</b> lengkap dengan bucket privat <code>monitoring-proofs</code> (detailnya ada di langkah 2c) dan <b>Kode Reseller Otomatis</b> <code>ALORA-RESS-001</code>, <code>002</code>, dst lewat RPC atomik khusus Admin (detailnya ada di langkah 2d). Form <b>Join Reseller</b> &amp; <b>Claim Garansi</b> bersifat insert-only buat publik (anon cuma boleh insert, tanpa select/returning; Admin login yang membaca/mengubah) — kalau notif pendaftaran masuk tapi daftar Admin kosong, upload <code>index.html</code> terbaru lalu jalankan patch ini lagi. Harga katalog &amp; config gak diubah. Langkah live: upload <code>index.html</code> terbaru, jalankan patch ini sekali, lalu refresh web buyer &amp; Admin. Biar judul notif ikut memuat nama buyer + cuplikan pesan, <b>deploy ulang Edge Function</b> di langkah 4 dan <b>upload ulang <code>firebase-messaging-sw.js</code></b> di langkah 5 setelah patch ini jalan.</p>
+      <p class="hint" style="text-align:left">Database alorakaly yang sudah live cukup jalankan patch kecil ini sekali di SQL Editor (aman diulang): nambah tanda <b>Instant</b> per plan, tabel <b>pendaftaran reseller</b> &amp; <b>claim garansi</b> (password claim cuma bisa dibaca admin), <b>nama buyer di chat</b> + <b>cuplikan pesan terakhir</b> buat Inbox, plus <b>tanda katalog</b>: plan bertanda 🔐/📧/📄 <code>is_instant</code>-nya dimatikan, catatan per produk disimpan di <code>products.fulfillment_note</code> (DazzCam: email customer + OTP admin), dan rekapan order dapat kolom <code>buyer_email</code> + <code>order_notes</code> biar email buyer &amp; tanda order ikut tercatat. Patch ini juga sudah termasuk <b>Form Monitoring &amp; Aktivasi Garansi</b> lengkap dengan bucket privat <code>monitoring-proofs</code> (detailnya ada di langkah 2c) dan <b>Kode Reseller Otomatis</b> <code>ALORA-RESS-001</code>, <code>002</code>, dst lewat RPC atomik khusus Admin (detailnya ada di langkah 2d). Form <b>Join Reseller</b> &amp; <b>Claim Garansi</b> bersifat insert-only buat publik (anon cuma boleh insert, tanpa select/returning; Admin login yang membaca/mengubah) — kalau notif pendaftaran masuk tapi daftar Admin kosong, upload <code>index.html</code> terbaru lalu jalankan patch ini lagi. Patch ini juga sudah termasuk <b>Pricelist Buyer</b> (langkah 2e) dan <b>Pricelist Reseller</b> (langkah 2f), tapi bagian harga reseller-nya terkunci: <b>buka dulu patch 2f pakai kode pembuka patch</b> (scroll ke langkah 2f, masukin kode, klik Buka) <b>sebelum</b> menyalin patch revisi ini — kalau disalin sebelum dibuka, bagian 11 cuma berisi komentar terkunci dan harga reseller tetap “Tanya Harga”. Alternatifnya jalankan patch 2f terpisah sesudah patch revisi ini. Config &amp; secret gak diubah. Langkah live: upload <code>index.html</code> terbaru, buka patch 2f, jalankan patch ini sekali, lalu refresh web buyer &amp; Admin. Biar judul notif ikut memuat nama buyer + cuplikan pesan, <b>deploy ulang Edge Function</b> di langkah 4 dan <b>upload ulang <code>firebase-messaging-sw.js</code></b> di langkah 5 setelah patch ini jalan.</p>
       <textarea class="code" id="patchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="patchOut">📋 Copy SQL Patch Revisi</button>
       <h3>2c. SQL patch Form Monitoring &amp; Aktivasi Garansi</h3>
@@ -1593,6 +1596,13 @@ select[data-pick]{position:absolute!important;width:1px!important;height:1px!imp
       <p class="hint" style="text-align:left">Jalankan patch ini <b>sekali</b> di Supabase → SQL Editor (idempotent, aman diulang) biar pricelist buyer baru Laura masuk database: kolom <code>buyer_price</code> + penanda katalog <code>buyer</code>/<code>reseller</code>/<code>both</code> per varian, seed/update semua produk &amp; varian buyer (termasuk Loklok, Vision+, Tezza, Wink, ChatGPT Go), view publik ikut membawa harga buyer + penandanya, dan RPC reseller hanya mengeluarkan varian reseller. <b>Harga reseller, stok, kode reseller, dan order lama tidak dihapus/diubah.</b> Plan yang sama di buyer &amp; reseller jadi satu baris <code>both</code> (stoknya barengan, harganya tetap terpisah). Catatan: menjalankan patch ini lagi mengembalikan <b>harga buyer</b> ke pricelist gambar — edit harga buyer dari tab Stok &amp; Harga setelah patch jalan. Sebelum patch dijalankan pun harga buyer sudah tampil dari pricelist bawaan web dan bisa checkout; patch ini yang bikin harga buyer bisa diedit Admin &amp; tersimpan permanen. Setelah SQL sukses, upload <code>index.html</code> terbaru, refresh web buyer &amp; Admin, lalu tes: mode Buyer harga tampil + checkout, mode Reseller pakai kode harga reseller tetap, tab Stok &amp; Harga edit satu harga buyer dan satu harga reseller.</p>
       <textarea class="code" id="buyerPatchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="buyerPatchOut">📋 Copy SQL Patch Pricelist Buyer</button>
+      <h3>2f. SQL patch Pricelist Reseller (harga reseller tampil, bukan “Tanya Harga”)</h3>
+      <p class="hint" style="text-align:left">Jalankan patch ini <b>sekali</b> di Supabase → SQL Editor (idempotent, aman diulang) biar <b>130 plan reseller</b> dari pricelist reseller Laura/Padlet keisi ke kolom <code>reseller_price</code>: 65 plan yang sama dengan katalog buyer jadi <code>both</code> (satu baris, stok barengan, harga buyer &amp; reseller tetap terpisah) dan 65 plan khusus reseller tetap <code>reseller</code>. <b>Harga buyer, stok, kode reseller, dan order lama tidak dihapus/diubah.</b> View publik tetap tanpa harga reseller; harga reseller hanya keluar lewat kode akses yang valid. Catatan: menjalankan patch ini lagi mengembalikan <b>harga reseller</b> ke pricelist Padlet — edit harga reseller dari tab Stok &amp; Harga setelah patch jalan, dan jangan jalankan ulang patch ini sesudah Admin mengubah harga reseller kecuali memang mau mengembalikan ke pricelist. Setelah SQL sukses, refresh web lalu tes: mode Reseller pakai kode akses harga tampil semua (contoh Netflix Premium 1p1u · 1 bulan Rp35.000), mode Buyer harga buyer tetap, tab Stok &amp; Harga edit satu harga reseller.</p>
+      <div class="field"><label for="ressPatchCode">Kode pembuka patch harga reseller</label><input id="ressPatchCode" type="password" autocomplete="off" placeholder="ALORA-RESS-…"></div>
+      <button class="btn btn-pink btn-sm" id="ressPatchUnlock" type="button">🔓 Buka Patch Harga Reseller</button>
+      <p class="hint" style="text-align:left">Harga reseller di patch ini terenkripsi dan hanya terbuka dengan kode pembuka patch dari WIbuyyyy, biar tidak kebaca publik dari source web. Masukin kodenya, klik Buka, baru copy SQL-nya ke Supabase SQL Editor.</p>
+      <textarea class="code" id="ressPatchOut" readonly></textarea>
+      <button class="btn btn-soft btn-sm" type="button" data-copy="ressPatchOut">📋 Copy SQL Patch Pricelist Reseller</button>
       <h3>3. Notif admin Firebase (FCM)</h3>
       <ol>
         <li>Firebase Console → buat project → <b>Add app → Web</b> → copy <code>firebaseConfig</code> (JSON) ke kolom bawah. Buat permanen tempel ke <code>FIREBASE_CONFIG</code> di CONFIG file.</li>
@@ -4954,6 +4964,106 @@ seedVar,
 "--   from public.variants group by catalog order by catalog;"
   ].join("\n");
 }
+/* SQL Pricelist Reseller Laura/Padlet: dipakai di SQL lengkap, SQL
+   patch revisi (bagian 11), dan patch mandiri 2f. Idempotent; harga
+   buyer, stok, kode reseller & order lama tidak dihapus/diubah.
+   Menjalankan ulang mengembalikan harga reseller ke pricelist Padlet.
+   Angka harga terenkripsi AES-GCM dengan kode pembuka patch (pola sama
+   seperti PRICES_ENC) biar tidak kebaca publik dari source web; SQL
+   plaintext-nya hanya tampil di Setup Admin setelah kode dimasukkan.
+   Urutan harga = urutan SEED_PRODUCTS. */
+var RESELLER_PATCH_ENC = "zOpeqethEer8Gey6+tCHam/lpHjwrd9vC7CX1QaeCVW23XZBm4b6w65ukRR3Qzb2Dg0LtxT1dYX2ZsmqeatHSWTbvPHVJhv/YbFbRloo59n89fozDQIMph+FdYmvquNXFHHDF6PBF2WUQ2OR0KM+K/xqZ8yJo8gQPIO15OM/5S3uxpsgeG5b9QA36pI2ipF2K+9pXwghKsc2TxF6/hUy8YBzUARebva7e9yC5gP9NJ5DN86AC5In/KtWYPQWch7GpeWz15jqlOoF1RAj5qiwFLi8C4zAclki9TuAKEPY+aVHkQbzsRFhU955InDkpmZZPGZGjh7PoWrwqxkwtmXam8bd/cP/4S3oo4G89bmUtY9In0dOrWYeIfEruZdn6b1UIqMsgzflcbUrmN1vBMb6SU5bk9QloCJ/RAV3bmN4bQ8ZiGeHmOEPnNoNOGdNApkAs5z8MY1SM13+iUnt+jhoYTjp+GGJxZWjDAoE9R1UIKfB1Og6HYQUSFMT+mngr6LOlWS1S9Lm9MPtyYcJSjTOYPKX8iRoLqxC3LOsbZq6fNU0rb44QwltnF/tK0ZiPemUJwTwLaa0eQBD9Qyc/JEoO3m8nw6O3WrGlSXDiEGWX33VnRXtqHyCAptYmbcFZlEI5rkMtAbKJb5MC+0mzOfdSI5o6xeDnrnEWzIFzf4JXu465puI6fKRMQkc3cUg3omKXBRjluZ5goFoNVv4nhgBmZyfY3nqrRoUnXp5nrRAY3/IsXbalWyRvq5J4PD+YxDkk3gIO52TMEfWvHl7uOoolM/mQlbZuA9lbPwKJmE2ZXbAgjiszworY7FWX4lE782/AudWRIHRZIMTGhTV4QyCAtHrrzXmWQ3XNsi0AASrCFwjrzoSv68Q97s+sJ1ova3B59KY0zVoglZVyxiy9E4GLgdhmBGuoCDpkRJVcoiQeIUZ0FG46EiZuVhVwpBBxd0b2GIOQaU7lFX/+97I5prFSFTFAOnxyumR6ZtqqUf10+D1rV55dH4Vz8d7wHtITn5I2rVS/+vVBqfOduOq99MidE9uc0DzEBqPAqdz8R+NwWyk0txDi18TW6KLLFf59e+m0aiGeBgPmww+PHih+fNPZWXqRJ1yn1ZQpEiJb9i9oAkS9cArQY0LbusdcTFoOABnAiMxj8cPQKFvsA+TfKbQ4iImuA==";
+var _ressPatchPrices = null;
+function unlockResellerPatch(code){
+  var v=String(code||"").trim().toUpperCase();
+  if(!v||!window.crypto||!crypto.subtle)return Promise.reject(new Error("kode kosong"));
+  var raw=Uint8Array.from(atob(RESELLER_PATCH_ENC),function(c){return c.charCodeAt(0)});
+  var salt=raw.slice(0,16),iv=raw.slice(16,28),ct=raw.slice(28);
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(v),"PBKDF2",false,["deriveKey"]).then(function(km){
+    return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:200000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  }).then(function(key){
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,ct);
+  }).then(function(buf){
+    _ressPatchPrices=JSON.parse(new TextDecoder().decode(buf));
+    return _ressPatchPrices;
+  });
+}
+function resellerCatalogSQL(prices){
+  prices=prices||_ressPatchPrices;
+  if(!prices)return [
+"-- ===== PRICELIST RESELLER ALORAKALY =====",
+"-- Patch ini terkunci: masukin kode pembuka patch harga reseller",
+"-- di Setup Backend langkah 2f, klik Buka Patch Harga Reseller,",
+"-- lalu copy ulang SQL-nya dari sana. Harga reseller sengaja tidak",
+"-- ditulis plaintext di file web biar tidak kebaca publik."
+  ].join("\n");
+  var seedProd=SEED_PRODUCTS.map(function(p,i){
+    return "insert into public.products (name,category,description,color,sort) values ('"+sqlEsc(p[0])+"','"+sqlEsc(p[1])+"','"+sqlEsc(p[3])+"','"+sqlEsc(p[2])+"',"+i+") on conflict (name) do nothing;";
+  }).join("\n");
+  var seedVar=SEED_PRODUCTS.map(function(p,pi){
+    return p[4].map(function(v,vi){
+      return "insert into public.variants (product_id,label,reseller_price,catalog) select id,'"+sqlEsc(v[0])+"',"+prices[pi][vi]+",'reseller' from public.products where name='"+sqlEsc(p[0])+"'"+
+        " on conflict (product_id,label) do update set reseller_price=excluded.reseller_price,"+
+        " catalog=case when public.variants.buyer_price is not null or public.variants.catalog in ('buyer','both') then 'both' else 'reseller' end;";
+    }).join("\n");
+  }).join("\n");
+  return [
+"-- ===== PRICELIST RESELLER ALORAKALY (harga reseller tampil) =====",
+"-- Jalankan SEKALI di Supabase > SQL Editor (idempotent, aman diulang).",
+"-- Mengisi reseller_price 130 plan dari pricelist reseller Laura/Padlet:",
+"-- 65 plan yang sama dengan katalog buyer jadi 'both', 65 plan khusus",
+"-- reseller tetap 'reseller' (setelah patch 2e Pricelist Buyer jalan).",
+"-- Harga buyer, stok, kode reseller & order lama TIDAK dihapus/diubah.",
+"-- Menjalankan ulang mengembalikan harga reseller ke pricelist Padlet;",
+"-- edit harga reseller sesudahnya lewat panel Admin > Stok & Harga.",
+"",
+"-- 1) kolom harga reseller + penanda katalog per varian",
+"alter table public.variants add column if not exists reseller_price int;",
+"alter table public.variants add column if not exists buyer_price int;",
+"alter table public.variants add column if not exists catalog text default 'reseller';",
+"alter table public.variants add column if not exists is_instant boolean default false;",
+"update public.variants set catalog='reseller' where catalog is null;",
+"",
+"-- 2) produk reseller (yang sudah ada tidak ditimpa)",
+seedProd,
+"",
+"-- 3) varian + harga reseller dari pricelist Padlet.",
+"--    Plan yang sama dengan katalog buyer jadi 'both': satu baris,",
+"--    stok barengan, harga buyer & reseller tetap terpisah.",
+"--    buyer_price, stok, active & is_instant tidak disentuh.",
+seedVar,
+"",
+"-- 4) katalog publik membawa harga buyer + penanda katalog",
+"--    (harga reseller tetap TIDAK ada di view publik)",
+"create or replace view public.public_variants as",
+"  select id,product_id,label,buyer_price,stock,active,is_instant,catalog from public.variants where active;",
+"grant select on public.public_variants to anon, authenticated;",
+"",
+"-- 5) katalog reseller hanya varian reseller/both, hanya kalau kode valid",
+"drop function if exists public.get_reseller_catalog(text);",
+"create or replace function public.get_reseller_catalog(p_code text)",
+"returns table(product_name text, variant_label text, reseller_price int, stock int, is_instant boolean)",
+"language sql security definer set search_path=public as $$",
+"  select p.name, v.label, v.reseller_price, v.stock, coalesce(v.is_instant,false)",
+"  from public.products p join public.variants v on v.product_id=p.id",
+"  where p.active and v.active and coalesce(v.catalog,'reseller') in ('reseller','both') and exists (",
+"    select 1 from public.reseller_codes c",
+"    where upper(c.code)=upper(p_code) and c.active",
+"      and (c.expires_at is null or c.expires_at>now()));",
+"$$;",
+"grant execute on function public.get_reseller_catalog(text) to anon, authenticated;",
+"",
+"-- cek hasil (opsional, harusnya: both 65 terisi, reseller 65 terisi,",
+"-- buyer 84 tanpa harga reseller; total reseller_price terisi 130):",
+"-- select catalog, count(*) as varian, count(buyer_price) as ada_harga_buyer,",
+"--        count(reseller_price) as ada_harga_reseller",
+"--   from public.variants group by catalog order by catalog;",
+"-- contoh Netflix (1p1u 1 bulan harusnya buyer 50000, reseller 35000):",
+"-- select p.name, v.label, v.catalog, v.buyer_price, v.reseller_price",
+"--   from public.products p join public.variants v on v.product_id=p.id",
+"--  where p.name like 'Netflix%' order by p.name, v.label;"
+  ].join("\n");
+}
 function buildSQL(){
   var seed=SEED_PRODUCTS.map(function(p,i){
     return "insert into public.products (name,category,description,color,sort) values ('"+sqlEsc(p[0])+"','"+sqlEsc(p[1])+"','"+sqlEsc(p[3])+"','"+sqlEsc(p[2])+"',"+i+") on conflict (name) do nothing;";
@@ -5176,6 +5286,8 @@ seed,
 seedVar,
 "",
 buyerCatalogSQL(),
+"",
+resellerCatalogSQL(),
 "",
 "-- ===== tanda katalog: OTP / email buyer / janjian admin (bukan Instant) =====",
 "update public.variants v set is_instant=false from public.products p",
@@ -5540,15 +5652,34 @@ autoCodeSQL(),
 "",
 "-- 10) Pricelist Buyer baru Laura (harga buyer tampil + checkout;",
 "--     harga reseller/stok/kode/order tidak dihapus)",
-buyerCatalogSQL()
+buyerCatalogSQL(),
+"",
+"-- 11) Pricelist Reseller Laura/Padlet (130 plan reseller_price keisi;",
+"--     harga buyer/stok/kode/order tidak dihapus)",
+resellerCatalogSQL()
   ].join("\n");
 }
 function buildSetup(){
-  if($("sqlOut")&&!$("sqlOut").value)$("sqlOut").value=buildSQL();
+  if($("sqlOut"))$("sqlOut").value=buildSQL();
   if($("patchOut"))$("patchOut").value=buildPatchSQL();
   if($("monitoringPatchOut"))$("monitoringPatchOut").value=monitoringSQL();
   if($("autoCodePatchOut"))$("autoCodePatchOut").value=autoCodeSQL();
   if($("buyerPatchOut"))$("buyerPatchOut").value=buyerCatalogSQL();
+  if($("ressPatchOut"))$("ressPatchOut").value=resellerCatalogSQL();
+  var unlockBtn=$("ressPatchUnlock");
+  if(unlockBtn&&!unlockBtn.dataset.bound){
+    unlockBtn.dataset.bound="1";
+    unlockBtn.onclick=function(){
+      unlockResellerPatch($("ressPatchCode").value).then(function(){
+        buildSetup();
+        toast("Patch harga reseller kebuka 🔓 Copy SQL 2f lalu Run di Supabase yaa");
+        sfx("success");
+      }).catch(function(){
+        toast("Kode pembuka patch-nya belum cocok kak 🥺 Cek lagi yaa");
+        sfx("fail");
+      });
+    };
+  }
   if($("edgeOut"))$("edgeOut").value=EDGE_CODE;
   if($("fcmSwOut"))$("fcmSwOut").value=FCM_SW;
   if($("swOut"))$("swOut").value=PWA_FILES;
