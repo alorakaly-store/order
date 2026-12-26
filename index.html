@@ -880,6 +880,23 @@ footer{padding-bottom:18px}
   .page[data-page="chat"] #chatPanel{height:calc(100dvh - 300px);min-height:420px}
 }
 @media(prefers-reduced-motion:reduce){.page.page-in{animation:none}}
+
+/* ===== BUBBLE TANDA SERASI: SELALU DI BAWAH NAMA =====
+   Bubble 🏪 Admin (dan ⚡ Instant/🔐 OTP/📧 Email/📄 Janjian) tidak
+   lagi nempel inline di teks, jadi posisinya tidak berubah-ubah
+   tergantung panjang nama: di kartu katalog, judul sheet varian, dan
+   tiap baris plan, bubble selalu satu baris sendiri persis di bawah
+   nama/labelnya, rata kiri dengan jarak yang sama. */
+#catalog .card .top{align-items:flex-start}
+#catalog .card h3,#psTitle{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#catalog .card .cat{margin-top:5px}
+.pbadges,.vbadges{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+#catalog .pbadges>*,#psTitle .pbadges>*,#psVars .vbadges>*{margin-left:0}
+.psheet-head{align-items:flex-start}
+.psheet-head .avatar{margin-top:2px}
+#psMeta{margin-top:6px}
+#psVars .vl{display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex:1 1 auto;min-width:0}
+#psVars .vname{line-height:1.3;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1763,7 +1780,7 @@ function compactCard(p,pi,badgeHtml){
       ? '<span>Mulai</span><b>'+rp(from)+'</b>'
       : '<span>Harga tanya admin yaa kak</span>';
   return '<article class="card" data-card="'+pi+'"><div class="top"><div class="avatar" style="background:'+escHtml(p[2])+'">'+escHtml(p[0].charAt(0))+'</div>'+
-    '<div><h3>'+escHtml(p[0])+(badgeHtml||"")+'</h3><div class="cat">'+escHtml(p[1])+'</div></div></div>'+
+    '<div><h3><span class="ptitle">'+escHtml(p[0])+'</span>'+(badgeHtml?'<span class="pbadges">'+badgeHtml+'</span>':"")+'</h3><div class="cat">'+escHtml(p[1])+'</div></div></div>'+
     '<p class="desc">'+escHtml(p[3])+'</p>'+
     '<div class="cardfoot"><div class="fromprice">'+priceHtml+
     '<span class="plancount">'+p[4].length+' pilihan plan</span></div>'+
@@ -1792,7 +1809,7 @@ function openProduct(pi,opener){
   if(!headBadge&&typeof productHasInstant==="function"&&productHasInstant(pi,mode))
     headBadge=' <span class="instantbadge">⚡ Instant</span>';
   if(!headBadge)headBadge=' <span class="manualbadge">🏪 Admin</span>';
-  $("psTitle").innerHTML=escHtml(p[0])+headBadge;
+  $("psTitle").innerHTML='<span class="ptitle">'+escHtml(p[0])+'</span><span class="pbadges">'+headBadge+'</span>';
   $("psMeta").textContent=p[1]+" · "+p[4].length+" pilihan plan";
   $("psDesc").textContent=p[3];
   $("psMode").innerHTML=state.ress
@@ -1813,7 +1830,7 @@ function openProduct(pi,opener){
       var st=stockMap[pi+":"+vi],out=(st!=null&&st<=0);
       var badge=(typeof instantBadge==="function")?instantBadge(pi,vi,mode):(appBadge(p[0])||' <span class="manualbadge">🏪 Admin</span>');
       var stock=(typeof stockBadge==="function")?stockBadge(pi,vi,mode):"";
-      html+='<div class="var" style="animation-delay:'+Math.min(shown*40,400)+'ms"><span class="vl">'+escHtml(v[0])+badge+stock+'</span>';
+      html+='<div class="var" style="animation-delay:'+Math.min(shown*40,400)+'ms"><span class="vl"><span class="vname">'+escHtml(v[0])+'</span><span class="vbadges">'+badge+stock+'</span></span>';
       if(price!=null)html+='<span class="vp">'+rp(price)+'</span><button class="add" type="button" data-add="'+mode+':'+pi+':'+vi+'"'+(out?" disabled":"")+'>'+(out?"Habis":"+ Keranjang")+'</button>';
       else html+='<button class="add" type="button" data-ask="'+escHtml(p[0])+'">Tanya Harga</button>';
       html+='</div>';shown++;
