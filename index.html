@@ -407,6 +407,24 @@ h2.sec{background:linear-gradient(90deg,var(--berry),var(--grape),#1d9db8,var(--
 #instantFilter.on{background:linear-gradient(90deg,#ffb26b,var(--berry));color:#fff;border-color:transparent}
 .var .vl .instantbadge,.var .vl .otpbadge{margin-left:6px}
 .locked .instantbadge,.locked .otpbadge{margin-bottom:6px}
+.emailbadge{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:3px 10px;font-size:11.5px;
+  font-weight:900;font-family:"Baloo 2",Quicksand,sans-serif;color:#145a7a;background:#e9f7ff;border:1.5px dashed #6ec6e8;vertical-align:middle}
+.docbadge{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:3px 10px;font-size:11.5px;
+  font-weight:900;font-family:"Baloo 2",Quicksand,sans-serif;color:#8a4b00;background:#fff3df;border:1.5px dashed var(--peach);vertical-align:middle}
+.var .vl .emailbadge,.var .vl .docbadge{margin-left:6px}
+.locked .emailbadge,.locked .docbadge{margin-bottom:6px}
+.prodnote{background:#fff8e7;border:2px dashed var(--sun);border-radius:14px;padding:9px 12px;margin:0 0 12px;
+  font-weight:800;font-size:13px;line-height:1.5;color:#5b4a1f}
+.cartnotes{display:grid;gap:8px;margin:12px 0}
+.cartnote{background:#fff8e7;border:2px dashed var(--sun);border-radius:14px;padding:10px 13px;
+  font-weight:800;font-size:13.5px;line-height:1.55;color:#5b4a1f;text-align:left}
+.cartnote.manual{background:#f1eaff;border-color:var(--lav);color:#4a3a75}
+#buyerEmailWrap{background:#e9f7ff;border:2px dashed #6ec6e8;border-radius:16px;padding:12px 14px}
+#buyerEmailWrap label{color:#145a7a}
+#buyerEmailWrap small{display:block;color:#145a7a;font-weight:800;margin-top:6px;line-height:1.45}
+.instanttoggle[disabled]{opacity:.7;cursor:not-allowed}
+.manualbadge{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:900;font-family:"Baloo 2",Quicksand,sans-serif;color:#4a3a75;background:#f1eaff;border:1.5px dashed var(--lav);vertical-align:middle}
+.var .vl .manualbadge{margin-left:6px}.locked .manualbadge{margin-bottom:6px}
 .join-card{background:linear-gradient(140deg,#fff0f3,#ffeef7 34%,#f1eaff 62%,#eafff0);text-align:left}
 .join-card h3{text-align:center;color:var(--berry)}
 .join-card .join-intro{text-align:center}
@@ -507,8 +525,8 @@ html{overflow-x:clip}
   </section>
 
   <div class="ribbon" aria-hidden="true"><div class="ribbon-track">
-    <span>🍡 open reseller @alorakalystore — first hand sejak 2021 🍓</span><span>⚡ Instant = akun langsung dikasih</span><span>🔐 tanpa tanda Instant = perlu OTP sama admin</span><span>🕘 buka 09.00–24.00 WIB ✿</span><span>🛡️ garansi dibantu claim sampai beres</span>
-    <span>🍡 open reseller @alorakalystore — first hand sejak 2021 🍓</span><span>⚡ Instant = akun langsung dikasih</span><span>🔐 tanpa tanda Instant = perlu OTP sama admin</span><span>🕘 buka 09.00–24.00 WIB ✿</span><span>🛡️ garansi dibantu claim sampai beres</span>
+    <span>🍡 open reseller @alorakalystore — first hand sejak 2021 🍓</span><span>⚡ Instant = akun langsung dikasih</span><span>🔐 Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly perlu OTP dari awal login</span><span>📧 Alight Motion &amp; Canva perlu email buyer</span><span>📄 Unlock Document perlu janjian sama admin</span><span>🏪 mostly akun seller — yang dipremiumkan order manual live chat/WA</span><span>🕘 buka 09.00–24.00 WIB ✿</span><span>🛡️ garansi dibantu claim sampai beres</span>
+    <span>🍡 open reseller @alorakalystore — first hand sejak 2021 🍓</span><span>⚡ Instant = akun langsung dikasih</span><span>🔐 Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly perlu OTP dari awal login</span><span>📧 Alight Motion &amp; Canva perlu email buyer</span><span>📄 Unlock Document perlu janjian sama admin</span><span>🏪 mostly akun seller — yang dipremiumkan order manual live chat/WA</span><span>🕘 buka 09.00–24.00 WIB ✿</span><span>🛡️ garansi dibantu claim sampai beres</span>
   </div></div>
 
   <div class="note" id="modeNote">🌸 Mode Buyer — pricelist buyer tanya admin di live chat yaa kak. Reseller masuk pakai kode akses buat lihat harga reseller.
@@ -530,8 +548,11 @@ html{overflow-x:clip}
 
   <section id="katalog">
     <div class="instant-legend"><span class="instantbadge">⚡ Instant</span><span>akun langsung dikasih setelah pembayaran terkonfirmasi</span>
-      <span class="otpbadge">🔐 OTP admin</span><span>tanpa tanda Instant = perlu OTP sama admin</span><span class="sp"></span>
-      <button class="btn btn-soft btn-sm" id="instantFilter" type="button" aria-pressed="false">⚡ Instant saja</button></div>
+      <span class="otpbadge">🔐 Perlu OTP dari awal login</span><span>Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly — standby pas login pertama, OTP dibantu admin</span>
+      <span class="emailbadge">📧 Perlu email buyer</span><span>Alight Motion akunnya dikirim ke email buyer · Canva invite-nya ke email buyer</span>
+      <span class="docbadge">📄 Perlu janjian Admin</span><span>Unlock Document perlu janjian dulu + buyer kirim dokumennya ke admin</span><span class="sp"></span>
+      <button class="btn btn-soft btn-sm" id="instantFilter" type="button" aria-pressed="false">⚡ Instant saja</button>
+      <div style="flex-basis:100%">🏪 Web order ini <b>mostly akun seller</b>. Plan yang pakai akun seller buat dipremiumkan ordernya <b>manual lewat live chat/WA</b> — tunggu konfirmasi admin dulu yaa kak.</div></div>
     <div class="search"><input id="search" type="search" placeholder="🔍 Cari app… Netflix, Canva, Spotify" aria-label="Cari app"></div>
     <div class="cats" id="cats"></div>
     <div id="catalog"></div>
@@ -539,12 +560,12 @@ html{overflow-x:clip}
   </section>
 
   <h2 class="sec">🍓 Cara order ✿</h2>
-  <p class="secsub">🍓 ‥ cara order ── pilih app/tools → isi form → checkout &amp; bayar → akun siap dipakai. jika ada app yang perlu otp bisa langsung ke bagian request otp yah</p>
+  <p class="secsub">🍓 ‥ cara order ── pilih app/tools → isi form → checkout &amp; bayar → akun siap dipakai. Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly perlu OTP dari awal login; Alight Motion &amp; Canva perlu email buyer; Unlock Document perlu janjian sama admin.</p>
   <div class="info">
     <div class="infocard"><h3>1. Pilih app/tools 🛍️</h3><p>Pilih app/tools &amp; plan-nya di katalog. Reseller masuk pakai kode akses buat lihat harga reseller, buyer bisa tanya admin di live chat.</p></div>
-    <div class="infocard"><h3>2. Isi form &amp; checkout 💬</h3><p>Isi form, checkout &amp; bayar. Format order otomatis dibuat — tinggal kirim ke WA admin.</p>
+    <div class="infocard"><h3>2. Isi form &amp; checkout 💬</h3><p>Isi form, checkout &amp; bayar. Format order otomatis dibuat — tinggal kirim ke WA admin / live chat. Kalau ada Alight Motion atau Canva, kolom <b>email buyer wajib diisi</b> di keranjang (atau kirim lewat live chat). Web order ini mostly akun seller, jadi plan yang dipremiumkan dari akun seller diproses manual — tunggu konfirmasi admin dulu yaa.</p>
       <div class="paychips"><span>QRIS</span><span>DANA</span><span>OVO</span><span>GoPay</span><span>ShopeePay</span><span>Bank</span></div></div>
-    <div class="infocard"><h3>3. Akun siap dipakai ⚡</h3><p>Setelah pembayaran terkonfirmasi, akun siap dipakai. Jika ada app yang perlu OTP, langsung ke bagian request OTP di bawah yah.</p></div>
+    <div class="infocard"><h3>3. Akun siap dipakai ⚡</h3><p>Setelah pembayaran terkonfirmasi, akun siap dipakai. Yang bertanda ⚡ Instant akunnya langsung dikasih. Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly perlu OTP dari awal login — standby yaa, bisa request OTP di bawah. Alight Motion akunnya dikirim ke email buyer, Canva di-invite ke email buyer, Unlock Document dijanjikan dulu sama admin sambil kirim dokumennya.</p></div>
   </div>
 
   <h2 class="sec">Payment, garansi &amp; rules ✿</h2>
@@ -567,6 +588,7 @@ html{overflow-x:clip}
     <div class="infocard">
       <h3>🔐 Request OTP</h3>
       <p>🔐 ‥ request OTP ── drop nomor faktur/invoice + email/akun + info otp jenis apa. tunggu giliran cek ya, jangan di-request berulang biar gak ke-skip.</p>
+      <p><b>Perlu OTP dari awal login:</b> Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly. Alight Motion &amp; Canva gak perlu OTP, tapi perlu email buyer. Unlock Document perlu janjian sama admin + kirim dokumennya.</p>
       <div class="field"><label for="oInvoice">Nomor faktur / invoice</label><input id="oInvoice" placeholder="kode invoice order kamu"></div>
       <div class="field"><label for="oAccount">Email / akun</label><input id="oAccount" placeholder="email atau akun yang perlu OTP"></div>
       <div class="field"><label for="oType">OTP jenis apa?</label><input id="oType" placeholder="cth: OTP login Disney+, kode verifikasi Netflix"></div>
@@ -651,7 +673,7 @@ html{overflow-x:clip}
   <button class="mitem" type="button" data-menu="chat"><span class="mic" style="background:#eafff0">💬</span>Live Chat Admin</button>
   <button class="mitem" type="button" data-menu="admin"><span class="mic" style="background:#ffe5b4">🛠️</span>Panel Admin</button>
   <a class="mitem" href="https://wa.me/6285770029932" target="_blank" rel="noopener"><span class="mic" style="background:#dcf8e3">📱</span>WA Admin 0857-7002-9932</a>
-  <div class="sidefoot">⚡ <b>Instant</b> = akun langsung dikasih<br>🔐 Tanpa tanda Instant = perlu OTP sama admin</div>
+  <div class="sidefoot">⚡ <b>Instant</b> = akun langsung dikasih<br>🔐 Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly = perlu OTP dari awal login<br>📧 Alight Motion &amp; Canva = perlu email buyer<br>📄 Unlock Document = janjian admin + kirim dokumen<br>🏪 Mostly akun seller — yang dipremiumkan order manual live chat/WA</div>
 </aside>
 
 <section id="adminView" hidden aria-label="Panel admin">
@@ -733,7 +755,7 @@ html{overflow-x:clip}
     <div class="admincard" data-pane="stok" hidden>
       <div class="adminhead"><b style="font-family:'Baloo 2',sans-serif;font-size:18px">Stok &amp; harga reseller 📦</b><span class="sp"></span>
       <button class="btn btn-soft btn-sm" id="syncPrices" type="button">☁️ Sinkron Harga ke Supabase</button></div>
-      <p class="hint" style="text-align:left">Stok kosong = belum diatur (buyer tanya admin). Stok 0 = habis, tombol keranjang mati. Tombol <b>⚡ Instant</b> per plan: nyalakan buat plan yang akunnya langsung dikasih; yang mati berarti perlu OTP sama admin. Harga buyer tidak ditampilkan — buyer tanya admin di chat. Buat sinkron harga: buka mode Reseller dulu pakai kode akses, lalu klik sinkron.</p>
+      <p class="hint" style="text-align:left">Stok kosong = belum diatur (buyer tanya admin). Stok 0 = habis, tombol keranjang mati. Tombol <b>⚡ Instant</b> per plan: nyalakan buat plan yang akunnya langsung dikasih. Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact &amp; Grammarly (OTP dari awal login), Alight Motion &amp; Canva (perlu email buyer), dan Unlock Document (janjian admin) dikunci bukan Instant sesuai list Laura. Harga buyer tidak ditampilkan — buyer tanya admin di chat. Buat sinkron harga: buka mode Reseller dulu pakai kode akses, lalu klik sinkron.</p>
       <div class="field"><input id="stockSearch" type="search" placeholder="🔍 Cari app / plan…"></div>
       <div id="stockList"></div>
     </div>
@@ -765,7 +787,7 @@ html{overflow-x:clip}
       <textarea class="code" id="sqlOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="sqlOut">📋 Copy SQL</button>
       <h3>2b. SQL patch revisi (database live yang sudah jalan)</h3>
-      <p class="hint" style="text-align:left">Database alorakaly yang sudah live cukup jalankan patch kecil ini sekali di SQL Editor: nambah tanda <b>Instant</b> per plan, tabel <b>pendaftaran reseller</b> &amp; <b>claim garansi</b> (password claim cuma bisa dibaca admin), plus <b>nama buyer di chat</b> (buyer yang ngisi nama setelah chat kebuat tetap ke-update di thread yang sama) &amp; <b>cuplikan pesan terakhir</b> buat Inbox. Harga katalog &amp; config gak diubah. Biar judul notif ikut memuat nama buyer + cuplikan pesan, <b>deploy ulang Edge Function</b> di langkah 4 dan <b>upload ulang <code>firebase-messaging-sw.js</code></b> di langkah 5 setelah patch ini jalan.</p>
+      <p class="hint" style="text-align:left">Database alorakaly yang sudah live cukup jalankan patch kecil ini sekali di SQL Editor (aman diulang): nambah tanda <b>Instant</b> per plan, tabel <b>pendaftaran reseller</b> &amp; <b>claim garansi</b> (password claim cuma bisa dibaca admin), <b>nama buyer di chat</b> + <b>cuplikan pesan terakhir</b> buat Inbox, plus <b>list Laura</b>: <code>is_instant</code> dimatikan buat Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact, Grammarly, Alight Motion, Canva &amp; Unlock Document, catatan order per produk disimpan di <code>products.fulfillment_note</code>, dan rekapan order dapat kolom <code>buyer_email</code> + <code>order_notes</code> (email buyer Alight/Canva + reminder OTP/janjian ikut masuk rekapan). Harga katalog &amp; config gak diubah. Langkah live: upload <code>index.html</code> terbaru, jalankan patch ini sekali, lalu refresh web buyer &amp; Admin. Biar judul notif ikut memuat nama buyer + cuplikan pesan, <b>deploy ulang Edge Function</b> di langkah 4 dan <b>upload ulang <code>firebase-messaging-sw.js</code></b> di langkah 5 setelah patch ini jalan.</p>
       <textarea class="code" id="patchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="patchOut">📋 Copy SQL Patch Revisi</button>
       <h3>3. Notif admin Firebase (FCM)</h3>
@@ -805,8 +827,12 @@ html{overflow-x:clip}
   <div id="cartItems"></div>
   <div class="total"><span>Total</span><span id="cartTotal">Rp0</span></div>
   <div class="struk" id="strukBox" aria-label="Struk order"></div>
+  <div class="cartnotes" id="cartReminders" aria-live="polite"></div>
   <div class="field"><label for="fName">Nama kamu</label><input id="fName" placeholder="nama / nama toko reseller"></div>
-  <div class="field"><label for="fEmail">Email + password customer</label><input id="fEmail" placeholder="email customer (pass menyusul di WA bila perlu)"></div>
+  <div class="field" id="buyerEmailWrap" hidden><label for="fBuyerEmail" id="buyerEmailLabel">📧 Email buyer (wajib)</label>
+    <input id="fBuyerEmail" type="email" inputmode="email" autocomplete="email" placeholder="email buyer yang aktif, cth: nama@gmail.com">
+    <small id="buyerEmailHint">Alight Motion akunnya dikirim ke email ini · Canva invite-nya dikirim ke email ini. Cek lagi ejaannya yaa kak, atau kirim emailnya lewat live chat.</small></div>
+  <div class="field"><label for="fEmail">Email + password customer (kalau ada)</label><input id="fEmail" placeholder="email customer (pass menyusul di WA bila perlu)"></div>
   <div class="field"><label for="fPay">Payment</label>
     <select id="fPay"><option>QRIS</option><option>DANA</option><option>OVO</option><option>GoPay</option><option>ShopeePay</option><option>Bank</option></select></div>
   <button class="btn btn-green" id="checkoutWa" type="button">Checkout via WhatsApp 💬</button>
@@ -897,6 +923,76 @@ var PRODUCTS = [
 ];
 var state={ress:false,cat:"Semua",q:"",cart:{},unread:0,chatOpen:false,greeted:false,instantOnly:false};
 var ORDER_REF="ALR-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+/* ===== LIST LAURA: OTP / email buyer / janjian admin =====
+   Persis list Laura, gak ditambah produk lain. Di luar list ini gak
+   dikarang: reminder akun seller sifatnya umum (mostly akun seller,
+   yang dipremiumkan order manual live chat/WA). */
+var OTP_LOGIN_APPS=["Disney+ Hotstar","DazzCam","Perplexity AI","ChatGPT Plus","Get Contact","Grammarly"];
+var MANUAL_SELLER_NOTE="🏪 Catatan: web order ini mostly akun seller. Plan yang pakai akun seller buat dipremiumkan ordernya manual lewat live chat/WA — tunggu konfirmasi admin dulu yaa kak.";
+function escHtml(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function appKind(name){
+  if(OTP_LOGIN_APPS.indexOf(name)>=0)return "otp";
+  if(name==="Alight Motion")return "email-send";
+  if(name==="Canva")return "email-invite";
+  if(name==="Unlock Document")return "unlock";
+  return "";
+}
+function appBadge(name){
+  var k=appKind(name);
+  if(k==="otp")return ' <span class="otpbadge">🔐 Perlu OTP dari awal login</span>';
+  if(k==="email-send"||k==="email-invite")return ' <span class="emailbadge">📧 Perlu email buyer</span>';
+  if(k==="unlock")return ' <span class="docbadge">📄 Perlu janjian Admin</span>';
+  return "";
+}
+function appNote(name){
+  var k=appKind(name);
+  if(k==="otp")return "🔐 "+name+" perlu OTP dari awal login — standby pas login pertama yaa kak, OTP-nya dibantu admin. Bukan Instant.";
+  if(k==="email-send")return "📧 Alight Motion gak perlu OTP — akunnya langsung dikirim ke email buyer. Isi email buyer pas checkout, atau kirim lewat live chat yaa.";
+  if(k==="email-invite")return "📧 Canva gak perlu OTP — email buyer perlu diisi pas checkout, atau kirim lewat live chat, buat di-invite ke Canva-nya.";
+  if(k==="unlock")return "📄 Unlock Document perlu janjian sama admin dulu yaa — buyer kirim dokumennya ke admin (live chat/WA) buat di-unlock. Order manual, bukan Instant.";
+  return "";
+}
+function appNoteHtml(name){var n=appNote(name);return n?'<p class="prodnote">'+escHtml(n)+"</p>":""}
+function uniqueCartNames(items){var seen={},out=[];items.forEach(function(i){if(!seen[i.name]){seen[i.name]=1;out.push(i.name)}});return out}
+function emailBuyerNames(items){return uniqueCartNames(items).filter(function(n){var k=appKind(n);return k==="email-send"||k==="email-invite"})}
+function needsBuyerEmail(items){return emailBuyerNames(items).length>0}
+function buyerEmailValue(){var e=document.getElementById("fBuyerEmail");return e?e.value.trim():""}
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v||"")}
+function orderReminderLines(items){
+  var lines=uniqueCartNames(items).map(function(n){return appNote(n)}).filter(Boolean);
+  lines.push(MANUAL_SELLER_NOTE);
+  return lines;
+}
+function updateCartReminders(items){
+  var box=document.getElementById("cartReminders"),wrap=document.getElementById("buyerEmailWrap");
+  if(box){
+    var notes=uniqueCartNames(items).map(function(n){return appNote(n)}).filter(Boolean);
+    box.innerHTML=(items.length?notes.map(function(n){return '<div class="cartnote">'+escHtml(n)+"</div>"}).join("")+
+      '<div class="cartnote manual">'+escHtml(MANUAL_SELLER_NOTE)+"</div>":"");
+  }
+  if(wrap){
+    var names=emailBuyerNames(items),need=names.length>0;
+    wrap.hidden=!need;
+    var inp=document.getElementById("fBuyerEmail");
+    if(inp){inp.required=need;inp.setAttribute("aria-required",need?"true":"false")}
+    var hint=document.getElementById("buyerEmailHint");
+    if(hint&&need)hint.textContent=names.map(function(n){
+      return n==="Alight Motion"?"Alight Motion akunnya dikirim ke email ini":"Canva invite-nya dikirim ke email ini";
+    }).join(" · ")+". Cek lagi ejaannya yaa kak, atau kirim emailnya lewat live chat.";
+  }
+}
+function validateCheckout(){
+  if(needCart())return false;
+  var items=cartList();
+  if(needsBuyerEmail(items)&&!validEmail(buyerEmailValue())){
+    toast("Isi email buyer yang bener dulu yaa kak 📧 buat "+emailBuyerNames(items).join(" & "));
+    if(typeof sfx==="function")sfx("fail");
+    var inp=document.getElementById("fBuyerEmail");
+    if(inp){inp.focus();inp.scrollIntoView({behavior:"smooth",block:"center"})}
+    return false;
+  }
+  return true;
+}
 function rp(n){return "Rp"+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
 function $(id){return document.getElementById(id)}
 var toastT;
@@ -947,11 +1043,11 @@ function renderCatalog(){
     if(state.q&&(p[0]+" "+p[1]+" "+p[3]).toLowerCase().indexOf(state.q)<0)return;
     if(p[1]!==lastCat){if(lastCat)html+="</div>";html+='<h2 class="sec">'+p[1]+'</h2><div class="grid">';lastCat=p[1]}
     shown++;
-    html+='<article class="card"><div class="top"><div class="avatar" style="background:'+p[2]+'">'+p[0].charAt(0)+'</div><div><h3>'+p[0]+'</h3><div class="cat">'+p[1]+'</div></div></div><p class="desc">'+p[3]+'</p><div class="vars">';
+    html+='<article class="card"><div class="top"><div class="avatar" style="background:'+p[2]+'">'+p[0].charAt(0)+'</div><div><h3>'+p[0]+appBadge(p[0])+'</h3><div class="cat">'+p[1]+'</div></div></div><p class="desc">'+p[3]+'</p>'+appNoteHtml(p[0])+'<div class="vars">';
     if(state.ress){
-      p[4].forEach(function(v,vi){html+='<div class="var"><span class="vl">'+v[0]+'</span><span class="vp">'+rp(PRICES[pi][vi])+'</span><button class="add" type="button" data-add="'+pi+':'+vi+'">+ Keranjang</button></div>'});
+      p[4].forEach(function(v,vi){html+='<div class="var"><span class="vl">'+v[0]+appBadge(p[0])+'</span><span class="vp">'+rp(PRICES[pi][vi])+'</span><button class="add" type="button" data-add="'+pi+':'+vi+'">+ Keranjang</button></div>'});
     }else{
-      html+='<div class="locked">🌸 Harga buyer lagi di-update<br><button class="add" type="button" data-ask="'+p[0]+'" style="margin-top:8px">Tanya Harga di Chat</button></div>';
+      html+='<div class="locked">'+(appKind(p[0])?appBadge(p[0])+'<br>'+escHtml(appNote(p[0]))+'<br>':"")+'🌸 Harga buyer lagi di-update<br><button class="add" type="button" data-ask="'+p[0]+'" style="margin-top:8px">Tanya Harga di Chat</button></div>';
     }
     html+="</div></article>";
   });
@@ -1010,21 +1106,25 @@ function renderCart(){
   var items=cartList(),n=items.reduce(function(a,i){return a+i.qty},0),total=items.reduce(function(a,i){return a+i.qty*i.price},0);
   var b=$("cartBadge");b.hidden=n===0;b.textContent=n;
   $("cartItems").innerHTML=items.length?items.map(function(i){
-    return '<div class="citem"><div class="ci"><b>'+i.name+'</b><small>'+i.plan+' · '+rp(i.price)+'</small></div><div class="qty"><button type="button" data-dec="'+i.key+'">−</button><b>'+i.qty+'</b><button type="button" data-inc="'+i.key+'">+</button></div><b>'+rp(i.price*i.qty)+'</b></div>';
+    return '<div class="citem"><div class="ci"><b>'+escHtml(i.name)+appBadge(i.name)+'</b><small>'+escHtml(i.plan)+' · '+rp(i.price)+'</small></div><div class="qty"><button type="button" data-dec="'+i.key+'">−</button><b>'+i.qty+'</b><button type="button" data-inc="'+i.key+'">+</button></div><b>'+rp(i.price*i.qty)+'</b></div>';
   }).join(""):'<p class="empty">Keranjangnya masih kosong kak 🧺<br>Pilih app premium favoritmu dulu yaa.</p>';
   $("cartTotal").textContent=rp(total);
   var now=new Date(),tglJam=now.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})+" "+now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" WIB";
   var orderNames=items.length?items.map(function(i){return i.name+" ("+i.plan+") x"+i.qty}).join(", "):"[nama app/tools]";
-  $("strukBox").innerHTML="<b>🧾 ‥ struk order ──</b>\norder: "+orderNames+" | status: proses\ntanggal: "+tglJam+" | ref: "+ORDER_REF+"\ntotal: "+rp(total)+"\nsimpan struk ini buat klaim garansi, anti ribet.";
+  $("strukBox").innerHTML="<b>🧾 ‥ struk order ──</b>\norder: "+escHtml(orderNames)+" | status: proses\ntanggal: "+tglJam+" | ref: "+ORDER_REF+"\ntotal: "+rp(total)+(needsBuyerEmail(items)?"\nemail buyer: "+escHtml(buyerEmailValue()||"(wajib diisi di bawah 📧)"):"")+"\nsimpan struk ini buat klaim garansi, anti ribet.";
+  updateCartReminders(items);
   Array.prototype.forEach.call(document.querySelectorAll("[data-inc]"),function(x){x.onclick=function(){state.cart[x.dataset.inc]++;renderCart()}});
   Array.prototype.forEach.call(document.querySelectorAll("[data-dec]"),function(x){x.onclick=function(){var k=x.dataset.dec;state.cart[k]--;if(state.cart[k]<=0)delete state.cart[k];renderCart()}});
 }
 $("cartBtn").onclick=function(){renderCart();openSheet("cartSheet")};
+if($("fBuyerEmail"))$("fBuyerEmail").addEventListener("input",function(){renderCart()});
 function orderText(){
   var items=cartList(),total=items.reduce(function(a,i){return a+i.qty*i.price},0);
   var d=new Date(),tgl=d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})+" "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" WIB";
   var lines=["✿ form order app premium — @alorakalystore ✿","• nama : "+($("fName").value.trim()||"-")];
   items.forEach(function(i){lines.push("• nama app : "+i.name+" ("+i.plan+") x"+i.qty+" — "+rp(i.price*i.qty))});
+  if(needsBuyerEmail(items))lines.push("• email buyer : "+buyerEmailValue()+" (buat "+emailBuyerNames(items).join(" & ")+")");
+  orderReminderLines(items).forEach(function(n){lines.push("• catatan : "+n)});
   lines.push("• total : "+rp(total),"• tgl order : "+tgl,"• email + pass customer : "+($("fEmail").value.trim()||"-"),"• payment : "+$("fPay").value,
     "","🧾 ‥ struk order ── order: "+items.map(function(i){return i.name+" ("+i.plan+")"}).join(", ")+" | status: proses",
     "tanggal: "+tgl+" | ref: "+ORDER_REF,"simpan struk ini buat klaim garansi, anti ribet.",
@@ -1034,7 +1134,7 @@ function orderText(){
 }
 function needCart(){if(!cartList().length){toast("Keranjangnya masih kosong kak 🧺");return true}return false}
 $("checkoutWa").onclick=function(){
-  if(needCart())return;
+  if(!validateCheckout())return;
   var t=orderText();
   copyText(t).then(function(){
     if(WA_NUMBER){window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t),"_blank");notify("Membuka WhatsApp admin 💬")}
@@ -1042,7 +1142,7 @@ $("checkoutWa").onclick=function(){
   });
 };
 $("checkoutChat").onclick=function(){
-  if(needCart())return;
+  if(!validateCheckout())return;
   closeSheets();openChat();sendChat(orderText(),true);
 };
 
@@ -1065,6 +1165,12 @@ function autoAnswer(q){
   q=q.toLowerCase();
   if(q.indexOf("form order")>=0||q.indexOf("#order")>=0)return "💌 ‥ makasih yaps ── makasih banyak udah order & sabar nungguin antrean di @alorakalystore. Ordernya admin terima yaa kak ✿ 💳 transfer sesuai nominal + kode unik (kalau ada) biar cepat ke-deteksi, simpan bukti bayarnya ya bestie. 🧾 struk order-nya simpan buat klaim garansi, anti ribet. so grateful for your patience, balik lagi ya kapan-kapan.";
   if(q.indexOf("request otp")>=0&&q.indexOf("invoice")>=0)return "🔐 Request OTP-nya admin terima kak, masuk antrean cek yaa. tunggu giliran cek ya, jangan di-request berulang biar gak ke-skip ✿";
+  if(q.indexOf("alight")>=0)return "📧 Alight Motion gak perlu OTP kak — akunnya langsung dikirim ke email buyer. Isi email buyer pas checkout di keranjang, atau kirim emailnya di live chat ini yaa ✿";
+  if(q.indexOf("canva")>=0)return "📧 Canva gak perlu OTP kak — email buyer perlu diisi pas checkout di keranjang, atau kirim di live chat ini, buat di-invite ke Canva-nya yaa ✿";
+  if(q.indexOf("unlock")>=0)return "📄 Unlock Document perlu janjian sama admin dulu yaa kak — kirim dokumennya ke admin lewat live chat/WA buat di-unlock, ordernya manual ✿";
+  if(q.indexOf("disney")>=0||q.indexOf("dazzcam")>=0||q.indexOf("dazz cam")>=0||q.indexOf("perplexity")>=0||q.indexOf("chatgpt")>=0||q.indexOf("chat gpt")>=0||q.indexOf("get contact")>=0||q.indexOf("getcontact")>=0||q.indexOf("grammarly")>=0)return "🔐 App itu perlu OTP dari awal login kak — standby pas login pertama yaa, OTP-nya dibantu admin, jadi bukan Instant. Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact & Grammarly semuanya begitu ✿";
+  if(q.indexOf("instant")>=0)return "⚡ Instant = akun langsung dikasih setelah pembayaran terkonfirmasi kak. Yang 🔐 perlu OTP dari awal login: Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact & Grammarly. Alight Motion & Canva 📧 perlu email buyer, Unlock Document 📄 perlu janjian admin + kirim dokumen ✿";
+  if(q.indexOf("akun seller")>=0||q.indexOf("manual")>=0)return "🏪 Web order ini mostly akun seller kak. Plan yang pakai akun seller buat dipremiumkan ordernya manual lewat live chat/WA — tunggu konfirmasi admin dulu yaa ✿";
   if(q.indexOf("otp")>=0)return "🔐 ‥ request OTP ── drop nomor faktur/invoice + email/akun + info otp jenis apa. tunggu giliran cek ya, jangan di-request berulang biar gak ke-skip. Bisa juga isi form Request OTP di web biar formatnya rapi ✿";
   if(q.indexOf("form garansi")>=0)return "🛠️ Claim garansinya admin terima kak, masuk antrean 0–3x24 jam (kendala app s.d. 7x24 jam). tahan follow up sebelum batas estimasi lewat, pasti dikabarin kalau beres. Jangan lupa siapin ss login yang jelas yaa — no ss = garansi hangus ♥";
   if(q.indexOf("join reseller")>=0)return "🍡 ﹕ open reseller @alorakalystore ── 🍓 🧸 mau jualan app & tools digital tanpa ribet? langsung gabung tim first hand sejak 2021—harga khusus, stok aman, plus newbie bakal dibimbing dari nol sampai paham. Isi form Join Reseller di web yaa kak, pendaftarannya auto masuk ke mimin buat di-cek. Kalau sudah sesuai, kakak di-invite ke group reseller & dikasih kode akses 🔑";
@@ -1078,7 +1184,7 @@ function autoAnswer(q){
   if(q.indexOf("garansi")>=0||q.indexOf("claim")>=0)return "🛠️ ‥ claim garansi ── isi form claim di web yaa kak (kode invoice, nama aplikasi, type plan, jumlah user, email, password & kendalanya). Password cuma tampil di panel Admin. ♥ wajib simpan kode invoice & drop ss login yang jelas — no ss = garansi hangus. antrean 0–3x24 jam (kendala app s.d. 7x24 jam).";
   if(q.indexOf("harga buyer")>=0)return "Pricelist buyer lagi admin update yaa kak 🌸 Sementara tanya di sini aja — sebut app & durasinya, admin kasih harga buyer-nya. Kalau kakak reseller, masuk mode Reseller pakai kode akses buat lihat harga reseller langsung.";
   if(q.indexOf("stok")>=0)return "Stok app premium-nya ready kak ✿ Mau app apa & durasi berapa? Sebut aja, admin cekin stok + harganya.";
-  if(q.indexOf("cara order")>=0)return "🍓 ‥ cara order ── pilih app/tools → isi form → checkout & bayar → akun siap dipakai. jika ada app yang perlu otp bisa langsung ke bagian request otp yah";
+  if(q.indexOf("cara order")>=0)return "🍓 ‥ cara order ── pilih app/tools → isi form → checkout & bayar → akun siap dipakai. Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact & Grammarly perlu OTP dari awal login; Alight Motion & Canva perlu email buyer; Unlock Document perlu janjian sama admin. Mostly akun seller, yang dipremiumkan order manual live chat/WA yaa";
   if(q.indexOf("bayar")>=0||q.indexOf("payment")>=0||q.indexOf("qris")>=0)return "💳 ‥ payment ready ── transfer sesuai nominal + kode unik (kalau ada) biar cepat ke-deteksi. simpan bukti bayar ya bestie, siapin ss kalau sewaktu-waktu diminta mimin. Payment-nya lewat WA admin dulu: QRIS, DANA, OVO, GoPay, ShopeePay, atau bank ✿";
   if(q.indexOf("makasih")>=0||q.indexOf("terima kasih")>=0)return "💌 ‥ makasih yaps ── makasih banyak udah order & sabar nungguin antrean di @alorakalystore. so grateful for your patience, balik lagi ya kapan-kapan ✿";
   return "Siap kak, pesannya admin terima ✿ 🏪 @alorakalystore buka 09.00–24.00 WIB, respon estimasi 1–5 mnt. Sebut app & durasinya biar admin bantu cek stok + harga yaa.";
@@ -1299,7 +1405,7 @@ function loadCatalogSB(){
       r.data.forEach(function(p,pi){
         var vars=(byProd[p.id]||[]);
         prods.push([p.name,p.category,p.color||"#ffd6ff",p.description||"",vars.map(function(v){return[v.label,0]})]);
-        vars.forEach(function(v,vi){ids[pi+":"+vi]=v.id;stock[pi+":"+vi]=(v.stock==null?null:v.stock);instant[pi+":"+vi]=!!v.is_instant});
+        vars.forEach(function(v,vi){ids[pi+":"+vi]=v.id;stock[pi+":"+vi]=(v.stock==null?null:v.stock);instant[pi+":"+vi]=!!v.is_instant&&!appKind(p.name)});
         if(CATS.indexOf(p.category)<0)CATS.push(p.category);
       });
       PRODUCTS=prods;VAR_IDS=ids;STOCK=stock;INSTANT=instant;
@@ -1319,11 +1425,14 @@ function stockBadge(pi,vi){
   return ' <span class="stockbadge">Stok '+s+'</span>';
 }
 function instantBadge(pi,vi){
+  var kind=appKind(PRODUCTS[pi][0]);
+  if(kind)return appBadge(PRODUCTS[pi][0]); /* list Laura gak pernah tampil Instant */
   return INSTANT[pi+":"+vi]
     ? ' <span class="instantbadge">⚡ Instant</span>'
-    : ' <span class="otpbadge">🔐 OTP admin</span>';
+    : ' <span class="manualbadge">🏪 Via Admin</span>';
 }
 function productHasInstant(pi){
+  if(appKind(PRODUCTS[pi][0]))return false;
   return PRODUCTS[pi][4].some(function(v,vi){return !!INSTANT[pi+":"+vi]});
 }
 renderCatalog = function(){
@@ -1335,7 +1444,7 @@ renderCatalog = function(){
     if(p[1]!==lastCat){if(lastCat)html+="</div>";html+='<h2 class="sec">'+esc(p[1])+'</h2><div class="grid">';lastCat=p[1]}
     shown++;
     var anyInstant=productHasInstant(pi);
-    html+='<article class="card"><div class="top"><div class="avatar" style="background:'+esc(p[2])+'">'+esc(p[0].charAt(0))+'</div><div><h3>'+esc(p[0])+(anyInstant?' <span class="instantbadge">⚡ Instant</span>':"")+'</h3><div class="cat">'+esc(p[1])+'</div></div></div><p class="desc">'+esc(p[3])+'</p><div class="vars">';
+    html+='<article class="card"><div class="top"><div class="avatar" style="background:'+esc(p[2])+'">'+esc(p[0].charAt(0))+'</div><div><h3>'+esc(p[0])+(anyInstant?' <span class="instantbadge">⚡ Instant</span>':appBadge(p[0]))+'</h3><div class="cat">'+esc(p[1])+'</div></div></div><p class="desc">'+esc(p[3])+'</p>'+appNoteHtml(p[0])+'<div class="vars">';
     if(state.ress&&PRICES){
       p[4].forEach(function(v,vi){
         if(state.instantOnly&&!INSTANT[pi+":"+vi])return;
@@ -1346,16 +1455,18 @@ renderCatalog = function(){
         html+='</div>';
       });
     }else{
-      html+='<div class="locked">'+(anyInstant
+      html+='<div class="locked">'+(appKind(p[0])
+        ? appBadge(p[0])+'<br>'+esc(appNote(p[0]))
+        : anyInstant
         ? '<span class="instantbadge">⚡ Ada plan Instant</span><br>akun langsung dikasih setelah pembayaran terkonfirmasi'
-        : '<span class="otpbadge">🔐 OTP admin</span><br>plan di sini perlu OTP sama admin')
+        : '<span class="manualbadge">🏪 Order via Admin</span><br>plan di sini diproses admin lewat live chat/WA — mostly akun seller, yang dipremiumkan manual yaa')
         +'<br>🌸 Pricelist buyer tanya admin yaa kak<br><button class="add" type="button" data-ask="'+esc(p[0])+'" style="margin-top:8px">Tanya Harga di Chat</button></div>';
     }
     html+="</div></article>";
   });
   if(lastCat)html+="</div>";
   $("catalog").innerHTML=html;$("empty").hidden=shown>0;
-  if(state.instantOnly&&!shown)$("empty").innerHTML="Belum ada plan ⚡ Instant yang ditandai admin kak 🥺 Plan lainnya tetap bisa order, cuma perlu OTP sama admin yaa.";
+  if(state.instantOnly&&!shown)$("empty").innerHTML="Belum ada plan ⚡ Instant yang ditandai admin kak 🥺 Plan lainnya tetap bisa order — yang 🔐 perlu OTP dari awal login, 📧 perlu email buyer, atau 📄 perlu janjian admin sesuai tandanya yaa.";
   Array.prototype.forEach.call(document.querySelectorAll("[data-add]"),function(b){b.onclick=function(){var s=b.dataset.add.split(":");addCart(+s[0],+s[1])}});
   Array.prototype.forEach.call(document.querySelectorAll("[data-ask]"),function(b){b.onclick=function(){openChat();sendChat("Halo kak, mau tanya harga buyer "+b.dataset.ask+" dong ✿",true)}});
   observeReveals();
@@ -1371,7 +1482,7 @@ addCart=function(pi,vi){
 function unlockRess(prices,stockMap,instantMap){
   PRICES=prices;
   if(stockMap)Object.keys(stockMap).forEach(function(k){STOCK[k]=stockMap[k]});
-  if(instantMap)Object.keys(instantMap).forEach(function(k){INSTANT[k]=instantMap[k]});
+  if(instantMap)Object.keys(instantMap).forEach(function(k){var pi=+k.split(":")[0];INSTANT[k]=!!instantMap[k]&&!(PRODUCTS[pi]&&appKind(PRODUCTS[pi][0]))});
   closeSheets();setMode(true);
   notify("Yeay, harga reseller kebuka 🔑✿","success");
   confettiBurst(window.innerWidth/2,window.innerHeight*0.35,110);
@@ -1387,7 +1498,7 @@ function tryCode2(){
     var stockMap={},instantMap={};
     r.data.forEach(function(row){
       PRODUCTS.forEach(function(p,pi){if(p[0]!==row.product_name)return;
-        p[4].forEach(function(vv,vi){if(vv[0]===row.variant_label){prices[pi][vi]=row.reseller_price;stockMap[pi+":"+vi]=row.stock;instantMap[pi+":"+vi]=!!row.is_instant}})});
+        p[4].forEach(function(vv,vi){if(vv[0]===row.variant_label){prices[pi][vi]=row.reseller_price;stockMap[pi+":"+vi]=row.stock;instantMap[pi+":"+vi]=!!row.is_instant&&!appKind(row.product_name)}})});
     });
     state.ressCode=v;
     unlockRess(prices,stockMap,instantMap);
@@ -1400,20 +1511,30 @@ document.addEventListener("keydown",function(e){
 
 /* ---------- order: simpan rekapan + checkout WA ---------- */
 function saveOrder(channel){
-  var items=cartList(),total=items.reduce(function(a,i){return a+i.qty*i.price},0);
-  var order={ref:ORDER_REF,customer_name:$("fName").value.trim()||"-",email_customer:$("fEmail").value.trim()||"-",
+  var rawItems=cartList(),total=rawItems.reduce(function(a,i){return a+i.qty*i.price},0);
+  var items=rawItems.map(function(i){var o={key:i.key,name:i.name,plan:i.plan,price:i.price,qty:i.qty};var n=appNote(i.name);if(n)o.note=n;return o});
+  var buyerEmail=needsBuyerEmail(rawItems)?buyerEmailValue():"";
+  var extraEmail=$("fEmail").value.trim();
+  var emailCustomer=buyerEmail?(extraEmail&&extraEmail!==buyerEmail?buyerEmail+" | "+extraEmail:buyerEmail):(extraEmail||"-");
+  var order={ref:ORDER_REF,customer_name:$("fName").value.trim()||"-",email_customer:emailCustomer,
+    buyer_email:buyerEmail||null,order_notes:orderReminderLines(rawItems).join("\n"),
     payment:$("fPay").value,items:items,total:total,status:"proses",channel:channel,
     reseller_code:state.ressCode||null,created_at:new Date().toISOString()};
   function done(){DB.orders.unshift(order);refreshAdmin();return order}
   if(SB){
-    return SB.from("orders").insert({ref:order.ref,customer_name:order.customer_name,email_customer:order.email_customer,
-      payment:order.payment,items:order.items,total:order.total,status:order.status,channel:channel,reseller_code:order.reseller_code})
-      .then(function(r){if(r.error)console.warn(r.error);return done()}).catch(done);
+    var base={ref:order.ref,customer_name:order.customer_name,email_customer:order.email_customer,
+      payment:order.payment,items:order.items,total:order.total,status:order.status,channel:channel,reseller_code:order.reseller_code};
+    var full=Object.assign({},base,{buyer_email:order.buyer_email,order_notes:order.order_notes});
+    return SB.from("orders").insert(full).then(function(r){
+      if(!r.error)return done();
+      console.warn("simpan order pakai format lama — jalankan SQL patch revisi di Setup Backend",r.error);
+      return SB.from("orders").insert(base).then(function(r2){if(r2.error)console.warn(r2.error);return done()});
+    }).catch(done);
   }
   return Promise.resolve(done());
 }
 $("checkoutWa").onclick=function(){
-  if(needCart())return;
+  if(!validateCheckout())return;
   var t=orderText(),url="https://wa.me/"+CONFIG.WA_NUMBER+"?text="+encodeURIComponent(t);
   var w=window.open("about:blank","_blank");
   saveOrder("wa").then(function(){
@@ -1423,7 +1544,7 @@ $("checkoutWa").onclick=function(){
   });
 };
 $("checkoutChat").onclick=function(){
-  if(needCart())return;
+  if(!validateCheckout())return;
   saveOrder("chat").then(function(){closeSheets();openChat();sendChat(orderText(),true)});
 };
 
@@ -1796,6 +1917,8 @@ function renderOrders(){
       '<small>'+esc(o.customer_name||"-")+' · '+esc(o.payment||"-")+' · '+fmtTime(o.created_at)+(o.reseller_code?' · kode '+esc(o.reseller_code):"")+'</small>'+
       '<div style="font-weight:700;margin-top:4px">'+items+'</div>'+
       '<small>email customer: '+esc(o.email_customer||"-")+'</small>'+
+      (o.buyer_email?'<br><small>📧 email buyer: <b>'+esc(o.buyer_email)+'</b></small>':"")+
+      (o.order_notes?'<div style="font-weight:700;white-space:pre-wrap;margin-top:4px">'+esc(o.order_notes)+'</div>':"")+
       '<div class="acts"><label style="font-weight:900">Status</label><select data-ostatus="'+esc(o.id||o.ref)+'">'+
       ["proses","paid","done","batal"].map(function(s){return '<option'+(o.status===s?" selected":"")+'>'+s+'</option>'}).join("")+
       '</select><a href="https://wa.me/'+CONFIG.WA_NUMBER+'?text='+encodeURIComponent("Halo kak, update order "+o.ref+" statusnya: "+o.status)+"\" target=\"_blank\" rel=\"noopener\"><button class=\"btn btn-soft btn-sm\" type=\"button\">WA Buyer/Admin</button></a></div></div>";
@@ -1810,9 +1933,9 @@ function renderOrders(){
   });
 }
 $("csvBtn").onclick=function(){
-  var rows=[["ref","tanggal","nama","items","total","payment","status","channel","kode_reseller"]];
+  var rows=[["ref","tanggal","nama","items","total","payment","status","channel","kode_reseller","email_customer","email_buyer","catatan_order"]];
   DB.orders.forEach(function(o){
-    rows.push([o.ref,o.created_at,o.customer_name,(o.items||[]).map(function(i){return i.name+" ("+i.plan+") x"+i.qty}).join("; "),o.total,o.payment,o.status,o.channel||"",o.reseller_code||""]);
+    rows.push([o.ref,o.created_at,o.customer_name,(o.items||[]).map(function(i){return i.name+" ("+i.plan+") x"+i.qty}).join("; "),o.total,o.payment,o.status,o.channel||"",o.reseller_code||"",o.email_customer||"",o.buyer_email||"",o.order_notes||""]);
   });
   var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
   var a=document.createElement("a");
@@ -1899,11 +2022,14 @@ function renderStock(){
       if(shown>=160)return;
       shown++;
       var s=STOCK[pi+":"+vi],price=PRICES&&PRICES[pi]?PRICES[pi][vi]:null;
-      html+='<div class="rowitem"><div class="rhead"><b>'+esc(p[0])+'</b><span>'+esc(v[0])+'</span>'+stockBadge(pi,vi)+'</div>'+
+      var kind=appKind(p[0]);
+      html+='<div class="rowitem"><div class="rhead"><b>'+esc(p[0])+'</b><span>'+esc(v[0])+'</span>'+appBadge(p[0])+stockBadge(pi,vi)+'</div>'+
         '<div class="acts"><label style="font-weight:900">Stok</label><input type="number" min="0" style="width:90px" id="stk-'+pi+'-'+vi+'" value="'+(s==null?"":s)+'" placeholder="—">'+
         '<label style="font-weight:900">Harga reseller</label><input type="number" min="0" step="500" style="width:130px" id="prc-'+pi+'-'+vi+'" value="'+(price==null?"":price)+'" placeholder="Rp">'+
         '<button class="btn btn-pink btn-sm" type="button" data-savevar="'+pi+':'+vi+'">Simpan</button>'+
-        '<button class="instanttoggle" type="button" data-instant="'+pi+':'+vi+'" aria-pressed="'+(INSTANT[pi+":"+vi]?"true":"false")+'">⚡ Instant: '+(INSTANT[pi+":"+vi]?"ON":"OFF")+'</button></div></div>';
+        (kind
+          ? '<button class="instanttoggle" type="button" disabled aria-pressed="false" title="'+esc(appNote(p[0]))+'">'+(kind==="otp"?"🔐 Bukan Instant — OTP dari awal login":kind==="unlock"?"📄 Bukan Instant — janjian Admin":"📧 Bukan Instant — perlu email buyer")+'</button>'
+          : '<button class="instanttoggle" type="button" data-instant="'+pi+':'+vi+'" aria-pressed="'+(INSTANT[pi+":"+vi]?"true":"false")+'">⚡ Instant: '+(INSTANT[pi+":"+vi]?"ON":"OFF")+'</button>')+'</div></div>';
     });
   });
   $("stockList").innerHTML=html||'<p class="empty">Tidak ketemu kak 📦</p>';
@@ -1924,6 +2050,7 @@ function renderStock(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-instant]"),function(b){
     b.onclick=function(){
       var parts=b.dataset.instant.split(":"),pi=+parts[0],vi=+parts[1],key=pi+":"+vi;
+      if(appKind(PRODUCTS[pi][0])){INSTANT[key]=false;toast(appNote(PRODUCTS[pi][0]));renderStock();renderCatalog();return}
       INSTANT[key]=!INSTANT[key];
       renderStock();renderCatalog();
       var label=PRODUCTS[pi][0]+" "+PRODUCTS[pi][4][vi][0];
@@ -1931,9 +2058,9 @@ function renderStock(){
       if(SB&&!demoAdmin&&vid){
         SB.from("variants").update({is_instant:!!INSTANT[key]}).eq("id",vid).then(function(r){
           toast(r.error?("Gagal simpan Instant — jalankan SQL patch revisi dulu yaa ("+r.error.message+")")
-            :(INSTANT[key]?"⚡ "+label+" ditandai Instant":"🔐 "+label+" perlu OTP admin"));
+            :(INSTANT[key]?"⚡ "+label+" ditandai Instant":"🏪 "+label+" diproses admin, bukan Instant"));
         });
-      }else toast(INSTANT[key]?"⚡ "+label+" ditandai Instant (sesi ini)":"🔐 "+label+" perlu OTP admin (sesi ini)");
+      }else toast(INSTANT[key]?"⚡ "+label+" ditandai Instant (sesi ini)":"🏪 "+label+" diproses admin, bukan Instant (sesi ini)");
     };
   });
 }
@@ -2279,6 +2406,7 @@ function buildSQL(){
 "  id uuid primary key default gen_random_uuid(),",
 "  name text unique not null, category text not null default 'Lainnya',",
 "  description text default '', color text default '#ffd6ff',",
+"  fulfillment_note text,",
 "  sort int default 0, active boolean default true,",
 "  created_at timestamptz default now());",
 "create table if not exists public.variants (",
@@ -2290,7 +2418,8 @@ function buildSQL(){
 "create table if not exists public.orders (",
 "  id uuid primary key default gen_random_uuid(),",
 "  ref text unique not null, customer_name text, contact text,",
-"  email_customer text, payment text, items jsonb default '[]',",
+"  email_customer text, buyer_email text, order_notes text,",
+"  payment text, items jsonb default '[]',",
 "  total int default 0, channel text default 'wa', reseller_code text,",
 "  status text default 'proses' check (status in ('proses','paid','done','batal')),",
 "  created_at timestamptz default now());",
@@ -2459,7 +2588,23 @@ function buildSQL(){
 "",
 "-- ===== seed katalog alorakaly (harga & stok diisi dari panel admin) =====",
 seed,
-seedVar
+seedVar,
+"",
+"-- ===== list Laura: OTP / email buyer / janjian admin (bukan Instant) =====",
+"update public.variants v set is_instant=false from public.products p",
+" where v.product_id=p.id and p.name in ('Disney+ Hotstar','DazzCam','Perplexity AI','ChatGPT Plus','Get Contact','Grammarly','Alight Motion','Canva','Unlock Document');",
+"update public.products set fulfillment_note = case name",
+"  when 'Disney+ Hotstar' then 'Perlu OTP dari awal login'",
+"  when 'DazzCam' then 'Perlu OTP dari awal login'",
+"  when 'Perplexity AI' then 'Perlu OTP dari awal login'",
+"  when 'ChatGPT Plus' then 'Perlu OTP dari awal login'",
+"  when 'Get Contact' then 'Perlu OTP dari awal login'",
+"  when 'Grammarly' then 'Perlu OTP dari awal login'",
+"  when 'Alight Motion' then 'Perlu email buyer — akun dikirim ke email buyer'",
+"  when 'Canva' then 'Perlu email buyer — invite dikirim ke email buyer'",
+"  when 'Unlock Document' then 'Perlu janjian Admin + buyer kirim dokumen'",
+"  else fulfillment_note end",
+" where name in ('Disney+ Hotstar','DazzCam','Perplexity AI','ChatGPT Plus','Get Contact','Grammarly','Alight Motion','Canva','Unlock Document');"
   ].join("\n");
 }
 var EDGE_CODE = [
@@ -2666,7 +2811,7 @@ function buildPatchSQL(){
 "-- Invite grup & pemberian kode akses tetap manual admin.",
 "-- Password claim cuma bisa dibaca admin login (tidak ada policy select publik).",
 "",
-"-- 1) tanda Instant per plan/varian (default mati = perlu OTP sama admin)",
+"-- 1) tanda Instant per plan/varian (default mati = bukan Instant, diproses admin)",
 "alter table public.variants add column if not exists is_instant boolean default false;",
 "",
 "-- 2) pendaftaran reseller dari form web",
@@ -2759,7 +2904,37 @@ function buildPatchSQL(){
 "update public.chat_threads t set last_message_preview = m.body",
 "  from (select distinct on (thread_id) thread_id, left(body, 160) as body",
 "          from public.chat_messages order by thread_id, created_at desc) m",
-" where m.thread_id = t.id and t.last_message_preview is null;"
+" where m.thread_id = t.id and t.last_message_preview is null;",
+"",
+"-- 7) list Laura: OTP dari awal login / email buyer / janjian admin",
+"-- Disney+, DazzCam, Perplexity AI, ChatGPT Plus, Get Contact & Grammarly",
+"-- perlu OTP dari awal login. Alight Motion akun dikirim ke email buyer,",
+"-- Canva invite ke email buyer, Unlock Document janjian admin + kirim",
+"-- dokumen. Kesembilannya BUKAN Instant. Web order mostly akun seller;",
+"-- plan yang dipremiumkan dari akun seller order manual live chat/WA",
+"-- (reminder umum di web + format order, produknya tidak dikarang).",
+"-- Aman diulang: harga, stok, config & secret tidak diubah.",
+"alter table public.orders add column if not exists buyer_email text;",
+"alter table public.orders add column if not exists order_notes text;",
+"alter table public.products add column if not exists fulfillment_note text;",
+"update public.variants v set is_instant=false from public.products p",
+" where v.product_id=p.id and p.name in ('Disney+ Hotstar','DazzCam','Perplexity AI','ChatGPT Plus','Get Contact','Grammarly','Alight Motion','Canva','Unlock Document');",
+"update public.products set fulfillment_note = case name",
+"  when 'Disney+ Hotstar' then 'Perlu OTP dari awal login'",
+"  when 'DazzCam' then 'Perlu OTP dari awal login'",
+"  when 'Perplexity AI' then 'Perlu OTP dari awal login'",
+"  when 'ChatGPT Plus' then 'Perlu OTP dari awal login'",
+"  when 'Get Contact' then 'Perlu OTP dari awal login'",
+"  when 'Grammarly' then 'Perlu OTP dari awal login'",
+"  when 'Alight Motion' then 'Perlu email buyer — akun dikirim ke email buyer'",
+"  when 'Canva' then 'Perlu email buyer — invite dikirim ke email buyer'",
+"  when 'Unlock Document' then 'Perlu janjian Admin + buyer kirim dokumen'",
+"  else fulfillment_note end",
+" where name in ('Disney+ Hotstar','DazzCam','Perplexity AI','ChatGPT Plus','Get Contact','Grammarly','Alight Motion','Canva','Unlock Document');",
+"-- cek hasil (opsional):",
+"-- select p.name, p.fulfillment_note, bool_or(coalesce(v.is_instant,false)) as ada_instant",
+"--   from public.products p left join public.variants v on v.product_id=p.id",
+"--  where p.fulfillment_note is not null group by p.name, p.fulfillment_note order by p.name;"
   ].join("\n");
 }
 function buildSetup(){
