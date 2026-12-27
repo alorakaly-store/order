@@ -678,6 +678,9 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
 .status-result.ok{background:#eafff0;border-color:var(--mint)}
 .status-result.no{background:#ffeef0;border-color:#ffb3c8}
 .status-result .status-big{font-family:"Baloo 2",Quicksand,sans-serif;font-size:20px}
+.status-result .history-list{margin:8px 0 0;padding-left:20px}
+.status-result .history-list li{margin:6px 0}
+.status-result .history-head{margin-top:12px;font-family:"Baloo 2",Quicksand,sans-serif;font-size:17px}
 .monitoring-filter{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .monitoring-filter button{border:2px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
   padding:8px 15px;font-family:"Baloo 2",Quicksand,sans-serif;font-weight:900;min-height:40px}
@@ -1435,7 +1438,7 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
   <div class="guide-help">
     <article class="infocard monitoring-card" aria-labelledby="guideMonitoringTitle">
       <h3 id="guideMonitoringTitle">🌱 Aktifkan garansi</h3>
-      <p>Habis bayar, isi Form Monitoring dulu <b>sebelum akun di-drop</b> — ada tombolnya di tiap app, plan, dan keranjang, app + plan-nya keisi otomatis. Screenshot bukti login yang jelas dilengkapi setelah berhasil login, <b>maksimal 1×24 jam setelah pembelian</b>. Cek statusnya pakai email/ID akun + nomor WA yang sama.</p>
+      <p>Habis bayar, isi Form Monitoring dulu <b>sebelum akun di-drop</b> — ada tombolnya di tiap app, plan, dan keranjang, app + plan-nya keisi otomatis. Screenshot bukti login yang jelas dilengkapi setelah berhasil login, <b>maksimal 1×24 jam setelah pembelian</b>. Isi juga <b>nomor invoice</b> dari struk order yaa — cek status &amp; riwayat garansinya pakai nomor invoice itu + nomor WA yang sama, jadi akun sharing nggak ketukar report orang.</p>
       <p class="guide-safe">🔒 Screenshot cuma bisa dilihat Admin. Jangan kirim password di form monitoring yaa.</p>
       <button class="btn btn-guide-jump monitoring" type="button" data-guide-target="formMonitoring" aria-controls="formMonitoring">Buka Form Monitoring 🌱</button>
     </article>
@@ -1513,7 +1516,12 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
           <div class="field">
             <label for="mWa">Nomor WA aktif <span class="req">*</span></label>
             <input id="mWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="cth: 0812xxxxxxxx">
-            <small class="help">Nomor ini juga dipakai buat cek status garansi.</small>
+            <small class="help">Nomor ini dipakai bareng nomor invoice buat cek status garansi.</small>
+          </div>
+          <div class="field wide">
+            <label for="mInvoice">Nomor invoice / ref order <span class="req">*</span></label>
+            <input id="mInvoice" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="cth: ALR-20261227-AB12 (dari struk order)">
+            <small class="help">Nomor invoice di struk habis checkout — ini kunci cek status &amp; riwayat garansimu, simpan yaa kak. Pakai invoice biar akun sharing nggak ketukar report orang. Order manual via WA? Tulis kode invoice dari Admin.</small>
           </div>
           <div class="field wide">
             <label for="mBackup">Kontak cadangan <span class="opt">(opsional)</span></label>
@@ -1576,7 +1584,7 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
           <div class="field">
             <label for="mAccount">Email / ID akun yang diterima <span class="opt">(tahap awal boleh kosong)</span></label>
             <input id="mAccount" autocomplete="off" placeholder="email atau ID akun dari admin">
-            <small class="help">Belum terima akun? Kosongin dulu, form tetap bisa dikirim sebelum akun di-drop. Setelah akun diterima, tulis persis seperti yang diterima — ini juga dipakai buat cek status.</small>
+            <small class="help">Belum terima akun? Kosongin dulu, form tetap bisa dikirim sebelum akun di-drop. Setelah akun diterima, tulis persis seperti yang diterima.</small>
           </div>
           <div class="field">
             <label for="mProfile">Profil / PIN / slot <span class="opt">(opsional)</span></label>
@@ -1637,10 +1645,10 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
 
       <aside class="monitoring-check form-anchor" id="formMonitoringStatus" tabindex="-1" aria-labelledby="monitoringStatusTitle">
         <h3 id="monitoringStatusTitle">Cek status garansi 🔎</h3>
-        <p>Masukin email/ID akun dan nomor WA yang sama seperti saat isi Form Monitoring.</p>
+        <p>Masukin nomor invoice dari struk order dan nomor WA yang sama seperti saat isi Form Monitoring. Nggak perlu email/ID akun, jadi akun sharing nggak ketukar report orang.</p>
         <div class="field">
-          <label for="mCheckAccount">Email / ID akun</label>
-          <input id="mCheckAccount" autocomplete="off" placeholder="email atau ID akun yang diterima">
+          <label for="mCheckInvoice">Nomor invoice</label>
+          <input id="mCheckInvoice" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="cth: ALR-20261227-AB12">
         </div>
         <div class="field">
           <label for="mCheckWa">Nomor WA saat isi form</label>
@@ -1648,7 +1656,7 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
         </div>
         <button class="btn btn-guide" id="mCheckBtn" type="button" style="width:100%">Cek Status Garansi</button>
         <div class="status-result" id="mCheckResult" role="status" aria-live="polite"></div>
-        <p class="hint" style="text-align:left">Hasil cek hanya menampilkan status, aplikasi, dan tanggal pembelian. Data pribadi serta screenshot tidak ditampilkan di sini.</p>
+        <p class="hint" style="text-align:left">Hasil cek menampilkan status, aplikasi, tanggal pembelian, dan riwayat order untuk invoice itu. Email/ID akun, data pribadi, serta screenshot tidak ditampilkan di sini.</p>
       </aside>
     </div>
   </section>
@@ -1791,7 +1799,7 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
       <div class="adminhead"><b style="font-family:'Baloo 2',sans-serif;font-size:18px">Monitoring &amp; aktivasi garansi 🌱</b><span class="sp"></span>
       <button class="btn btn-soft btn-sm" id="monitoringRefresh" type="button">↻ Refresh</button></div>
       <p class="hint" style="text-align:left">Cek data pembelian dan screenshot bukti login, lalu ubah statusnya jadi <b>Aktif</b> atau <b>Ditolak</b>. Screenshot tersimpan di bucket privat dan hanya dibuka lewat signed URL saat Admin login.</p>
-      <div class="field"><input id="monitoringSearch" type="search" placeholder="🔍 Cari nama, WA, aplikasi, email/ID akun, kota…"></div>
+      <div class="field"><input id="monitoringSearch" type="search" placeholder="🔍 Cari nama, WA, invoice, aplikasi, email/ID akun, kota…"></div>
       <div class="monitoring-filter" id="monitoringFilter" role="group" aria-label="Filter status monitoring">
         <button type="button" data-mfilter="semua" aria-pressed="true">Semua</button>
         <button type="button" data-mfilter="menunggu" aria-pressed="false">Menunggu</button>
@@ -1846,7 +1854,7 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
       <textarea class="code" id="patchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="patchOut">📋 Copy SQL Patch Revisi</button>
       <h3>2c. SQL patch Form Monitoring &amp; Aktivasi Garansi</h3>
-      <p class="hint" style="text-align:left">Jalankan patch ini <b>sekali</b> di Supabase → SQL Editor (idempotent, aman diulang) sebelum Form Monitoring dipakai live. <b>Database yang sudah live juga perlu menjalankan ulang patch terbaru ini sekali</b> biar form tahap awal (habis bayar, sebelum akun di-drop, email/ID + screenshot masih kosong) bisa masuk Admin &gt; Monitoring. Patch membuat tabel <code>monitoring_submissions</code>, RLS publik hanya insert, RPC cek status yang hanya mengembalikan status/tanggal/aplikasi, bucket storage privat <code>monitoring-proofs</code> (JPG/PNG/WEBP maks 10MB), policy storage, realtime Admin, dan grant <code>service_role</code>. Hanya Admin yang login (authenticated) yang bisa membaca data, mengubah status/catatan, dan membuka screenshot lewat signed URL. Pastikan pendaftaran akun publik di Supabase Auth tetap dimatikan seperti langkah 1. Harga, katalog, config, dan secret tidak diubah. Setelah SQL sukses, upload <code>index.html</code> terbaru lalu refresh web buyer &amp; Admin.</p>
+      <p class="hint" style="text-align:left">Jalankan patch ini <b>sekali</b> di Supabase → SQL Editor (idempotent, aman diulang) sebelum Form Monitoring dipakai live. <b>Database yang sudah live juga perlu menjalankan ulang patch terbaru ini sekali</b> biar form tahap awal (habis bayar, sebelum akun di-drop, email/ID + screenshot masih kosong) bisa masuk Admin &gt; Monitoring dan <b>Cek Status Garansi pindah pakai nomor invoice + WA</b> (bukan email/ID akun, biar akun sharing nggak ketukar report orang). Patch menambah kolom <code>invoice</code> di <code>monitoring_submissions</code> (data lama tanpa invoice bisa dilengkapi Admin dari detail Monitoring &gt; Nomor invoice), RLS publik hanya insert, RPC <code>check_monitoring_status_by_invoice</code> yang hanya mengembalikan status/aplikasi/durasi/tanggal + riwayat order invoice itu (RPC cek pakai email lama dihapus), bucket storage privat <code>monitoring-proofs</code> (JPG/PNG/WEBP maks 10MB), policy storage, realtime Admin, dan grant <code>service_role</code>. Hanya Admin yang login (authenticated) yang bisa membaca data, mengubah status/catatan, dan membuka screenshot lewat signed URL. Pastikan pendaftaran akun publik di Supabase Auth tetap dimatikan seperti langkah 1. Harga, katalog, config, dan secret tidak diubah. Setelah SQL sukses, upload <code>index.html</code> terbaru lalu refresh web buyer &amp; Admin.</p>
       <textarea class="code" id="monitoringPatchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="monitoringPatchOut">📋 Copy SQL Patch Monitoring</button>
       <h3>2d. SQL patch Kode Reseller Otomatis (ALORA-RESS-001, 002, …)</h3>
@@ -2488,7 +2496,7 @@ function renderCart(){
   var fn=$("fName");if(fn)fn.placeholder=hasR&&!hasB?"nama / nama toko reseller":"nama kamu";
   var now=new Date(),tglJam=now.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})+" "+now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" WIB";
   var orderNames=items.length?items.map(function(i){return i.name+" ("+i.plan+") x"+i.qty}).join(", "):"[nama app/tools]";
-  $("strukBox").innerHTML="<b>🧾 ‥ struk order ──</b>\norder: "+escHtml(orderNames)+" | status: proses\ntanggal: "+tglJam+" | ref: "+ORDER_REF+"\ntotal: "+rp(total)+(needsBuyerEmail(items)?"\nemail buyer: "+escHtml(buyerEmailValue()||"(wajib diisi di bawah 📧)"):"")+"\nsimpan struk ini buat klaim garansi, anti ribet.";
+  $("strukBox").innerHTML="<b>🧾 ‥ struk order ──</b>\norder: "+escHtml(orderNames)+" | status: proses\ntanggal: "+tglJam+" | no. invoice: "+ORDER_REF+"\ntotal: "+rp(total)+(needsBuyerEmail(items)?"\nemail buyer: "+escHtml(buyerEmailValue()||"(wajib diisi di bawah 📧)"):"")+"\nsimpan no. invoice ini buat isi Form Monitoring, cek status & klaim garansi, anti ribet.";
   updateCartReminders(items);
   Array.prototype.forEach.call(document.querySelectorAll("[data-inc]"),function(x){x.onclick=function(){state.cart[x.dataset.inc]++;renderCart()}});
   Array.prototype.forEach.call(document.querySelectorAll("[data-dec]"),function(x){x.onclick=function(){var k=x.dataset.dec;state.cart[k]--;if(state.cart[k]<=0)delete state.cart[k];renderCart()}});
@@ -2510,7 +2518,7 @@ function orderText(){
   orderReminderLines(items).forEach(function(n){lines.push("• catatan : "+n)});
   lines.push("• total : "+rp(total),"• tgl order : "+tgl,"• payment : "+$("fPay").value,
     "","🧾 ‥ struk order ── order: "+items.map(function(i){return i.name+" ("+i.plan+")"}).join(", ")+" | status: proses",
-    "tanggal: "+tgl+" | ref: "+ORDER_REF,"simpan struk ini buat klaim garansi, anti ribet.",
+    "tanggal: "+tgl+" | no. invoice: "+ORDER_REF,"simpan no. invoice ini buat isi Form Monitoring, cek status & klaim garansi, anti ribet.",
     "💳 transfer sesuai nominal + kode unik (kalau ada) biar cepat ke-deteksi. simpan bukti bayar ya bestie, siapin ss kalau sewaktu-waktu diminta mimin.",
     "♥ wajib simpan kode invoice & ss login yang jelas — no ss = garansi hangus.","#order");
   return lines.join("\n");
@@ -2546,7 +2554,7 @@ function adminReply(text,delay){
 function autoAnswer(q){
   q=q.toLowerCase();
   if(q.indexOf("form order")>=0||q.indexOf("#order")>=0)return "💌 ‥ makasih yaps ── makasih banyak udah order & sabar nungguin antrean di @alorakalystore. Ordernya admin terima yaa kak ✿ 💳 transfer sesuai nominal + kode unik (kalau ada) biar cepat ke-deteksi, simpan bukti bayarnya ya bestie. 🧾 struk order-nya simpan buat klaim garansi, anti ribet. so grateful for your patience, balik lagi ya kapan-kapan.";
-  if(q.indexOf("monitoring")>=0&&q.indexOf("baru masuk")<0)return "🌱 Habis bayar, isi Form Monitoring dulu sebelum akun di-drop yaa kak — ada tombolnya di tiap app, plan, dan keranjang, app + plan-nya keisi otomatis ke form yang sama. Upload screenshot bukti login maksimal 1×24 jam setelah pembelian biar garansi aktif. Statusnya bisa dicek pakai email/ID akun + nomor WA yang sama seperti saat isi form ✿";
+  if(q.indexOf("monitoring")>=0&&q.indexOf("baru masuk")<0)return "🌱 Habis bayar, isi Form Monitoring dulu sebelum akun di-drop yaa kak — ada tombolnya di tiap app, plan, dan keranjang, app + plan-nya keisi otomatis ke form yang sama. Upload screenshot bukti login maksimal 1×24 jam setelah pembelian biar garansi aktif. Jangan lupa isi nomor invoice dari struk order yaa — status & riwayat garansinya bisa dicek pakai nomor invoice itu + nomor WA yang sama seperti saat isi form, jadi akun sharing nggak ketukar report orang ✿";
   if(q.indexOf("request otp")>=0&&q.indexOf("invoice")>=0)return "🔐 Request OTP-nya admin terima kak, masuk antrean cek yaa. tunggu giliran cek ya, jangan di-request berulang biar gak ke-skip ✿";
   if(q.indexOf("dazzcam")>=0||q.indexOf("dazz cam")>=0)return "DazzCam bertanda 📧 Email + 🔐 OTP kak — isi email customer pas checkout, terus standby OTP admin pas login pertama yaa ✿";
   if(q.indexOf("alight")>=0)return "📧 Alight Motion akunnya dikirim ke email buyer kak. Isi email buyer pas checkout di keranjang yaa ✿";
@@ -2563,7 +2571,7 @@ function autoAnswer(q){
   if(q.indexOf("promo")>=0)return "🎉 ‥ promo gemoy ── lagi ada potongan harga & bundling tools kece. cek katalog sebelum kehabisan, s&k berlaku ya. Mau app apa kak, admin cekin promo-nya?";
   if(q.indexOf("testimoni")>=0||q.indexOf("bukti")>=0)return "Mau bukti order/testimoni asli? Colek mimin di sini aja yaa kak, nanti admin kirimkan ✿";
   if(q.indexOf("rules")>=0||q.indexOf("aturan")>=0)return "📜 ‥ rules toko ── dilarang ganti pass/data sembarangan, no spam chat, no share akun di luar ketentuan, wajib ss login. melanggar = garansi void.";
-  if(q.indexOf("struk")>=0||q.indexOf("invoice")>=0)return "🧾 ‥ struk order ── order: [nama app/tools] | status: [paid/proses/done], tanggal: [tgl/jam] | ref: [kode order]. simpan struk ini buat klaim garansi, anti ribet. Struk order kakak otomatis dibuat di keranjang pas checkout yaa ✿";
+  if(q.indexOf("struk")>=0||q.indexOf("invoice")>=0)return "🧾 ‥ struk order ── order: [nama app/tools] | status: [paid/proses/done], tanggal: [tgl/jam] | no. invoice: [kode invoice]. simpan no. invoice ini buat isi Form Monitoring, cek status & klaim garansi, anti ribet. Struk order kakak otomatis dibuat di keranjang pas checkout yaa ✿";
   if(q.indexOf("buka")>=0||q.indexOf("jam")>=0||q.indexOf("info toko")>=0)return "🏪 ‥ info @alorakalystore ── buka 09.00–24.00 WIB (respon estimasi 1–5 mnt, slowres di luar itu). spesialis app & tools digital dengan alur garansi jelas. simpan kontak mimin yaa ✿";
   if(q.indexOf("garansi")>=0||q.indexOf("claim")>=0)return "🛠️ ‥ claim garansi ── isi form claim di web yaa kak (kode invoice, nama aplikasi, type plan, jumlah user, email, password & kendalanya). Password cuma tampil di panel Admin. ♥ wajib simpan kode invoice & drop ss login yang jelas — no ss = garansi hangus. antrean 0–3x24 jam (kendala app s.d. 7x24 jam).";
   if(q.indexOf("harga buyer")>=0||q.indexOf("pricelist")>=0)return "Pricelist buyer sudah tampil semua di katalog mode Buyer yaa kak 🌸 Tinggal pilih app & plan-nya, masukin keranjang, terus checkout. Kalau kakak reseller, masuk mode Reseller pakai kode akses buat lihat harga reseller.";
@@ -3309,6 +3317,8 @@ function normalizeWa(v){
   return d;
 }
 function validWa(v){return /^62\d{8,14}$/.test(normalizeWa(v))}
+function normalizeInvoice(v){return String(v||"").trim().toUpperCase().replace(/\s+/g,"")}
+function validInvoice(v){return /^[A-Z0-9][A-Z0-9\-_\/.]{3,39}$/.test(normalizeInvoice(v))}
 function fmtBytes(n){
   n=+n||0;
   if(n<1024)return n+" B";
@@ -3506,6 +3516,10 @@ function openMonitoringPrefill(appName,planLabel,opts){
   var pf=monitoringPlanPrefill(planLabel);
   if(pf){monitoringSelected.duration=pf.selected;$("mDurationOther").value=pf.other}
   if(opts.fromCart){
+    /* Nomor invoice = ref struk checkout sesi ini (ORDER_REF yang sama
+       dipakai orderText + saveOrder), jadi monitoring langsung nyambung
+       ke order-nya. Customer yang balik lagi tinggal ketik dari struk. */
+    if(!$("mInvoice").value.trim())$("mInvoice").value=ORDER_REF;
     var fn=$("fName");
     if(fn&&fn.value.trim()&&!$("mName").value.trim())$("mName").value=fn.value.trim();
     var be=typeof buyerEmailValue==="function"?buyerEmailValue():"";
@@ -3519,6 +3533,7 @@ function openMonitoringPrefill(appName,planLabel,opts){
     var what=appName?"<b>"+esc(appName)+"</b>"+(planLabel?" · plan <b>"+esc(planLabel)+"</b>":""):"";
     note.innerHTML="🌱 "+(what?what+" sudah keisi otomatis. ":"")+
       "Habis bayar, isi form ini dulu sebelum akun di-drop yaa kak. Tinggal lengkapi data lainnya; "+
+      (opts.fromCart?"Nomor invoice dari struk order sudah keisi otomatis — simpan nomor itu buat cek status &amp; riwayat garansi yaa. ":"")+
       "email/ID akun + screenshot bukti login diisi setelah akun diterima &amp; berhasil login "+
       "(maksimal 1×24 jam setelah pembelian). Form ini sama dengan menu Form Monitoring, "+
       "datanya masuk ke Admin &gt; Monitoring."+
@@ -3647,6 +3662,7 @@ function monitoringValue(key,otherId){
 }
 function collectMonitoring(){
   var data={
+    invoice:normalizeInvoice($("mInvoice").value),
     customer_name:$("mName").value.trim(),
     whatsapp:normalizeWa($("mWa").value),
     backup_contact:$("mBackup").value.trim()||null,
@@ -3661,6 +3677,7 @@ function collectMonitoring(){
   };
   if(data.customer_name.length<2)return {error:"Isi nama customer dulu yaa kak.",focus:$("mName")};
   if(!validWa(data.whatsapp))return {error:"Nomor WA aktifnya belum valid kak. Cek lagi yaa, contohnya 0812xxxxxxxx.",focus:$("mWa")};
+  if(!validInvoice(data.invoice))return {error:"Isi nomor invoice dari struk order dulu yaa kak (cth ALR-20261227-AB12). Nomor itu kunci cek status & riwayat garansimu, biar akun sharing nggak ketukar. Order manual via WA? Tulis kode invoice dari Admin.",focus:$("mInvoice")};
   if(purchasePartsToDate(monitoringPurchase).getTime()>Date.now()+5*60000)
     return {error:"Tanggal & jam pembelian tidak boleh dari masa depan yaa kak.",focus:$("mPurchaseBtn")};
   if(!monitoringSelected.app)return {error:"Pilih aplikasi yang dibeli dulu yaa kak.",focus:$("mAppSearch")};
@@ -3709,27 +3726,29 @@ $("mSend").onclick=function(){
   function finish(row,msg){
     DB.monitoring.unshift(row);
     if(adminUser)refreshAdmin();else renderMonitoringAdmin();
-    if(data.account_id)$("mCheckAccount").value=data.account_id;
+    $("mCheckInvoice").value=data.invoice;
     $("mCheckWa").value=data.whatsapp;
     var success=$("mSuccess");
     success.innerHTML="<b>"+(initial?"Form monitoring tahap awal terkirim 🌱":"Form monitoring terkirim 🌱")+"</b><br>"+esc(msg)+
-      "<br>Status awal: <b>Menunggu</b> · Aplikasi: <b>"+esc(data.app_name)+"</b>"+
+      "<br>Status awal: <b>Menunggu</b> · Aplikasi: <b>"+esc(data.app_name)+"</b> · Nomor invoice: <b>"+esc(data.invoice)+"</b>"+
       (initial?"<br>Data awalmu sudah masuk, Admin bisa drop akunnya. Setelah akun diterima &amp; berhasil login, isi form ini lagi lengkap dengan email/ID akun + screenshot bukti login yang jelas, <b>maksimal 1×24 jam setelah pembelian</b>, biar garansinya aktif yaa.":"")+
       (late?"<br>Catatan: pengiriman ini lebih dari 1×24 jam setelah pembelian, jadi Admin akan cek dulu kelayakan aktivasi garansinya yaa.":"")+
-      "<br>Kamu bisa cek statusnya di kotak <b>Cek status garansi</b> pakai email/ID akun + nomor WA yang sama.";
+      "<br>Kamu bisa cek status &amp; riwayatnya di kotak <b>Cek status garansi</b> pakai nomor invoice <b>"+esc(data.invoice)+"</b> + nomor WA yang sama.";
     success.className="monitoring-success show";
     resetMonitoringForm(!SB);
     notify("Form monitoring terkirim 🌱 status Menunggu yaa","success");
     confettiBurst(window.innerWidth/2,window.innerHeight*.4,80);
     if($("chatName")&&!cleanChatName($("chatName").value))$("chatName").value=data.customer_name;
     sendChat(initial
-      ?"🌱 Form monitoring TAHAP AWAL masuk dari web — "+data.customer_name+" · "+data.app_name+" ("+data.package_duration+"). Customer sudah bayar & isi form sebelum akun di-drop, belum ada email/ID + screenshot login. Drop akunnya, lalu minta customer lengkapi form + screenshot maksimal 1×24 jam yaa min. Detailnya di Panel Admin > Monitoring ✿"
-      :"🌱 Form monitoring baru masuk dari web — "+data.customer_name+" · "+data.app_name+". Cek bukti login & aktifkan garansinya di Panel Admin > Monitoring yaa min ✿",true);
+      ?"🌱 Form monitoring TAHAP AWAL masuk dari web — "+data.customer_name+" · "+data.app_name+" ("+data.package_duration+") · invoice "+data.invoice+". Customer sudah bayar & isi form sebelum akun di-drop, belum ada email/ID + screenshot login. Drop akunnya, lalu minta customer lengkapi form + screenshot maksimal 1×24 jam yaa min. Detailnya di Panel Admin > Monitoring ✿"
+      :"🌱 Form monitoring baru masuk dari web — "+data.customer_name+" · "+data.app_name+" · invoice "+data.invoice+". Cek bukti login & aktifkan garansinya di Panel Admin > Monitoring yaa min ✿",true);
     success.scrollIntoView({behavior:"smooth",block:"center"});
   }
   function fail(e){
     var msg=(e&&e.message)||String(e||"gagal mengirim");
-    if(/null value|not-null/i.test(msg))
+    if(/invoice/i.test(msg))
+      msg="Kolom nomor invoice belum aktif di database kak. Admin perlu menjalankan ulang SQL Patch Monitoring terbaru (langkah 2c) di Setup Backend dulu, lalu coba kirim lagi. Data kamu belum terkirim.";
+    else if(/null value|not-null/i.test(msg))
       msg="Form tahap awal belum aktif di database kak. Admin perlu menjalankan ulang SQL Patch Monitoring terbaru di Setup Backend dulu, lalu coba kirim lagi. Data kamu belum terkirim.";
     else if(/bucket|monitoring-proofs|monitoring_submissions|relation|schema cache|does not exist/i.test(msg))
       msg="Form monitoring belum aktif di database kak. Admin perlu menjalankan SQL Patch Monitoring di Setup Backend dulu, lalu coba kirim lagi. Data dan screenshot kamu belum terkirim.";
@@ -3778,46 +3797,87 @@ $("mSend").onclick=function(){
   }).catch(fail).then(done,done);
 };
 
-function paintMonitoringCheck(row){
+/* Cek status + riwayat customer pakai nomor invoice (bukan email/ID
+   akun, biar akun sharing nggak ketukar report orang). WA tetap wajib
+   cocok sebagai pengaman, tapi tidak pernah ditampilkan. Hasil RPC:
+   satu baris per Form Monitoring untuk invoice itu (urut terkirim),
+   plus ringkasan order ref yang sama bila ada. */
+function orderStatusLabel(st){
+  return st==="paid"?"Sudah bayar":st==="done"?"Selesai":st==="batal"?"Batal":"Proses";
+}
+function paintMonitoringCheck(rows){
   var box=$("mCheckResult");
-  if(!row){
+  if(!rows||!rows.length){
     box.className="status-result show no";
-    box.innerHTML="<span class=\"status-big\">Data belum ketemu 🔎</span><br>Cek lagi email/ID akun dan nomor WA-nya yaa kak. Harus sama persis seperti saat isi Form Monitoring.";
+    box.innerHTML="<span class=\"status-big\">Data belum ketemu 🔎</span><br>Cek lagi nomor invoice dan nomor WA-nya yaa kak. Nomor invoice ada di struk order (cth ALR-20261227-AB12), nomor WA harus sama seperti saat isi Form Monitoring. Belum isi Form Monitoring? Isi dulu yaa, riwayatnya muncul dari situ.";
     return;
   }
-  var cls=row.status==="aktif"?"ok":row.status==="ditolak"?"no":"wait";
-  var note=row.status==="aktif"?"Garansi kamu sudah aktif 🌱 Simpan data pembelian dan screenshot login buat claim kalau nanti ada kendala.":
-    row.status==="ditolak"?"Pengajuan monitoring ini ditolak Admin. Chat Admin yaa kak biar dibantu cek alasannya.":
+  var latest=rows[rows.length-1];
+  var cls=latest.status==="aktif"?"ok":latest.status==="ditolak"?"no":"wait";
+  var note=latest.status==="aktif"?"Garansi kamu sudah aktif 🌱 Simpan nomor invoice dan screenshot login buat claim kalau nanti ada kendala.":
+    latest.status==="ditolak"?"Pengajuan monitoring terakhir ini ditolak Admin. Chat Admin yaa kak biar dibantu cek alasannya.":
     "Form kamu sudah masuk dan lagi menunggu dicek Admin. Tunggu sebentar yaa kak ✿";
+  var html="<span class=\"status-big\">Status garansi: "+esc(monitoringStatusLabel(latest.status))+"</span><br>"+
+    "Nomor invoice: <b>"+esc(latest.invoice||"-")+"</b><br>"+
+    "Aplikasi: <b>"+esc(latest.app_name||"-")+"</b>"+
+    (latest.package_duration?" · "+esc(latest.package_duration):"")+"<br>"+
+    "Tanggal pembelian: <b>"+esc(fmtWibDateTime(latest.purchased_at))+"</b><br>"+
+    "Form terakhir terkirim: <b>"+esc(fmtWibDateTime(latest.submitted_at||latest.created_at))+"</b><br>"+esc(note);
+  if(latest.order_created_at||latest.order_status){
+    var items=Array.isArray(latest.order_items)?latest.order_items:[];
+    html+="<div class=\"history-head\">Riwayat order 🧾</div>"+
+      "Order masuk: <b>"+esc(fmtWibDateTime(latest.order_created_at))+"</b> · Status order: <b>"+
+      esc(orderStatusLabel(latest.order_status))+"</b>"+
+      (latest.order_total!=null?" · Total: <b>"+esc(rp(latest.order_total))+"</b>":"");
+    if(items.length)
+      html+="<ul class=\"history-list\">"+items.map(function(it){
+        return "<li><b>"+esc(it.name||"-")+"</b>"+(it.plan?" ("+esc(it.plan)+")":"")+
+          (it.qty&&+it.qty>1?" x"+esc(it.qty):"")+"</li>";
+      }).join("")+"</ul>";
+  }
+  html+="<div class=\"history-head\">Riwayat garansi invoice ini 🌱</div>"+
+    "<ul class=\"history-list\">"+rows.map(function(r){
+      return "<li><b>"+esc(r.app_name||"-")+"</b>"+
+        (r.package_duration?" · "+esc(r.package_duration):"")+
+        " — status <b>"+esc(monitoringStatusLabel(r.status))+"</b><br>"+
+        "Beli "+esc(fmtWibDateTime(r.purchased_at))+" · form terkirim "+
+        esc(fmtWibDateTime(r.submitted_at||r.created_at))+"</li>";
+    }).join("")+"</ul>";
   box.className="status-result show "+cls;
-  box.innerHTML="<span class=\"status-big\">Status garansi: "+esc(monitoringStatusLabel(row.status))+"</span><br>"+
-    "Aplikasi: <b>"+esc(row.app_name||"-")+"</b><br>"+
-    "Tanggal pembelian: <b>"+esc(fmtWibDateTime(row.purchased_at))+"</b><br>"+
-    "Form terkirim: <b>"+esc(fmtWibDateTime(row.submitted_at||row.created_at))+"</b><br>"+esc(note);
+  box.innerHTML=html;
 }
 $("mCheckBtn").onclick=function(){
   if(monitoringChecking)return;
-  var account=$("mCheckAccount").value.trim(),wa=normalizeWa($("mCheckWa").value);
+  var invoice=normalizeInvoice($("mCheckInvoice").value),wa=normalizeWa($("mCheckWa").value);
   var box=$("mCheckResult");
-  if(account.length<3){box.className="status-result show no";box.textContent="Isi email / ID akun dulu yaa kak.";$("mCheckAccount").focus();return}
-  if(!validWa(wa)){box.className="status-result show no";box.textContent="Nomor WA-nya belum valid kak. Pakai nomor yang sama seperti saat isi form yaa.";$("mCheckWa").focus();return}
+  if(!validInvoice(invoice)){box.className="status-result show no";box.textContent="Isi nomor invoice dari struk order dulu yaa kak, cth ALR-20261227-AB12.";$("mCheckInvoice").focus();return}
+  if(!validWa(wa)){box.className="status-result show no";box.textContent="Nomor WA-nya belum valid kak. Pakai nomor yang sama seperti saat isi Form Monitoring yaa.";$("mCheckWa").focus();return}
   var btn=$("mCheckBtn"),old=btn.textContent;
   monitoringChecking=true;btn.disabled=true;btn.textContent="Mengecek status…";
   function done(){monitoringChecking=false;btn.disabled=false;btn.textContent=old}
   if(!SB){
+    var order=DB.orders.filter(function(o){return normalizeInvoice(o.ref)===invoice})[0];
     var found=DB.monitoring.filter(function(r){
-      return String(r.account_id||"").trim().toLowerCase()===account.toLowerCase()&&normalizeWa(r.whatsapp)===wa;
-    })[0];
+      return normalizeInvoice(r.invoice)===invoice&&normalizeWa(r.whatsapp)===wa;
+    }).slice().reverse().map(function(r){
+      return {invoice:invoice,status:r.status,app_name:r.app_name,
+        package_duration:r.package_duration,purchased_at:r.purchased_at,
+        submitted_at:r.created_at,
+        order_status:order?order.status:null,
+        order_total:order?order.total:null,
+        order_items:order?order.items:null,
+        order_created_at:order?order.created_at:null};
+    });
     paintMonitoringCheck(found);done();return;
   }
-  SB.rpc("check_monitoring_status",{p_account_id:account,p_whatsapp:wa}).then(function(r){
+  SB.rpc("check_monitoring_status_by_invoice",{p_invoice:invoice,p_whatsapp:wa}).then(function(r){
     if(r.error)throw r.error;
-    paintMonitoringCheck(r.data&&r.data.length?r.data[0]:null);
+    paintMonitoringCheck(r.data||[]);
     sfx("success");
   }).catch(function(e){
     box.className="status-result show no";
-    box.textContent=/check_monitoring_status|function|schema cache/i.test(e.message||"")
-      ?"Cek status belum aktif di database kak. Admin perlu menjalankan SQL Patch Monitoring di Setup Backend dulu yaa."
+    box.textContent=/check_monitoring_status_by_invoice|function|schema cache/i.test(e.message||"")
+      ?"Cek status pakai nomor invoice belum aktif di database kak. Admin perlu menjalankan ulang SQL Patch Monitoring terbaru (langkah 2c) di Setup Backend dulu yaa."
       :"Status belum bisa dicek kak: "+(e.message||e);
     sfx("fail");
   }).then(done,done);
@@ -3825,7 +3885,7 @@ $("mCheckBtn").onclick=function(){
 
 /* monitoring admin: daftar, cari, filter, detail, status, catatan, signed URL */
 function monitoringSearchText(r){
-  return [r.customer_name,r.whatsapp,r.backup_contact,r.app_name,r.account_id,r.profile_pin_slot,
+  return [r.customer_name,r.whatsapp,r.invoice,r.backup_contact,r.app_name,r.account_id,r.profile_pin_slot,
     r.package_duration,r.device_type,r.login_city,r.login_province,r.status,r.admin_note]
     .join(" ").toLowerCase();
 }
@@ -3855,13 +3915,14 @@ function renderMonitoringAdmin(){
       '<span class="chipst">'+esc(r.app_name||"-")+'</span>'+monitoringStatusChip(r.status)+
       (isInitial?'<span class="chipst wait">🌱 Tahap awal — belum drop/login</span>':"")+
       '<span style="flex:1"></span><small>'+esc(fmtWibDateTime(r.created_at))+'</small></div>'+
-      '<small>WA '+esc(r.whatsapp||"-")+' · akun '+esc(r.account_id||"-")+' · beli '+esc(fmtWibDateTime(r.purchased_at))+'</small>'+
+      '<small>Invoice '+esc(r.invoice||"belum diisi")+' · WA '+esc(r.whatsapp||"-")+' · akun '+esc(r.account_id||"-")+' · beli '+esc(fmtWibDateTime(r.purchased_at))+'</small>'+
       '<div class="acts"><button class="btn btn-soft btn-sm" type="button" data-mdetail="'+esc(r.id)+'" aria-expanded="'+(open?"true":"false")+'">'+(open?"Tutup detail":"Lihat detail")+'</button>'+
       '<a href="'+waLink(r.whatsapp,"Halo kak "+(r.customer_name||"")+" 🌱 update Form Monitoring "+(r.app_name||"")+" kamu: status garansinya "+monitoringStatusLabel(r.status)+".")+'" target="_blank" rel="noopener"><button class="btn btn-soft btn-sm" type="button">📱 Chat WA Customer</button></a></div>'+
       '<div class="monitoring-detail" '+(open?"":"hidden")+'>'+
         '<div class="detail-grid">'+
           '<div><small>Nama customer</small>'+esc(r.customer_name||"-")+'</div>'+
           '<div><small>Nomor WA</small>'+esc(r.whatsapp||"-")+'</div>'+
+          '<div><small>Nomor invoice (kunci cek status customer)</small><input data-minvoice="'+esc(r.id)+'" value="'+esc(r.invoice||"")+'" placeholder="cth: ALR-20261227-AB12" autocomplete="off" style="width:100%"></div>'+
           '<div><small>Kontak cadangan</small>'+esc(r.backup_contact||"-")+'</div>'+
           '<div><small>Tanggal & jam pembelian</small>'+esc(fmtWibDateTime(r.purchased_at))+'</div>'+
           '<div><small>Aplikasi</small>'+esc(r.app_name||"-")+'</div>'+
@@ -3881,7 +3942,7 @@ function renderMonitoringAdmin(){
           }).join("")+'</select></div>'+
         '<div class="field"><label>Catatan admin</label>'+
           '<textarea class="admin-note" rows="3" data-mnote="'+esc(r.id)+'" placeholder="catatan internal admin, cth: bukti login jelas, garansi aktif sampai…">'+esc(r.admin_note||"")+'</textarea></div>'+
-        '<button class="btn btn-pink btn-sm" type="button" data-msave="'+esc(r.id)+'">Simpan Status &amp; Catatan</button>'+
+        '<button class="btn btn-pink btn-sm" type="button" data-msave="'+esc(r.id)+'">Simpan Status, Invoice &amp; Catatan</button>'+
       '</div></div>';
   }).join("");
   Array.prototype.forEach.call(box.querySelectorAll("[data-mdetail]"),function(b){
@@ -3913,18 +3974,33 @@ function renderMonitoringAdmin(){
       if(!r)return;
       var sel=Array.prototype.filter.call(box.querySelectorAll("[data-mstatus]"),function(x){return String(x.dataset.mstatus)===String(r.id)})[0];
       var note=Array.prototype.filter.call(box.querySelectorAll("[data-mnote]"),function(x){return String(x.dataset.mnote)===String(r.id)})[0];
+      var invEl=Array.prototype.filter.call(box.querySelectorAll("[data-minvoice]"),function(x){return String(x.dataset.minvoice)===String(r.id)})[0];
+      var invoice=invEl?normalizeInvoice(invEl.value):(r.invoice||"");
+      if(invoice&&!validInvoice(invoice)){toast("Nomor invoice-nya belum valid min, cek lagi yaa 🧾");if(invEl)invEl.focus();return}
       var status=sel?sel.value:r.status,adminNote=note?note.value.trim():r.admin_note;
       function apply(){
-        r.status=status;r.admin_note=adminNote||null;
+        r.status=status;r.admin_note=adminNote||null;r.invoice=invoice||null;
         if(status!=="menunggu")r.reviewed_at=new Date().toISOString();else r.reviewed_at=null;
         renderMonitoringAdmin();renderStats();
         toast("Monitoring "+(r.customer_name||"")+" → "+monitoringStatusLabel(status)+" 🌱");
       }
       if(SB&&!demoAdmin){
         b.disabled=true;b.textContent="Menyimpan…";
-        SB.from("monitoring_submissions").update({status:status,admin_note:adminNote||null}).eq("id",r.id)
+        SB.from("monitoring_submissions").update({status:status,admin_note:adminNote||null,invoice:invoice||null}).eq("id",r.id)
           .then(function(res){
-            b.disabled=false;b.textContent="Simpan Status & Catatan";
+            if(res.error&&/invoice/i.test(res.error.message||"")){
+              /* Patch 2c terbaru belum dijalankan: status/catatan tetap
+                 tersimpan, invoice menyusul setelah patch jalan. */
+              return SB.from("monitoring_submissions").update({status:status,admin_note:adminNote||null}).eq("id",r.id)
+                .then(function(res2){
+                  b.disabled=false;b.textContent="Simpan Status, Invoice & Catatan";
+                  if(res2.error){toast("Gagal simpan monitoring: "+res2.error.message);return}
+                  var keepInvoice=r.invoice||null;
+                  apply();r.invoice=keepInvoice;renderMonitoringAdmin();
+                  toast("Status tersimpan, tapi nomor invoice belum — jalankan ulang SQL Patch Monitoring (2c) di Setup Backend yaa min 🧾");
+                });
+            }
+            b.disabled=false;b.textContent="Simpan Status, Invoice & Catatan";
             if(res.error){toast("Gagal simpan monitoring: "+res.error.message);return}
             apply();
           });
@@ -5028,11 +5104,17 @@ function monitoringSQL(){
 -- Tahap awal: habis bayar, sebelum akun di-drop, customer isi form
 -- dulu — account_id + screenshot boleh kosong (null). Garansi aktif
 -- setelah form dilengkapi screenshot login maks 1x24 jam.
+-- Cek status + riwayat customer pakai NOMOR INVOICE dari struk order
+-- (kolom invoice, = orders.ref) + nomor WA, BUKAN email/ID akun,
+-- supaya akun sharing tidak ketukar report orang. Database live yang
+-- sudah jalan: jalankan ulang patch ini sekali; data lama tanpa
+-- invoice bisa dilengkapi Admin dari detail Monitoring > Nomor invoice.
 
 create extension if not exists pgcrypto;
 
 create table if not exists public.monitoring_submissions (
   id uuid primary key default gen_random_uuid(),
+  invoice text check (invoice is null or char_length(trim(invoice)) between 4 and 40),
   customer_name text not null check (char_length(trim(customer_name)) between 2 and 100),
   whatsapp text not null check (whatsapp ~ '^62[0-9]{8,14}$'),
   backup_contact text check (backup_contact is null or char_length(backup_contact) <= 160),
@@ -5061,6 +5143,9 @@ create table if not exists public.monitoring_submissions (
 -- Database yang sudah live: longgarkan not null buat form tahap awal
 -- (aman diulang; check constraint lama tetap lolos untuk nilai null).
 alter table public.monitoring_submissions
+  add column if not exists invoice text
+    check (invoice is null or char_length(trim(invoice)) between 4 and 40);
+alter table public.monitoring_submissions
   alter column account_id drop not null,
   alter column proof_path drop not null,
   alter column proof_mime_type drop not null,
@@ -5068,13 +5153,15 @@ alter table public.monitoring_submissions
 
 create index if not exists idx_monitoring_status_created
   on public.monitoring_submissions (status, created_at desc);
-create index if not exists idx_monitoring_account_whatsapp
-  on public.monitoring_submissions (lower(trim(account_id)), whatsapp, created_at desc);
+create index if not exists idx_monitoring_invoice_whatsapp
+  on public.monitoring_submissions (upper(trim(invoice)), whatsapp, created_at asc);
 create index if not exists idx_monitoring_created
   on public.monitoring_submissions (created_at desc);
 
 comment on table public.monitoring_submissions is
   'Form Monitoring & Aktivasi Garansi alorakaly. Publik hanya insert; Admin login membaca dan mengubah status.';
+comment on column public.monitoring_submissions.invoice is
+  'Nomor invoice dari struk order (= orders.ref). Kunci cek status + riwayat garansi customer, bukan email/ID akun.';
 comment on column public.monitoring_submissions.proof_path is
   'Path screenshot bukti login di bucket privat monitoring-proofs.';
 
@@ -5134,18 +5221,43 @@ create policy p_monitoring_admin_all
   using (true)
   with check (true);
 
--- Cek status publik yang aman:
--- wajib cocok email/ID akun + nomor WA, hasil hanya status,
--- aplikasi, tanggal pembelian, dan tanggal form terkirim.
-create or replace function public.check_monitoring_status(
-  p_account_id text,
+-- Tabel orders dari setup utama; dibuat hanya bila belum ada supaya
+-- RPC riwayat di bawah tidak gagal. RLS dinyalakan (fail-closed);
+-- policy insert/admin tetap dari SQL setup utama, tidak diubah di sini.
+create table if not exists public.orders (
+  id uuid primary key default gen_random_uuid(),
+  ref text unique not null, customer_name text, contact text,
+  email_customer text, buyer_email text, order_notes text,
+  payment text, items jsonb default '[]',
+  total int default 0, channel text default 'wa', reseller_code text,
+  status text default 'proses' check (status in ('proses','paid','done','batal')),
+  created_at timestamptz default now());
+alter table public.orders enable row level security;
+
+-- Cek status + riwayat publik yang aman:
+-- wajib cocok nomor invoice + nomor WA saat isi Form Monitoring.
+-- Email/ID akun TIDAK dipakai dan TIDAK dikembalikan (akun sharing
+-- tidak ketukar report orang). Hasil: satu baris per Form Monitoring
+-- untuk invoice itu (status, aplikasi, durasi, tanggal beli, tanggal
+-- form terkirim) + ringkasan order ref yang sama (status, total,
+-- item, tanggal order). Order tanpa form monitoring yang cocok WA
+-- tidak ditampilkan, jadi nomor invoice saja tidak cukup buat
+-- mengintip order orang; WA hanya verifikasi, tidak ditampilkan.
+create or replace function public.check_monitoring_status_by_invoice(
+  p_invoice text,
   p_whatsapp text
 )
 returns table (
+  invoice text,
   status text,
   app_name text,
+  package_duration text,
   purchased_at timestamptz,
-  submitted_at timestamptz
+  submitted_at timestamptz,
+  order_status text,
+  order_total integer,
+  order_items jsonb,
+  order_created_at timestamptz
 )
 language sql
 security definer
@@ -5153,12 +5265,12 @@ set search_path = public, pg_temp
 as $$
   with raw as (
     select
-      lower(trim(coalesce(p_account_id, ''))) as account_id,
+      upper(regexp_replace(coalesce(p_invoice, ''), '\s', '', 'g')) as invoice,
       regexp_replace(coalesce(p_whatsapp, ''), '\D', '', 'g') as digits
   ),
   input as (
     select
-      account_id,
+      invoice,
       case
         when digits like '620%' then '62' || substr(digits, 4)
         when digits like '0%' then '62' || substr(digits, 2)
@@ -5168,23 +5280,35 @@ as $$
     from raw
   )
   select
+    upper(trim(m.invoice)) as invoice,
     m.status,
     m.app_name,
+    m.package_duration,
     m.purchased_at,
-    m.created_at as submitted_at
+    m.created_at as submitted_at,
+    o.status as order_status,
+    o.total as order_total,
+    o.items as order_items,
+    o.created_at as order_created_at
   from public.monitoring_submissions m
   join input i
-    on lower(trim(m.account_id)) = i.account_id
+    on upper(regexp_replace(coalesce(m.invoice, ''), '\s', '', 'g')) = i.invoice
    and m.whatsapp = i.whatsapp
-  where char_length(i.account_id) >= 3
+  left join public.orders o
+    on upper(regexp_replace(coalesce(o.ref, ''), '\s', '', 'g')) = i.invoice
+  where char_length(i.invoice) between 4 and 40
     and i.whatsapp ~ '^62[0-9]{8,14}$'
-  order by m.created_at desc
-  limit 1;
+  order by m.created_at asc
+  limit 50;
 $$;
 
-revoke all on function public.check_monitoring_status(text, text) from public;
-grant execute on function public.check_monitoring_status(text, text)
+revoke all on function public.check_monitoring_status_by_invoice(text, text) from public;
+grant execute on function public.check_monitoring_status_by_invoice(text, text)
   to anon, authenticated, service_role;
+
+-- RPC cek lama pakai email/ID akun dihapus: cek status sekarang
+-- hanya lewat nomor invoice di atas.
+drop function if exists public.check_monitoring_status(text, text);
 
 -- Bucket screenshot bukti login: privat, maks 10MB, hanya gambar.
 insert into storage.buckets (
