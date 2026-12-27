@@ -1394,12 +1394,12 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
   <div class="page" data-page="guide" hidden>
   <section class="guide-sec" id="guide" tabindex="-1" aria-labelledby="guideTitle">
   <h2 class="sec" id="guideTitle">🍓 Guide / Cara Order ✿</h2>
-  <p class="secsub">🍓 ‥ cara order ── pilih app/tools → isi form → checkout &amp; bayar → akun siap dipakai. Habis login, isi <b>Form Monitoring</b> biar garansi aktif yaa.</p>
+  <p class="secsub">🍓 ‥ cara order ── pilih app/tools → isi form → checkout &amp; bayar → isi <b>Form Monitoring</b> sebelum akun di-drop → akun siap dipakai. Screenshot bukti login nyusul setelah berhasil login, maksimal 1×24 jam yaa.</p>
   <button class="btn btn-guide tour-start" id="tourStartBtn" type="button">▶️ Mulai Tutorial Cara Order (7 langkah)</button>
   <div class="info">
     <div class="infocard"><h3>1. Pilih app/tools 🛍️</h3><p>Buka Katalog, klik produknya, pilih plan &amp; harga, lalu masukin keranjang. Reseller masuk pakai kode akses buat lihat harga reseller.</p></div>
-    <div class="infocard"><h3>2. Isi form &amp; checkout 💬</h3><p>Format order otomatis dibuat di keranjang — tinggal kirim ke WA admin / live chat. Pilihan payment &amp; nomor WA admin tampil pas checkout. Kartu bertanda 📧 wajib isi <b>email buyer</b>; tanda 🏪 tunggu konfirmasi admin dulu yaa.</p></div>
-    <div class="infocard"><h3>3. Akun siap dipakai ⚡</h3><p>Setelah pembayaran terkonfirmasi, akun siap dipakai sesuai tandanya di bawah ini.</p></div>
+    <div class="infocard"><h3>2. Isi form &amp; checkout 💬</h3><p>Format order otomatis dibuat di keranjang — tinggal paste &amp; kirim ke WA admin / live chat. Detail payment/QRIS dikasih Admin di WA/chat setelah order terkirim, jadi jangan transfer duluan yaa. Habis bayar, simpan struk + bukti bayarnya buat klaim garansi. Plan bertanda 📧 wajib isi <b>email buyer</b>; tanda 🏪 tunggu konfirmasi admin dulu yaa.</p></div>
+    <div class="infocard"><h3>3. Akun siap dipakai ⚡</h3><p>Habis bayar, isi <b>Form Monitoring</b> dulu sebelum akun di-drop. Setelah pembayaran terkonfirmasi akunnya dikirim, lalu screenshot bukti login dilengkapi setelah berhasil login, maksimal 1×24 jam setelah pembelian.</p></div>
   </div>
 
   <h3 class="guide-subhead">Arti tanda di katalog ✿</h3>
@@ -1903,17 +1903,16 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
   <div class="struk" id="strukBox" aria-label="Struk order"></div>
   <div class="cartnotes" id="cartReminders" aria-live="polite"></div>
   <div class="field"><label for="fName">Nama kamu</label><input id="fName" placeholder="nama kamu"></div>
-  <div class="field" id="buyerEmailWrap" hidden><label for="fBuyerEmail" id="buyerEmailLabel">📧 Email buyer (wajib)</label>
+  <div class="field" id="buyerEmailWrap" hidden><label for="fBuyerEmail" id="buyerEmailLabel">📧 Email buyer (kalau plan bertanda 📧)</label>
     <input id="fBuyerEmail" type="email" inputmode="email" autocomplete="email" placeholder="email buyer yang aktif, cth: nama@gmail.com">
     <small id="buyerEmailHint">Cek lagi ejaan emailnya yaa kak.</small></div>
-  <div class="field"><label for="fEmail">Email + password customer (kalau ada)</label><input id="fEmail" placeholder="email customer (pass menyusul di WA bila perlu)"></div>
   <div class="field"><label for="fPay">Payment</label>
     <select id="fPay"><option>QRIS</option><option>SPay</option><option>GoPay</option><option>DANA</option><option>SeaBank</option><option>Neo Bank</option><option>OVO</option><option>BCA</option></select></div>
-  <p class="checkout-note">Payment lewat WA admin <b>0857-7002-9932</b> / live chat. Dengan order, kamu setuju <b>rules toko di Guide</b> yaa.</p>
+  <p class="checkout-note">Kirim order dulu yaa kak — detail payment/QRIS dikasih Admin di WA <b>0857-7002-9932</b> / live chat setelah order terkirim. Format order-nya tinggal paste &amp; kirim, habis bayar simpan struknya buat klaim garansi. Dengan order, kamu setuju <b>rules toko di Guide</b> yaa.</p>
   <button class="btn btn-green" id="checkoutWa" type="button">Checkout via WhatsApp 💬</button>
   <button class="btn btn-soft" id="checkoutChat" type="button" style="width:100%;margin-top:9px">Kirim Order ke Live Chat</button>
   <button class="btn" id="checkoutMon" type="button">🌱 Habis Bayar? Isi Form Monitoring Dulu</button>
-  <p class="hint">Sebelum akun di-drop, isi Form Monitoring dulu yaa kak — app + plan dari keranjang keisi otomatis, datanya masuk ke Admin &gt; Monitoring.</p>
+  <p class="hint">Habis bayar, sebelum akun di-drop, isi Form Monitoring dulu yaa kak — app + plan dari keranjang keisi otomatis, datanya masuk ke Admin &gt; Monitoring. Screenshot bukti login nyusul setelah berhasil login, maksimal 1×24 jam setelah pembelian.</p>
   <p class="hint">Format order otomatis tersalin — tinggal paste &amp; kirim ke admin.<br>💌 makasih banyak udah order &amp; sabar nungguin antrean — balik lagi ya kapan-kapan.</p>
 </section>
 
@@ -1986,9 +1985,8 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
 
 <script>
 var WA_NUMBER = "6285770029932"; /* WA admin alorakaly — checkout langsung membuka WA */
-/* Harga reseller terenkripsi AES-GCM; hanya terbuka dengan kode akses reseller yang benar.
-   Versi live (Supabase) nanti kode dibuat/dicabut admin per reseller. */
-var PRICES_ENC = "QqJvKQlEV7pfOtkjeS7HY3AG+tRa0Hl+TCyd5y9gS4jwhrJstbA50iCMTs00WG08eMzuAL0oIjD8GF98p/UjRJku46wOsh6Cb23de1Pr89Sj80ALc6LLiYOaAI1VskxyTEMPRP7Q7efz7FKTvYlkmCW9cq1fVgQ/cT5lgo+I6WfyyBwPWWTG4LpbPNiLf0mlwZju3IQHS33Du7bK3nIS+Z741+cOPoqlsEFXsr8K3vCDZ8H/UYUrzbu1cNCeYV4dlbfMIntgFQfxeW1ukumWv6c29CoKlbLG9wRDAB5UoJXCP2d+T7xzb1ql1f4o8l3qbUC8K2KjnAFySfD/JzP0Nb3c6UW+wO1KwQLJEC4Wz6julKhgcwR4VRAe/llMwgRI5Y96s7qzfZ6tLxqN3cSk1uXou6twpeaHTPe+Rb2Q961opJqZnRIzu2w3jDCU3AxnKE5A3VzAYOarT3FZMW9t1CRfa5CWWzlih0ODlgcNdKuwVo3OwrW8narraA+KOREQ8NxzeIOgAMS6ZDfmNDWPR7gKrT/BNgr1bT1GTzpuuCuvFJq7B+a/QJZSuSVTPlYFozdLyY39NTYJ9CMkfF+R03mgn99OjFEu0EKiKUt5jr8s7HgifNnV/2a+96kVaLq8bF8wzC4hdKEZcoGeQFI72PAX0jND6oDQmXDwH0uHEruHOhBxFjqkewgxZtMvsKWR+gj8qE87BRefkrrYWJ/bpVGWm81isZaNivZCTC9sA2yaVW7mEyqY+137yzfLAgObxuJhAN+mhnqThvsHwDFHTjKkaWMmRJ8/xsHRMttNlDKCjgfvSzEyrmjTIo4l6T4ta5jK9K2OKlk3AmokkOqvmbRbud+zCr55mk5ady4ktboXwZA7e7Su8Vyb7jtKbvu52njEKDA+daJlPBBrbV66rKhzR1wvR0pLd2gth6qLez9o/VvwMJGnOKdNXHehxRTuIp5lsizPoDF9MGaRXpxtCAZyeu2yJxLz2+I/Ak656DmwnIWB/TGSdWfreGvi8f8Digi26Gxfl/4RqYCy6pWCVYyXiHqCyXmUE5Uz678iNGk2rIqubXNavESOA3hvy997pYjWZZ6VuI3bnDsvqJYd4Owow2S58UqnQuh7oJTc68Woj3TJKsdCZs4TJFCk8a9z68NcCcVq4/aovAfkbMYxLZHg/Q==";
+/* Harga reseller TIDAK disimpan di file web ini — hanya dibuka
+   lewat RPC get_reseller_catalog setelah kode akses valid. */
 var PRICES = null;
 var CATS = ["Semua","Streaming Film","Streaming Music","Editing Apps","VPN","AI & Lainnya"];
 /* [nama, kategori, warna avatar, deskripsi, [[plan, harga], ...]] — harga reseller dari Padlet alorakaly */
@@ -2126,7 +2124,7 @@ function updateCartReminders(items){
     if(inp){inp.required=need;inp.setAttribute("aria-required",need?"true":"false")}
     var hint=document.getElementById("buyerEmailHint");
     if(hint&&need)hint.textContent=names.map(function(n){
-      if(n==="DazzCam")return "DazzCam perlu email customer ini + 🔐 OTP admin";
+      if(n==="DazzCam")return "DazzCam perlu email buyer ini + 🔐 OTP admin";
       if(n==="Alight Motion")return "Alight Motion dikirim ke email ini";
       return "Canva invite-nya ke email ini";
     }).join(" · ")+". Cek lagi ejaannya yaa kak.";
@@ -2434,20 +2432,11 @@ $("modeBuyer").onclick=function(){setMode(false)};
 function askCode(){if(state.ress){toast("Mode Reseller sudah aktif 🔑");return}openSheet("codeModal");setTimeout(function(){$("codeInput").focus()},80)}
 $("modeRess").onclick=askCode;$("ctaRess").onclick=askCode;
 function tryCode(){
-  var v=$("codeInput").value.trim().toUpperCase();
-  function fail(){sfx("fail");if(navigator.vibrate)navigator.vibrate([80,50,80]);$("codeErr").textContent="Kode aksesnya belum cocok kak \uD83E\uDD7A Cek lagi atau minta ke admin yaa.";var m=$("codeModal");m.classList.remove("shake");void m.offsetWidth;m.classList.add("shake")}
-  if(!window.crypto||!crypto.subtle){fail();return}
-  var raw=Uint8Array.from(atob(PRICES_ENC),function(c){return c.charCodeAt(0)});
-  var salt=raw.slice(0,16),iv=raw.slice(16,28),ct=raw.slice(28);
-  crypto.subtle.importKey("raw",new TextEncoder().encode(v),"PBKDF2",false,["deriveKey"]).then(function(km){
-    return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:200000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
-  }).then(function(key){
-    return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,ct);
-  }).then(function(buf){
-    PRICES=JSON.parse(new TextDecoder().decode(buf));
-    closeSheets();setMode(true);notify("Yeay, harga reseller kebuka \uD83D\uDD11\u273F","success");confettiBurst(window.innerWidth/2,window.innerHeight*0.35,110);
-    showPage("katalog",{force:true});
-  }).catch(fail);
+  /* Jalur lokal lama dihapus: tanpa Supabase/RPC, harga reseller
+     tidak bisa dibuka dari file web. Kode dicek server-side saja. */
+  sfx("fail");if(navigator.vibrate)navigator.vibrate([80,50,80]);
+  $("codeErr").textContent="Kode aksesnya belum cocok kak \uD83E\uDD7A Cek lagi atau minta ke admin yaa.";
+  var m=$("codeModal");m.classList.remove("shake");void m.offsetWidth;m.classList.add("shake");
 }
 $("codeGo").onclick=tryCode;
 $("codeInput").addEventListener("keydown",function(e){if(e.key==="Enter")tryCode()});
@@ -2518,7 +2507,7 @@ function orderText(){
   items.forEach(function(i){lines.push("• nama app : "+i.name+" ("+i.plan+") x"+i.qty+" — "+rp(i.price*i.qty))});
   if(needsBuyerEmail(items))lines.push("• email buyer : "+buyerEmailValue()+" (buat "+emailBuyerNames(items).join(" & ")+")");
   orderReminderLines(items).forEach(function(n){lines.push("• catatan : "+n)});
-  lines.push("• total : "+rp(total),"• tgl order : "+tgl,"• email + pass customer : "+($("fEmail").value.trim()||"-"),"• payment : "+$("fPay").value,
+  lines.push("• total : "+rp(total),"• tgl order : "+tgl,"• payment : "+$("fPay").value,
     "","🧾 ‥ struk order ── order: "+items.map(function(i){return i.name+" ("+i.plan+")"}).join(", ")+" | status: proses",
     "tanggal: "+tgl+" | ref: "+ORDER_REF,"simpan struk ini buat klaim garansi, anti ribet.",
     "💳 transfer sesuai nominal + kode unik (kalau ada) biar cepat ke-deteksi. simpan bukti bayar ya bestie, siapin ss kalau sewaktu-waktu diminta mimin.",
@@ -2994,8 +2983,7 @@ function saveOrder(channel){
   var rawItems=cartList(),total=rawItems.reduce(function(a,i){return a+i.qty*i.price},0);
   var items=rawItems.map(function(i){var o={key:i.key,name:i.name,plan:i.plan,price:i.price,qty:i.qty};var n=appNote(i.name);if(n)o.note=n;return o});
   var buyerEmail=needsBuyerEmail(rawItems)?buyerEmailValue():"";
-  var extraEmail=$("fEmail").value.trim();
-  var emailCustomer=buyerEmail?(extraEmail&&extraEmail!==buyerEmail?buyerEmail+" | "+extraEmail:buyerEmail):(extraEmail||"-");
+  var emailCustomer=buyerEmail||"-";
   var order={ref:ORDER_REF,customer_name:$("fName").value.trim()||"-",email_customer:emailCustomer,
     buyer_email:buyerEmail||null,order_notes:orderReminderLines(rawItems).join("\n"),
     payment:$("fPay").value,items:items,total:total,status:"proses",channel:channel,
@@ -5528,8 +5516,8 @@ seedVar,
    patch revisi (bagian 11), dan patch mandiri 2f. Idempotent; harga
    buyer, stok, kode reseller & order lama tidak dihapus/diubah.
    Menjalankan ulang mengembalikan harga reseller ke pricelist Padlet.
-   Angka harga terenkripsi AES-GCM dengan kode pembuka patch (pola sama
-   seperti PRICES_ENC) biar tidak kebaca publik dari source web; SQL
+   Angka harga terenkripsi AES-GCM dengan kode pembuka patch
+   biar tidak kebaca publik dari source web; SQL
    plaintext-nya hanya tampil di Setup Admin setelah kode dimasukkan.
    Urutan harga = urutan SEED_PRODUCTS. */
 var RESELLER_PATCH_ENC = "zOpeqethEer8Gey6+tCHam/lpHjwrd9vC7CX1QaeCVW23XZBm4b6w65ukRR3Qzb2Dg0LtxT1dYX2ZsmqeatHSWTbvPHVJhv/YbFbRloo59n89fozDQIMph+FdYmvquNXFHHDF6PBF2WUQ2OR0KM+K/xqZ8yJo8gQPIO15OM/5S3uxpsgeG5b9QA36pI2ipF2K+9pXwghKsc2TxF6/hUy8YBzUARebva7e9yC5gP9NJ5DN86AC5In/KtWYPQWch7GpeWz15jqlOoF1RAj5qiwFLi8C4zAclki9TuAKEPY+aVHkQbzsRFhU955InDkpmZZPGZGjh7PoWrwqxkwtmXam8bd/cP/4S3oo4G89bmUtY9In0dOrWYeIfEruZdn6b1UIqMsgzflcbUrmN1vBMb6SU5bk9QloCJ/RAV3bmN4bQ8ZiGeHmOEPnNoNOGdNApkAs5z8MY1SM13+iUnt+jhoYTjp+GGJxZWjDAoE9R1UIKfB1Og6HYQUSFMT+mngr6LOlWS1S9Lm9MPtyYcJSjTOYPKX8iRoLqxC3LOsbZq6fNU0rb44QwltnF/tK0ZiPemUJwTwLaa0eQBD9Qyc/JEoO3m8nw6O3WrGlSXDiEGWX33VnRXtqHyCAptYmbcFZlEI5rkMtAbKJb5MC+0mzOfdSI5o6xeDnrnEWzIFzf4JXu465puI6fKRMQkc3cUg3omKXBRjluZ5goFoNVv4nhgBmZyfY3nqrRoUnXp5nrRAY3/IsXbalWyRvq5J4PD+YxDkk3gIO52TMEfWvHl7uOoolM/mQlbZuA9lbPwKJmE2ZXbAgjiszworY7FWX4lE782/AudWRIHRZIMTGhTV4QyCAtHrrzXmWQ3XNsi0AASrCFwjrzoSv68Q97s+sJ1ova3B59KY0zVoglZVyxiy9E4GLgdhmBGuoCDpkRJVcoiQeIUZ0FG46EiZuVhVwpBBxd0b2GIOQaU7lFX/+97I5prFSFTFAOnxyumR6ZtqqUf10+D1rV55dH4Vz8d7wHtITn5I2rVS/+vVBqfOduOq99MidE9uc0DzEBqPAqdz8R+NwWyk0txDi18TW6KLLFf59e+m0aiGeBgPmww+PHih+fNPZWXqRJ1yn1ZQpEiJb9i9oAkS9cArQY0LbusdcTFoOABnAiMxj8cPQKFvsA+TfKbQ4iImuA==";
@@ -6527,9 +6515,13 @@ else sbStatus("Mode demo lokal — isi anon key di Setup");
     var label=t.n?("🧺 Lihat Keranjang · "+t.n+" item · "+rp(t.total)):"🧺 Lihat Keranjang";
     var ps=el("psCart");
     if(ps){
-      if(ps.textContent!==label)ps.textContent=label;
+      /* tutor langkah 4: tombol Lihat Keranjang ditampilkan sebagai
+         contoh walau keranjang masih kosong, biar buyer lihat bentuknya */
+      var tourExample=tourOn&&typeof idx!=="undefined"&&idx===3;
+      var psLabel=(tourExample&&t.n===0)?"🧺 Lihat Keranjang · contoh":label;
+      if(ps.textContent!==psLabel)ps.textContent=psLabel;
       var foot=ps.closest?ps.closest(".psheet-foot"):ps.parentNode;
-      if(foot)foot.hidden=t.n===0;
+      if(foot)foot.hidden=t.n===0&&!tourExample;
     }
     var fc=el("floatCart");
     if(fc){
@@ -6569,30 +6561,31 @@ else sbStatus("Mode demo lokal — isi anon key di Setup");
      text:"Di atas ada pilihan mode harga. Buyer langsung lihat harga buyer, Reseller masuk pakai kode akses dari admin buat buka harga reseller.",
      setup:function(){closeSheets();showPage("beranda",{force:true})},
      target:function(){return document.querySelector("header .mode")},noScroll:true},
-    {title:"2. Buka Katalog 🛍️",
-     text:"Tap menu Katalog di bawah buat lihat semua app premium-nya. Ada kolom pencarian dan filter kategori juga biar cepat ketemu.",
-     setup:function(){closeSheets();showPage("beranda",{force:true})},
-     target:function(){return document.querySelector('#appNav [data-nav="katalog"]')},noScroll:true},
+    {title:"2. Cari di Katalog 🛍️",
+     text:"Ini halaman Katalog-nya. Pakai kolom pencarian ini atau filter kategori di bawahnya buat cepat ketemu app yang kamu mau.",
+     setup:function(){closeSheets();showPage("katalog",{force:true})},
+     target:function(){return el("search")},noScroll:true},
     {title:"3. Pilih app-nya ✿",
      text:"Di Katalog, klik produk yang kamu mau. Pilihan plan dan harganya baru muncul setelah produknya diklik, jadi katalognya tetap rapi.",
      setup:function(){closeSheets();showPage("katalog",{force:true})},
      target:function(){return document.querySelector("#catalog [data-open]")||el("catalog")}},
     {title:"4. Pilih plan, tambah ke keranjang 🧺",
-     text:"Ini contoh sheet Pilih Plan-nya. Tap tombol + Keranjang di plan yang kamu mau — habis itu tombol Lihat Keranjang langsung muncul nempel di bawah sheet ini, lengkap sama jumlah item dan totalnya. Gak perlu silang dulu yaa.",
+     text:"Ini contoh sheet Pilih Plan-nya. Tap tombol + Keranjang di plan yang kamu mau — setelah plan ditambah, tombol Lihat Keranjang ini langsung muncul nempel di bawah sheet, lengkap sama jumlah item dan totalnya. Gak perlu silang dulu yaa.",
      setup:function(){
        showPage("katalog",{force:true});
        var card=document.querySelector("#catalog [data-card]");
        if(card&&typeof openProduct==="function")openProduct(+card.dataset.card,card.querySelector("[data-open]"));
+       syncCartButtons();
      },
-     target:function(){return document.querySelector("#psVars [data-add]:not([disabled])")||el("psVars")},
+     target:function(){return el("psCart")||el("psVars")},
      wait:520,noScroll:true},
     {title:"5. Checkout dari keranjang 💬",
-     text:"Tap Lihat Keranjang — di bawah sheet plan, atau tombol melayang di Katalog selama ada item — buat buka keranjang ini. Isi nama kamu (dan email buyer kalau diminta), lalu checkout lewat WhatsApp atau live chat.",
+     text:"Tap Lihat Keranjang — di bawah sheet plan, atau tombol melayang di Katalog selama ada item — buat buka keranjang ini. Isi nama kamu (dan email buyer kalau plan-nya bertanda 📧), lalu checkout lewat WhatsApp atau live chat.",
      setup:function(){closeSheets();renderCart();openSheet("cartSheet")},
      target:function(){return el("checkoutWa")},
      wait:520},
-    {title:"6. Bayar + kirim bukti bayar 💳",
-     text:"Pilih payment-nya di sini, transfer sesuai nominal totalnya, lalu kirim bukti bayarnya ke WA admin atau live chat. Format order-nya otomatis dibuat, tinggal kirim saja.",
+    {title:"6. Kirim order, payment dari Admin 💳",
+     text:"Pilih payment-nya di sini, lalu kirim order-nya dulu — format order otomatis dibuat, tinggal paste & kirim ke WA admin atau live chat. Detail payment/QRIS-nya dikasih Admin di WA/chat setelah order terkirim, jadi jangan transfer duluan. Habis bayar, simpan struk + bukti bayarnya buat klaim garansi yaa.",
      setup:function(){
        if(!el("cartSheet").classList.contains("open")){closeSheets();renderCart();openSheet("cartSheet")}
        var pay=document.querySelector("#cartSheet .pick-btn")||el("fPay");
