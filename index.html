@@ -573,6 +573,28 @@ button.by-wb:focus-visible,.wb-choice:focus-visible{outline:3px solid var(--sky)
 #sideMenu .mitem.monitoring-item{background:linear-gradient(90deg,#eafff0,#fff8e7);border-color:#a7e3b8}
 .guide-help .infocard.monitoring-card{background:linear-gradient(160deg,#eafff0,var(--card) 58%);border-color:#a7e3b8}
 .btn-guide-jump.monitoring{background:linear-gradient(90deg,var(--leaf-d),#1d9db8)}
+/* tombol Form Monitoring per app / plan / checkout: form yang sama,
+   app + plan keisi otomatis, data masuk Admin > Monitoring */
+.cardmon{width:100%;margin-top:8px;border:2px dashed #a7e3b8;background:#eafff0;color:var(--leaf-d);
+  border-radius:999px;padding:9px 14px;min-height:42px;font-weight:900;font-size:14px;
+  font-family:"Baloo 2",Quicksand,sans-serif;white-space:normal;line-height:1.25;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
+.cardmon:hover{transform:translateY(-2px) scale(1.02);border-color:var(--leaf);box-shadow:0 8px 20px rgba(88,160,92,.25)}
+.cardmon:active{transform:scale(.97)}
+#psVars .var-mon{flex:1 1 100%;border:2px dashed #a7e3b8;background:#eafff0;color:var(--leaf-d);
+  border-radius:999px;padding:8px 14px;min-height:40px;font-weight:900;font-size:13.5px;
+  font-family:"Baloo 2",Quicksand,sans-serif;white-space:normal;line-height:1.25}
+#psVars .var-mon:active{transform:scale(.98)}
+.citem .cmon{border:2px dashed #a7e3b8;background:#eafff0;color:var(--leaf-d);border-radius:999px;
+  padding:5px 11px;min-height:34px;font-weight:900;font-size:12.5px;
+  font-family:"Baloo 2",Quicksand,sans-serif;white-space:nowrap}
+#checkoutMon{width:100%;margin-top:9px;background:linear-gradient(90deg,var(--leaf-d),#1d9db8);color:#fff;
+  white-space:normal;line-height:1.3}
+.cardmon:focus-visible,#psVars .var-mon:focus-visible,.citem .cmon:focus-visible,#checkoutMon:focus-visible{
+  outline:3px solid var(--sky);outline-offset:2px}
+.monitoring-prefill{background:#eafff0;border:2px dashed #a7e3b8;border-radius:16px;padding:12px 15px;
+  font-weight:800;line-height:1.5;margin:0 0 12px}
+.monitoring-prefill[hidden]{display:none}
 .monitoring-sec{scroll-margin-top:86px}
 .monitoring-deadline{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(120deg,#fff8e7,#eafff0);
   border:2px dashed var(--sun);border-radius:20px;padding:15px 17px;margin:0 0 14px;font-weight:800;line-height:1.5}
@@ -1413,7 +1435,7 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
   <div class="guide-help">
     <article class="infocard monitoring-card" aria-labelledby="guideMonitoringTitle">
       <h3 id="guideMonitoringTitle">🌱 Aktifkan garansi</h3>
-      <p>Habis berhasil login, isi Form Monitoring + upload <b>screenshot bukti login yang jelas</b>, <b>maksimal 1×24 jam setelah pembelian</b>. Cek statusnya pakai email/ID akun + nomor WA yang sama.</p>
+      <p>Habis bayar, isi Form Monitoring dulu <b>sebelum akun di-drop</b> — ada tombolnya di tiap app, plan, dan keranjang, app + plan-nya keisi otomatis. Screenshot bukti login yang jelas dilengkapi setelah berhasil login, <b>maksimal 1×24 jam setelah pembelian</b>. Cek statusnya pakai email/ID akun + nomor WA yang sama.</p>
       <p class="guide-safe">🔒 Screenshot cuma bisa dilihat Admin. Jangan kirim password di form monitoring yaa.</p>
       <button class="btn btn-guide-jump monitoring" type="button" data-guide-target="formMonitoring" aria-controls="formMonitoring">Buka Form Monitoring 🌱</button>
     </article>
@@ -1471,16 +1493,17 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
   <div class="page" data-page="monitoring" hidden>
   <section class="monitoring-sec" id="monitoring" aria-labelledby="monitoringTitle">
     <h2 class="sec" id="monitoringTitle">🌱 Form Monitoring &amp; Aktivasi Garansi ✿</h2>
-    <p class="secsub">Sudah berhasil login? Catat pembelianmu di sini biar admin gampang memantau masa garansi dan bantu kalau nanti ada kendala.</p>
+    <p class="secsub">Habis bayar, isi form ini dulu sebelum akun di-drop yaa kak 🌱 App &amp; plan bisa keisi otomatis dari tombol Form Monitoring di katalog, plan, atau keranjang — form-nya sama persis dengan menu ini.</p>
     <div class="monitoring-deadline" role="note">
       <span class="big" aria-hidden="true">⏰</span>
-      <span>Kirim screenshot bukti login <b>maksimal 1×24 jam setelah pembelian</b> agar garansi aktif yaa kak. Pastikan screenshot-nya jelas dan menunjukkan akun/plan yang sudah berhasil dipakai.</span>
+      <span>Habis bayar, isi Form Monitoring dulu <b>sebelum akun di-drop</b>. Email/ID akun + screenshot bukti login dilengkapi setelah akun diterima &amp; berhasil login, <b>maksimal 1×24 jam setelah pembelian</b> agar garansi aktif yaa kak. Pastikan screenshot-nya jelas dan menunjukkan akun/plan yang sudah berhasil dipakai.</span>
     </div>
 
     <div class="monitoring-layout">
       <div class="monitoring-card-main form-anchor" id="formMonitoring" tabindex="-1" aria-labelledby="formMonitoringTitle">
         <h3 id="formMonitoringTitle">Isi data monitoring 🌸</h3>
         <p>Kolom bertanda <span class="req">*</span> wajib diisi. Screenshot bukti login tersimpan privat dan hanya bisa dilihat Admin.</p>
+        <div class="monitoring-prefill" id="mPrefillNote" role="status" hidden></div>
 
         <div class="monitoring-grid">
           <div class="field">
@@ -1551,9 +1574,9 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
           </div>
 
           <div class="field">
-            <label for="mAccount">Email / ID akun yang diterima <span class="req">*</span></label>
+            <label for="mAccount">Email / ID akun yang diterima <span class="opt">(tahap awal boleh kosong)</span></label>
             <input id="mAccount" autocomplete="off" placeholder="email atau ID akun dari admin">
-            <small class="help">Tulis persis seperti yang diterima. Ini juga dipakai buat cek status.</small>
+            <small class="help">Belum terima akun? Kosongin dulu, form tetap bisa dikirim sebelum akun di-drop. Setelah akun diterima, tulis persis seperti yang diterima — ini juga dipakai buat cek status.</small>
           </div>
           <div class="field">
             <label for="mProfile">Profil / PIN / slot <span class="opt">(opsional)</span></label>
@@ -1588,7 +1611,7 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
           </div>
 
           <div class="field wide">
-            <label id="mProofLabel">Screenshot bukti login <span class="req">*</span></label>
+            <label id="mProofLabel">Screenshot bukti login <span class="opt">(tahap awal boleh kosong)</span></label>
             <input id="mProof" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
             <button class="upload-box" id="mProofBtn" type="button" aria-labelledby="mProofLabel mProofHint">
               <span class="up-ic" aria-hidden="true">🖼️</span>
@@ -1603,7 +1626,7 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
                 <button class="btn btn-soft btn-sm" id="mProofRemove" type="button">Hapus</button>
               </div>
             </div>
-            <small class="help">Pastikan nama akun/plan terlihat jelas. <b>Jangan upload screenshot yang menampilkan password.</b></small>
+            <small class="help">Belum login? Kosongin dulu, form tahap awal tetap terkirim sebelum akun di-drop. Setelah berhasil login, isi form ini lagi lengkap dengan screenshot yang jelas maksimal 1×24 jam setelah pembelian biar garansi aktif. <b>Jangan upload screenshot yang menampilkan password.</b></small>
           </div>
         </div>
 
@@ -1823,7 +1846,7 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
       <textarea class="code" id="patchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="patchOut">📋 Copy SQL Patch Revisi</button>
       <h3>2c. SQL patch Form Monitoring &amp; Aktivasi Garansi</h3>
-      <p class="hint" style="text-align:left">Jalankan patch ini <b>sekali</b> di Supabase → SQL Editor (idempotent, aman diulang) sebelum Form Monitoring dipakai live. Patch membuat tabel <code>monitoring_submissions</code>, RLS publik hanya insert, RPC cek status yang hanya mengembalikan status/tanggal/aplikasi, bucket storage privat <code>monitoring-proofs</code> (JPG/PNG/WEBP maks 10MB), policy storage, realtime Admin, dan grant <code>service_role</code>. Hanya Admin yang login (authenticated) yang bisa membaca data, mengubah status/catatan, dan membuka screenshot lewat signed URL. Pastikan pendaftaran akun publik di Supabase Auth tetap dimatikan seperti langkah 1. Harga, katalog, config, dan secret tidak diubah. Setelah SQL sukses, upload <code>index.html</code> terbaru lalu refresh web buyer &amp; Admin.</p>
+      <p class="hint" style="text-align:left">Jalankan patch ini <b>sekali</b> di Supabase → SQL Editor (idempotent, aman diulang) sebelum Form Monitoring dipakai live. <b>Database yang sudah live juga perlu menjalankan ulang patch terbaru ini sekali</b> biar form tahap awal (habis bayar, sebelum akun di-drop, email/ID + screenshot masih kosong) bisa masuk Admin &gt; Monitoring. Patch membuat tabel <code>monitoring_submissions</code>, RLS publik hanya insert, RPC cek status yang hanya mengembalikan status/tanggal/aplikasi, bucket storage privat <code>monitoring-proofs</code> (JPG/PNG/WEBP maks 10MB), policy storage, realtime Admin, dan grant <code>service_role</code>. Hanya Admin yang login (authenticated) yang bisa membaca data, mengubah status/catatan, dan membuka screenshot lewat signed URL. Pastikan pendaftaran akun publik di Supabase Auth tetap dimatikan seperti langkah 1. Harga, katalog, config, dan secret tidak diubah. Setelah SQL sukses, upload <code>index.html</code> terbaru lalu refresh web buyer &amp; Admin.</p>
       <textarea class="code" id="monitoringPatchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="monitoringPatchOut">📋 Copy SQL Patch Monitoring</button>
       <h3>2d. SQL patch Kode Reseller Otomatis (ALORA-RESS-001, 002, …)</h3>
@@ -1889,6 +1912,8 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
   <p class="checkout-note">Payment lewat WA admin <b>0857-7002-9932</b> / live chat. Dengan order, kamu setuju <b>rules toko di Guide</b> yaa.</p>
   <button class="btn btn-green" id="checkoutWa" type="button">Checkout via WhatsApp 💬</button>
   <button class="btn btn-soft" id="checkoutChat" type="button" style="width:100%;margin-top:9px">Kirim Order ke Live Chat</button>
+  <button class="btn" id="checkoutMon" type="button">🌱 Habis Bayar? Isi Form Monitoring Dulu</button>
+  <p class="hint">Sebelum akun di-drop, isi Form Monitoring dulu yaa kak — app + plan dari keranjang keisi otomatis, datanya masuk ke Admin &gt; Monitoring.</p>
   <p class="hint">Format order otomatis tersalin — tinggal paste &amp; kirim ke admin.<br>💌 makasih banyak udah order &amp; sabar nungguin antrean — balik lagi ya kapan-kapan.</p>
 </section>
 
@@ -2263,11 +2288,18 @@ function compactCard(p,pi,badgeHtml){
     '<p class="desc">'+escHtml(p[3])+'</p>'+
     '<div class="cardfoot"><div class="fromprice">'+priceHtml+
     '<span class="plancount">'+p[4].length+' pilihan plan</span></div>'+
-    '<button class="add cardcta" type="button" data-open="'+pi+'" aria-haspopup="dialog" aria-controls="productSheet" aria-label="Lihat pilihan plan '+escHtml(p[0])+'">Pilih Plan ✿</button></div></article>';
+    '<button class="add cardcta" type="button" data-open="'+pi+'" aria-haspopup="dialog" aria-controls="productSheet" aria-label="Lihat pilihan plan '+escHtml(p[0])+'">Pilih Plan ✿</button>'+
+    '<button class="cardmon" type="button" data-mon="'+pi+'" aria-label="Isi Form Monitoring untuk '+escHtml(p[0])+'">🌱 Isi Form Monitoring</button></div></article>';
 }
 function bindCatalogCards(){
   Array.prototype.forEach.call(document.querySelectorAll("#catalog [data-open]"),function(b){
     b.onclick=function(){openProduct(+b.dataset.open,b)};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#catalog [data-mon]"),function(b){
+    b.onclick=function(){
+      var p=(state.ress?PRODUCTS:BUYER_PRODUCTS)[+b.dataset.mon];
+      if(p&&typeof openMonitoringPrefill==="function")openMonitoringPrefill(p[0],"");
+    };
   });
   Array.prototype.forEach.call(document.querySelectorAll("#catalog [data-card]"),function(card){
     card.onclick=function(e){
@@ -2300,7 +2332,8 @@ function openProduct(pi,opener){
   if(state.ress&&!PRICES){
     html='<div class="locked">🔒 Harga reseller dibuka pakai kode akses dulu yaa kak.<br>'+
       '<button class="add" type="button" id="psCode">Masuk Kode Akses</button>'+
-      '<button class="add" type="button" data-ask="'+escHtml(p[0])+'">Tanya Admin di Chat</button></div>';
+      '<button class="add" type="button" data-ask="'+escHtml(p[0])+'">Tanya Admin di Chat</button>'+
+      '<button class="var-mon" type="button" data-mon-app="1" aria-label="Isi Form Monitoring untuk '+escHtml(p[0])+'">🌱 Isi Form Monitoring</button></div>';
   }else{
     var shown=0;
     p[4].forEach(function(v,vi){
@@ -2314,6 +2347,7 @@ function openProduct(pi,opener){
       html+='<div class="var" style="animation-delay:'+Math.min(shown*40,400)+'ms"><span class="vl"><span class="vname">'+escHtml(v[0])+'</span><span class="vbadges">'+badge+stock+'</span></span>';
       if(price!=null)html+='<span class="vp">'+rp(price)+'</span><button class="add" type="button" data-add="'+mode+':'+pi+':'+vi+'"'+(out?" disabled":"")+'>'+(out?"Habis":"+ Keranjang")+'</button>';
       else html+='<button class="add" type="button" data-ask="'+escHtml(p[0])+'">Tanya Harga</button>';
+      html+='<button class="var-mon" type="button" data-mon-plan="'+vi+'" aria-label="Isi Form Monitoring untuk '+escHtml(p[0])+' plan '+escHtml(v[0])+'">🌱 Isi Form Monitoring plan ini</button>';
       html+='</div>';shown++;
     });
     if(!shown)html='<div class="locked">Belum ada plan ⚡ Instant buat produk ini kak 🥺 Matikan filter Instant buat lihat plan lainnya yaa.</div>';
@@ -2337,6 +2371,15 @@ function openProduct(pi,opener){
   });
   Array.prototype.forEach.call($("psVars").querySelectorAll("[data-ask]"),function(b){
     b.onclick=function(){closeSheets();openChat();sendChat("Halo kak, mau tanya harga "+b.dataset.ask+" dong ✿",true)};
+  });
+  Array.prototype.forEach.call($("psVars").querySelectorAll("[data-mon-plan]"),function(b){
+    b.onclick=function(){
+      var v=p[4][+b.dataset.monPlan];
+      if(typeof openMonitoringPrefill==="function")openMonitoringPrefill(p[0],v?v[0]:"");
+    };
+  });
+  Array.prototype.forEach.call($("psVars").querySelectorAll("[data-mon-app]"),function(b){
+    b.onclick=function(){if(typeof openMonitoringPrefill==="function")openMonitoringPrefill(p[0],"")};
   });
   var codeBtn=$("psCode");
   if(codeBtn)codeBtn.onclick=function(){closeSheets();askCode()};
@@ -2444,7 +2487,7 @@ function renderCart(){
   var items=cartList(),n=items.reduce(function(a,i){return a+i.qty},0),total=items.reduce(function(a,i){return a+i.qty*i.price},0);
   var b=$("cartBadge");b.hidden=n===0;b.textContent=n;
   $("cartItems").innerHTML=items.length?items.map(function(i){
-    return '<div class="citem"><div class="ci"><b>'+escHtml(i.name)+appBadge(i.name)+'</b><small>'+escHtml(i.plan)+' · '+rp(i.price)+'</small></div><div class="qty"><button type="button" data-dec="'+i.key+'">−</button><b>'+i.qty+'</b><button type="button" data-inc="'+i.key+'">+</button></div><b>'+rp(i.price*i.qty)+'</b></div>';
+    return '<div class="citem"><div class="ci"><b>'+escHtml(i.name)+appBadge(i.name)+'</b><small>'+escHtml(i.plan)+' · '+rp(i.price)+'</small><div style="margin-top:6px"><button class="cmon" type="button" data-mon-item="'+i.key+'" aria-label="Isi Form Monitoring untuk '+escHtml(i.name)+' plan '+escHtml(i.plan)+'">🌱 Form Monitoring</button></div></div><div class="qty"><button type="button" data-dec="'+i.key+'">−</button><b>'+i.qty+'</b><button type="button" data-inc="'+i.key+'">+</button></div><b>'+rp(i.price*i.qty)+'</b></div>';
   }).join(""):'<p class="empty">Keranjangnya masih kosong kak 🧺<br>Pilih app premium favoritmu dulu yaa.</p>';
   $("cartTotal").textContent=rp(total);
   var hasB=items.some(function(i){return i.mode==="b"}),hasR=items.some(function(i){return i.mode==="r"});
@@ -2459,6 +2502,11 @@ function renderCart(){
   updateCartReminders(items);
   Array.prototype.forEach.call(document.querySelectorAll("[data-inc]"),function(x){x.onclick=function(){state.cart[x.dataset.inc]++;renderCart()}});
   Array.prototype.forEach.call(document.querySelectorAll("[data-dec]"),function(x){x.onclick=function(){var k=x.dataset.dec;state.cart[k]--;if(state.cart[k]<=0)delete state.cart[k];renderCart()}});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mon-item]"),function(x){x.onclick=function(){
+    var it=cartList().filter(function(i){return i.key===x.dataset.monItem})[0];
+    if(it&&typeof openMonitoringPrefill==="function")
+      openMonitoringPrefill(it.name,it.plan,{fromCart:true});
+  }});
 }
 $("cartBtn").onclick=function(){renderCart();openSheet("cartSheet")};
 if($("fBuyerEmail"))$("fBuyerEmail").addEventListener("input",function(){renderCart()});
@@ -2508,7 +2556,7 @@ function adminReply(text,delay){
 function autoAnswer(q){
   q=q.toLowerCase();
   if(q.indexOf("form order")>=0||q.indexOf("#order")>=0)return "💌 ‥ makasih yaps ── makasih banyak udah order & sabar nungguin antrean di @alorakalystore. Ordernya admin terima yaa kak ✿ 💳 transfer sesuai nominal + kode unik (kalau ada) biar cepat ke-deteksi, simpan bukti bayarnya ya bestie. 🧾 struk order-nya simpan buat klaim garansi, anti ribet. so grateful for your patience, balik lagi ya kapan-kapan.";
-  if(q.indexOf("monitoring")>=0&&q.indexOf("baru masuk")<0)return "🌱 Habis berhasil login, isi Form Monitoring & Aktivasi Garansi di web yaa kak. Upload screenshot bukti login maksimal 1×24 jam setelah pembelian biar garansi aktif. Statusnya bisa dicek pakai email/ID akun + nomor WA yang sama seperti saat isi form ✿";
+  if(q.indexOf("monitoring")>=0&&q.indexOf("baru masuk")<0)return "🌱 Habis bayar, isi Form Monitoring dulu sebelum akun di-drop yaa kak — ada tombolnya di tiap app, plan, dan keranjang, app + plan-nya keisi otomatis ke form yang sama. Upload screenshot bukti login maksimal 1×24 jam setelah pembelian biar garansi aktif. Statusnya bisa dicek pakai email/ID akun + nomor WA yang sama seperti saat isi form ✿";
   if(q.indexOf("request otp")>=0&&q.indexOf("invoice")>=0)return "🔐 Request OTP-nya admin terima kak, masuk antrean cek yaa. tunggu giliran cek ya, jangan di-request berulang biar gak ke-skip ✿";
   if(q.indexOf("dazzcam")>=0||q.indexOf("dazz cam")>=0)return "DazzCam bertanda 📧 Email + 🔐 OTP kak — isi email customer pas checkout, terus standby OTP admin pas login pertama yaa ✿";
   if(q.indexOf("alight")>=0)return "📧 Alight Motion akunnya dikirim ke email buyer kak. Isi email buyer pas checkout di keranjang yaa ✿";
@@ -3447,6 +3495,59 @@ function renderMonitoringChoices(){
   $("mDurationOtherWrap").hidden=monitoringSelected.duration!=="Lainnya";
   $("mDeviceOtherWrap").hidden=monitoringSelected.device!=="Lainnya";
 }
+/* Form Monitoring per app/plan/checkout: BUKAN form baru — membuka form
+   yang sama dengan menu Form Monitoring, app + plan keisi otomatis,
+   submit-nya jalur yang sama (monitoring_submissions -> Admin >
+   Monitoring). Alur Laura: habis bayar, sebelum akun di-drop, customer
+   isi form ini dulu. Plan utuh (cth "1p1u · 1 bulan") disimpan apa
+   adanya di package_duration lewat pilihan Lainnya, biar Admin lihat
+   persis plan-nya; plan yang murni durasi (cth "1 bulan") memilih
+   chip durasinya langsung. */
+function monitoringPlanPrefill(plan){
+  plan=String(plan||"").trim();
+  if(!plan)return null;
+  var chips=["1 hari","7 hari","1 bulan","2 bulan","3 bulan","6 bulan","1 tahun","Lifetime"];
+  for(var i=0;i<chips.length;i++)
+    if(plan.toLowerCase()===chips[i].toLowerCase())return{selected:chips[i],other:""};
+  return{selected:"Lainnya",other:plan.slice(0,80)};
+}
+function openMonitoringPrefill(appName,planLabel,opts){
+  opts=opts||{};
+  if(appName)monitoringSelected.app=appName;
+  var pf=monitoringPlanPrefill(planLabel);
+  if(pf){monitoringSelected.duration=pf.selected;$("mDurationOther").value=pf.other}
+  if(opts.fromCart){
+    var fn=$("fName");
+    if(fn&&fn.value.trim()&&!$("mName").value.trim())$("mName").value=fn.value.trim();
+    var be=typeof buyerEmailValue==="function"?buyerEmailValue():"";
+    if(be&&!$("mAccount").value.trim())$("mAccount").value=be;
+  }
+  $("mAppSearch").value="";
+  renderMonitoringChoices();
+  hideMonitoringError();
+  var note=$("mPrefillNote");
+  if(note){
+    var what=appName?"<b>"+esc(appName)+"</b>"+(planLabel?" · plan <b>"+esc(planLabel)+"</b>":""):"";
+    note.innerHTML="🌱 "+(what?what+" sudah keisi otomatis. ":"")+
+      "Habis bayar, isi form ini dulu sebelum akun di-drop yaa kak. Tinggal lengkapi data lainnya; "+
+      "email/ID akun + screenshot bukti login diisi setelah akun diterima &amp; berhasil login "+
+      "(maksimal 1×24 jam setelah pembelian). Form ini sama dengan menu Form Monitoring, "+
+      "datanya masuk ke Admin &gt; Monitoring."+
+      (opts.moreItems?" Keranjangmu ada "+opts.moreItems+" app/plan — isi satu form per app/plan yaa, yang pertama sudah keisi di sini.":"");
+    note.hidden=false;
+  }
+  closeSheets();
+  if(typeof goToGuideForm==="function")goToGuideForm("formMonitoring");
+  else showPage("monitoring",{force:true});
+  sfx("tick");
+}
+$("checkoutMon").onclick=function(){
+  var items=typeof cartList==="function"?cartList():[];
+  if(items.length)
+    openMonitoringPrefill(items[0].name,items[0].plan,
+      {fromCart:true,moreItems:items.length>1?items.length:0});
+  else openMonitoringPrefill("","",{fromCart:true});
+};
 
 function showMonitoringError(msg,focusEl){
   var box=$("mError");box.textContent=msg;box.classList.add("show");
@@ -3562,7 +3663,7 @@ function collectMonitoring(){
     backup_contact:$("mBackup").value.trim()||null,
     purchased_at:purchasePartsToDate(monitoringPurchase).toISOString(),
     app_name:monitoringValue("app","mAppOther"),
-    account_id:$("mAccount").value.trim(),
+    account_id:$("mAccount").value.trim()||null,
     profile_pin_slot:$("mProfile").value.trim()||null,
     package_duration:monitoringValue("duration","mDurationOther"),
     device_type:monitoringValue("device","mDeviceOther"),
@@ -3575,15 +3676,18 @@ function collectMonitoring(){
     return {error:"Tanggal & jam pembelian tidak boleh dari masa depan yaa kak.",focus:$("mPurchaseBtn")};
   if(!monitoringSelected.app)return {error:"Pilih aplikasi yang dibeli dulu yaa kak.",focus:$("mAppSearch")};
   if(!data.app_name)return {error:"Tulis nama aplikasi lainnya dulu yaa kak.",focus:$("mAppOther")};
-  if(data.account_id.length<3)return {error:"Isi email / ID akun yang diterima dulu yaa kak.",focus:$("mAccount")};
+  if(data.account_id&&data.account_id.length<3)return {error:"Email / ID akunnya kependekan kak. Kosongin dulu kalau akun belum di-drop, atau tulis persis seperti yang diterima.",focus:$("mAccount")};
   if(!monitoringSelected.duration)return {error:"Pilih durasi paket dulu yaa kak.",focus:$("mDurationChoices")};
   if(!data.package_duration)return {error:"Tulis durasi paket lainnya dulu yaa kak.",focus:$("mDurationOther")};
   if(!monitoringSelected.device)return {error:"Pilih tipe device untuk login dulu yaa kak.",focus:$("mDeviceChoices")};
   if(!data.device_type)return {error:"Tulis tipe device lainnya dulu yaa kak.",focus:$("mDeviceOther")};
   if(!data.login_city)return {error:"Isi kota lokasi login dulu yaa kak.",focus:$("mCity")};
   if(!data.login_province)return {error:"Isi provinsi lokasi login dulu yaa kak.",focus:$("mProvince")};
-  if(!monitoringProof||!monitoringProof.file)return {error:"Upload screenshot bukti login dulu yaa kak, biar garansinya bisa diaktifkan.",focus:$("mProofBtn")};
-  return {data:data};
+  /* Tahap awal (habis bayar, sebelum akun di-drop): email/ID akun dan
+     screenshot bukti login boleh kosong, form tetap terkirim ke
+     Admin > Monitoring. Garansi baru aktif setelah form dilengkapi
+     screenshot login maksimal 1x24 jam setelah pembelian. */
+  return {data:data,initial:!data.account_id||!(monitoringProof&&monitoringProof.file)};
 }
 function newUuid(){
   if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
@@ -3596,6 +3700,8 @@ function resetMonitoringForm(keepProofPreview){
   ["mName","mWa","mBackup","mAppSearch","mAppOther","mAccount","mProfile","mDurationOther","mDeviceOther","mCity","mProvince"]
     .forEach(function(id){$(id).value=""});
   monitoringSelected={app:"",duration:"",device:""};
+  var prefillNote=$("mPrefillNote");
+  if(prefillNote){prefillNote.hidden=true;prefillNote.innerHTML=""}
   monitoringPurchase=nowWibParts();
   monitoringDraft=Object.assign({},monitoringPurchase);
   paintPurchaseButton();renderMonitoringChoices();
@@ -3607,18 +3713,19 @@ $("mSend").onclick=function(){
   $("mSuccess").className="monitoring-success";$("mSuccess").innerHTML="";
   var collected=collectMonitoring();
   if(collected.error){showMonitoringError(collected.error,collected.focus);return}
-  var data=collected.data,proof=monitoringProof;
+  var data=collected.data,proof=monitoringProof,initial=!!collected.initial;
   var btn=$("mSend"),oldText=btn.textContent;
   monitoringSubmitting=true;btn.disabled=true;btn.textContent="Mengirim form monitoring…";
   var late=Date.now()-new Date(data.purchased_at).getTime()>24*60*60*1000;
   function finish(row,msg){
     DB.monitoring.unshift(row);
     if(adminUser)refreshAdmin();else renderMonitoringAdmin();
-    $("mCheckAccount").value=data.account_id;
+    if(data.account_id)$("mCheckAccount").value=data.account_id;
     $("mCheckWa").value=data.whatsapp;
     var success=$("mSuccess");
-    success.innerHTML="<b>Form monitoring terkirim 🌱</b><br>"+esc(msg)+
+    success.innerHTML="<b>"+(initial?"Form monitoring tahap awal terkirim 🌱":"Form monitoring terkirim 🌱")+"</b><br>"+esc(msg)+
       "<br>Status awal: <b>Menunggu</b> · Aplikasi: <b>"+esc(data.app_name)+"</b>"+
+      (initial?"<br>Data awalmu sudah masuk, Admin bisa drop akunnya. Setelah akun diterima &amp; berhasil login, isi form ini lagi lengkap dengan email/ID akun + screenshot bukti login yang jelas, <b>maksimal 1×24 jam setelah pembelian</b>, biar garansinya aktif yaa.":"")+
       (late?"<br>Catatan: pengiriman ini lebih dari 1×24 jam setelah pembelian, jadi Admin akan cek dulu kelayakan aktivasi garansinya yaa.":"")+
       "<br>Kamu bisa cek statusnya di kotak <b>Cek status garansi</b> pakai email/ID akun + nomor WA yang sama.";
     success.className="monitoring-success show";
@@ -3626,12 +3733,16 @@ $("mSend").onclick=function(){
     notify("Form monitoring terkirim 🌱 status Menunggu yaa","success");
     confettiBurst(window.innerWidth/2,window.innerHeight*.4,80);
     if($("chatName")&&!cleanChatName($("chatName").value))$("chatName").value=data.customer_name;
-    sendChat("🌱 Form monitoring baru masuk dari web — "+data.customer_name+" · "+data.app_name+". Cek bukti login & aktifkan garansinya di Panel Admin > Monitoring yaa min ✿",true);
+    sendChat(initial
+      ?"🌱 Form monitoring TAHAP AWAL masuk dari web — "+data.customer_name+" · "+data.app_name+" ("+data.package_duration+"). Customer sudah bayar & isi form sebelum akun di-drop, belum ada email/ID + screenshot login. Drop akunnya, lalu minta customer lengkapi form + screenshot maksimal 1×24 jam yaa min. Detailnya di Panel Admin > Monitoring ✿"
+      :"🌱 Form monitoring baru masuk dari web — "+data.customer_name+" · "+data.app_name+". Cek bukti login & aktifkan garansinya di Panel Admin > Monitoring yaa min ✿",true);
     success.scrollIntoView({behavior:"smooth",block:"center"});
   }
   function fail(e){
     var msg=(e&&e.message)||String(e||"gagal mengirim");
-    if(/bucket|monitoring-proofs|monitoring_submissions|relation|schema cache|does not exist/i.test(msg))
+    if(/null value|not-null/i.test(msg))
+      msg="Form tahap awal belum aktif di database kak. Admin perlu menjalankan ulang SQL Patch Monitoring terbaru di Setup Backend dulu, lalu coba kirim lagi. Data kamu belum terkirim.";
+    else if(/bucket|monitoring-proofs|monitoring_submissions|relation|schema cache|does not exist/i.test(msg))
       msg="Form monitoring belum aktif di database kak. Admin perlu menjalankan SQL Patch Monitoring di Setup Backend dulu, lalu coba kirim lagi. Data dan screenshot kamu belum terkirim.";
     showMonitoringError(msg,btn);
   }
@@ -3640,33 +3751,41 @@ $("mSend").onclick=function(){
   }
   if(!SB){
     var localRow=Object.assign({},data,{
-      id:"local-"+Date.now(),proof_path:"",proof_file_name:proof.file.name,
-      proof_mime_type:proof.file.type,proof_size_bytes:proof.file.size,
-      status:"menunggu",admin_note:null,created_at:new Date().toISOString(),_proofUrl:proof.previewUrl
+      id:"local-"+Date.now(),proof_path:proof?"":null,
+      proof_file_name:proof?proof.file.name:null,
+      proof_mime_type:proof?proof.file.type:null,
+      proof_size_bytes:proof?proof.file.size:null,
+      status:"menunggu",admin_note:null,created_at:new Date().toISOString(),
+      _proofUrl:proof?proof.previewUrl:null
     });
     finish(localRow,"Tercatat di sesi demo ini. Di web live, data dan screenshot tersimpan privat di Supabase setelah SQL Patch Monitoring dijalankan.");
     done();return;
   }
   var id=newUuid(),now=new Date();
-  var ext=proof.file.type==="image/webp"?"webp":proof.file.type==="image/png"?"png":"jpg";
-  var path=now.getUTCFullYear()+"/"+String(now.getUTCMonth()+1).padStart(2,"0")+"/"+id+"."+ext;
+  var ext=proof?(proof.file.type==="image/webp"?"webp":proof.file.type==="image/png"?"png":"jpg"):null;
+  var path=proof?now.getUTCFullYear()+"/"+String(now.getUTCMonth()+1).padStart(2,"0")+"/"+id+"."+ext:null;
   var payload=Object.assign({},data,{
-    id:id,proof_path:path,proof_file_name:"bukti-login."+ext,
-    proof_mime_type:proof.file.type,proof_size_bytes:proof.file.size,
+    id:id,proof_path:path,proof_file_name:proof?"bukti-login."+ext:null,
+    proof_mime_type:proof?proof.file.type:null,
+    proof_size_bytes:proof?proof.file.size:null,
     status:"menunggu",admin_note:null,reviewed_at:null
   });
-  SB.storage.from(MONITORING_BUCKET).upload(path,proof.file,{
-    cacheControl:"3600",upsert:false,contentType:proof.file.type
-  }).then(function(up){
-    if(up.error)throw up.error;
+  var upload=proof
+    ?SB.storage.from(MONITORING_BUCKET).upload(path,proof.file,{
+        cacheControl:"3600",upsert:false,contentType:proof.file.type
+      }).then(function(up){if(up.error)throw up.error})
+    :Promise.resolve();
+  upload.then(function(){
     return SB.from("monitoring_submissions").insert(payload);
   }).then(function(ins){
     if(ins.error){
-      SB.storage.from(MONITORING_BUCKET).remove([path]).then(function(){},function(){});
+      if(path)SB.storage.from(MONITORING_BUCKET).remove([path]).then(function(){},function(){});
       throw ins.error;
     }
     finish(Object.assign({},payload,{created_at:new Date().toISOString()}),
-      "Data pembelian dan screenshot bukti login sudah tersimpan privat. Admin akan cek dan mengaktifkan garansinya yaa.");
+      initial
+        ?"Data awal pembelian sudah tersimpan privat di Admin > Monitoring."
+        :"Data pembelian dan screenshot bukti login sudah tersimpan privat. Admin akan cek dan mengaktifkan garansinya yaa.");
   }).catch(fail).then(done,done);
 };
 
@@ -3736,12 +3855,16 @@ function renderMonitoringAdmin(){
   }
   box.innerHTML=list.map(function(r){
     var open=String(r.id)===String(monitoringOpenId);
+    var isInitial=!r.proof_path&&!r._proofUrl;
     var proofHtml=r._signedUrl||r._proofUrl
       ? '<img src="'+esc(r._signedUrl||r._proofUrl)+'" alt="Screenshot bukti login '+esc(r.customer_name||"customer")+'">'+
         '<div class="acts"><a href="'+esc(r._signedUrl||r._proofUrl)+'" target="_blank" rel="noopener"><button class="btn btn-soft btn-sm" type="button">Buka screenshot ukuran penuh</button></a></div>'
-      : '<button class="btn btn-soft btn-sm" type="button" data-mproof="'+esc(r.id)+'">👁️ Lihat screenshot bukti login</button>';
+      : isInitial
+        ? '<small>Belum ada screenshot — ini form tahap awal sebelum akun di-drop. Drop akunnya, lalu minta customer lengkapi form + screenshot bukti login maksimal 1×24 jam setelah pembelian.</small>'
+        : '<button class="btn btn-soft btn-sm" type="button" data-mproof="'+esc(r.id)+'">👁️ Lihat screenshot bukti login</button>';
     return '<div class="rowitem"><div class="rhead"><b>'+esc(r.customer_name||"-")+'</b>'+
       '<span class="chipst">'+esc(r.app_name||"-")+'</span>'+monitoringStatusChip(r.status)+
+      (isInitial?'<span class="chipst wait">🌱 Tahap awal — belum drop/login</span>':"")+
       '<span style="flex:1"></span><small>'+esc(fmtWibDateTime(r.created_at))+'</small></div>'+
       '<small>WA '+esc(r.whatsapp||"-")+' · akun '+esc(r.account_id||"-")+' · beli '+esc(fmtWibDateTime(r.purchased_at))+'</small>'+
       '<div class="acts"><button class="btn btn-soft btn-sm" type="button" data-mdetail="'+esc(r.id)+'" aria-expanded="'+(open?"true":"false")+'">'+(open?"Tutup detail":"Lihat detail")+'</button>'+
@@ -3753,13 +3876,13 @@ function renderMonitoringAdmin(){
           '<div><small>Kontak cadangan</small>'+esc(r.backup_contact||"-")+'</div>'+
           '<div><small>Tanggal & jam pembelian</small>'+esc(fmtWibDateTime(r.purchased_at))+'</div>'+
           '<div><small>Aplikasi</small>'+esc(r.app_name||"-")+'</div>'+
-          '<div><small>Email / ID akun diterima</small>'+esc(r.account_id||"-")+'</div>'+
+          '<div><small>Email / ID akun diterima</small>'+esc(r.account_id||"belum diisi (tahap awal)")+'</div>'+
           '<div><small>Profil / PIN / slot</small>'+esc(r.profile_pin_slot||"-")+'</div>'+
           '<div><small>Durasi paket</small>'+esc(r.package_duration||"-")+'</div>'+
           '<div><small>Tipe device</small>'+esc(r.device_type||"-")+'</div>'+
           '<div><small>Lokasi login</small>'+esc((r.login_city||"-")+", "+(r.login_province||"-"))+'</div>'+
           '<div><small>Form terkirim</small>'+esc(fmtWibDateTime(r.created_at))+'</div>'+
-          '<div><small>Screenshot</small>'+esc(r.proof_file_name||"bukti login")+(r.proof_size_bytes?" · "+fmtBytes(r.proof_size_bytes):"")+'</div>'+
+          '<div><small>Screenshot</small>'+esc(r.proof_file_name||(isInitial?"belum ada (tahap awal)":"bukti login"))+(r.proof_size_bytes?" · "+fmtBytes(r.proof_size_bytes):"")+'</div>'+
         '</div>'+
         '<div class="proof-admin"><b>Screenshot bukti login</b><br>'+proofHtml+'</div>'+
         '<div class="acts"><label style="font-weight:900">Status garansi</label>'+
@@ -4913,6 +5036,9 @@ function monitoringSQL(){
 -- Pastikan Authentication > Providers > Email > Allow new users to
 -- sign up tetap MATI, supaya authenticated hanya akun Admin.
 -- Harga, katalog, config, dan secret tidak diubah patch ini.
+-- Tahap awal: habis bayar, sebelum akun di-drop, customer isi form
+-- dulu — account_id + screenshot boleh kosong (null). Garansi aktif
+-- setelah form dilengkapi screenshot login maks 1x24 jam.
 
 create extension if not exists pgcrypto;
 
@@ -4923,18 +5049,18 @@ create table if not exists public.monitoring_submissions (
   backup_contact text check (backup_contact is null or char_length(backup_contact) <= 160),
   purchased_at timestamptz not null check (purchased_at >= timestamptz '2020-01-01 00:00:00+00'),
   app_name text not null check (char_length(trim(app_name)) between 1 and 120),
-  account_id text not null check (char_length(trim(account_id)) between 3 and 160),
+  account_id text check (account_id is null or char_length(trim(account_id)) between 3 and 160),
   profile_pin_slot text check (profile_pin_slot is null or char_length(profile_pin_slot) <= 120),
   package_duration text not null check (char_length(trim(package_duration)) between 1 and 80),
   device_type text not null check (char_length(trim(device_type)) between 1 and 80),
   login_city text not null check (char_length(trim(login_city)) between 1 and 100),
   login_province text not null check (char_length(trim(login_province)) between 1 and 100),
-  proof_path text not null unique check (
-    proof_path ~ '^[0-9]{4}/[0-9]{2}/[0-9a-fA-F-]{36}\.(jpg|png|webp)$'
+  proof_path text unique check (
+    proof_path is null or proof_path ~ '^[0-9]{4}/[0-9]{2}/[0-9a-fA-F-]{36}\.(jpg|png|webp)$'
   ),
   proof_file_name text check (proof_file_name is null or char_length(proof_file_name) <= 160),
-  proof_mime_type text not null check (proof_mime_type in ('image/jpeg','image/png','image/webp')),
-  proof_size_bytes integer not null check (proof_size_bytes > 0 and proof_size_bytes <= 10485760),
+  proof_mime_type text check (proof_mime_type is null or proof_mime_type in ('image/jpeg','image/png','image/webp')),
+  proof_size_bytes integer check (proof_size_bytes is null or (proof_size_bytes > 0 and proof_size_bytes <= 10485760)),
   status text not null default 'menunggu'
     check (status in ('menunggu','aktif','ditolak')),
   admin_note text check (admin_note is null or char_length(admin_note) <= 2000),
@@ -4942,6 +5068,14 @@ create table if not exists public.monitoring_submissions (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Database yang sudah live: longgarkan not null buat form tahap awal
+-- (aman diulang; check constraint lama tetap lolos untuk nilai null).
+alter table public.monitoring_submissions
+  alter column account_id drop not null,
+  alter column proof_path drop not null,
+  alter column proof_mime_type drop not null,
+  alter column proof_size_bytes drop not null;
 
 create index if not exists idx_monitoring_status_created
   on public.monitoring_submissions (status, created_at desc);
@@ -6467,7 +6601,7 @@ else sbStatus("Mode demo lokal — isi anon key di Setup");
      target:function(){return document.querySelector("#cartSheet .pick-btn")||el("fPay")},
      wait:520},
     {title:"7. Isi Form Monitoring 🌱",
-     text:"Habis akunnya berhasil login, isi Form Monitoring ini + upload screenshot bukti login yang jelas, maksimal 1×24 jam setelah pembelian, biar garansinya aktif. Selesai deh, selamat jajan app premium di alorakaly ✿",
+     text:"Habis bayar, isi Form Monitoring dulu sebelum akun di-drop — ada tombolnya di tiap app, plan, dan keranjang, app + plan-nya keisi otomatis. Screenshot bukti login yang jelas dilengkapi setelah berhasil login, maksimal 1×24 jam setelah pembelian, biar garansinya aktif. Selesai deh, selamat jajan app premium di alorakaly ✿",
      setup:function(){closeSheets();showPage("monitoring",{force:true});
        var f=el("formMonitoring");if(f)f.scrollIntoView({block:"start"})},
      target:function(){return el("formMonitoringTitle")||el("formMonitoring")},noScroll:true}
