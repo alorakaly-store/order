@@ -332,7 +332,25 @@ b,strong,.var .vl,.field label{font-weight:700}
 .threadbtn .preview{display:block;color:var(--muted);font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .threadbtn.unread{border-color:var(--pink);background:#fff5fa}
 .threadbtn.unread .preview{color:var(--ink)}
+.threadbtn.archived{opacity:.78;background:#f7f3ff}
+.threadopen{display:block;width:100%;text-align:left;border:0;background:transparent;padding:0;font:inherit;color:inherit;cursor:pointer}
+.threadopen:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:12px}
+.threadacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;padding-top:11px;border-top:2px dashed var(--line)}
+.threadacts .btn{min-height:40px}
+.btn-danger-soft{background:#ffeef0;color:#c81e3a;border:2px solid #ffb3c8}
+.btn-danger{background:linear-gradient(90deg,#e63b5f,#c81e3a);color:#fff}
 #adminChatTitle{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;margin:14px 0 2px}
+.adminchat-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.adminchat-head .sp{flex:1}
+.adminchat-head .btn{min-height:40px}
+#threadConfirm{position:fixed;inset:0;z-index:95;background:rgba(43,33,64,.58);display:none;align-items:center;justify-content:center;padding:18px}
+#threadConfirm.open{display:flex}
+.threadconfirm-card{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:26px;box-shadow:0 24px 60px rgba(43,33,64,.4);width:min(430px,100%);padding:24px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.threadconfirm-card h3{font-family:"Baloo 2",sans-serif;font-size:21px;margin:0 0 8px}
+.threadconfirm-card p{color:var(--muted);font-weight:700;line-height:1.55;margin:0;white-space:pre-wrap;word-break:break-word}
+.threadconfirm-acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.threadconfirm-acts .btn{flex:1;min-height:48px}
+.threadconfirm-acts .btn[disabled]{opacity:.55;cursor:wait}
 #notifStatus{text-align:left;margin:8px 2px 0}
 #adminChatBody{max-height:380px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:14px;border:2px dashed var(--line);border-radius:18px;background:linear-gradient(170deg,#fff5fa,#f3efff);margin:12px 0}
 .setup ol{line-height:1.65;font-weight:700;color:var(--ink)}
@@ -1771,10 +1789,21 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
     </div>
 
     <div class="admincard" data-pane="chat" hidden>
-      <b style="font-family:'Baloo 2',sans-serif;font-size:18px">Inbox chat buyer 💬</b>
+      <div class="adminhead"><b style="font-family:'Baloo 2',sans-serif;font-size:18px">Inbox chat buyer 💬</b><span class="sp"></span>
+      <button class="btn btn-soft btn-sm" id="chatRefresh" type="button">↻ Refresh</button></div>
+      <p class="hint" style="text-align:left">Buat bersihin history tes pakai <b>🗑️ Hapus</b> — chat + semua pesannya hilang permanen. <b>📥 Arsipkan</b> cuma menyembunyikan chat dari inbox Aktif (bisa dibatalkan, dan chat muncul lagi sendiri kalau buyer kirim pesan baru).</p>
+      <div class="monitoring-filter" id="threadFilter" role="group" aria-label="Filter inbox chat">
+        <button type="button" data-tfilter="aktif" aria-pressed="true">Aktif</button>
+        <button type="button" data-tfilter="arsip" aria-pressed="false">📥 Arsip</button>
+        <button type="button" data-tfilter="semua" aria-pressed="false">Semua</button>
+      </div>
       <div id="threadList"></div>
       <div id="adminChatBox" hidden>
-        <div id="adminChatTitle"></div>
+        <div class="adminchat-head">
+          <div id="adminChatTitle"></div><span class="sp"></span>
+          <button class="btn btn-soft btn-sm" id="adminChatArchive" type="button">📥 Arsipkan</button>
+          <button class="btn btn-danger-soft btn-sm" id="adminChatDelete" type="button">🗑️ Hapus chat</button>
+        </div>
         <div id="adminChatBody"></div>
         <form class="chatfoot" id="adminChatForm" style="border:0;padding:0;background:transparent">
           <input id="adminChatInput" placeholder="Balas buyer…" autocomplete="off">
@@ -1850,7 +1879,7 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
       <textarea class="code" id="sqlOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="sqlOut">📋 Copy SQL</button>
       <h3>2b. SQL patch revisi (database live yang sudah jalan)</h3>
-      <p class="hint" style="text-align:left">Database alorakaly yang sudah live cukup jalankan patch kecil ini sekali di SQL Editor (aman diulang): nambah tanda <b>Instant</b> per plan, tabel <b>pendaftaran reseller</b> &amp; <b>claim garansi</b> (password claim cuma bisa dibaca admin), <b>nama buyer di chat</b> + <b>cuplikan pesan terakhir</b> buat Inbox, plus <b>tanda katalog</b>: plan bertanda 🔐/📧/📄 <code>is_instant</code>-nya dimatikan, catatan per produk disimpan di <code>products.fulfillment_note</code> (DazzCam: email customer + OTP admin), dan rekapan order dapat kolom <code>buyer_email</code> + <code>order_notes</code> biar email buyer &amp; tanda order ikut tercatat. Patch ini juga sudah termasuk <b>Form Monitoring &amp; Aktivasi Garansi</b> lengkap dengan bucket privat <code>monitoring-proofs</code> (detailnya ada di langkah 2c) dan <b>Kode Reseller Otomatis</b> <code>ALORA-RESS-001</code>, <code>002</code>, dst lewat RPC atomik khusus Admin (detailnya ada di langkah 2d). Form <b>Join Reseller</b> &amp; <b>Claim Garansi</b> bersifat insert-only buat publik (anon cuma boleh insert, tanpa select/returning; Admin login yang membaca/mengubah) — kalau notif pendaftaran masuk tapi daftar Admin kosong, upload <code>index.html</code> terbaru lalu jalankan patch ini lagi. Patch ini juga sudah termasuk <b>Pricelist Buyer</b> (langkah 2e) dan <b>Pricelist Reseller</b> (langkah 2f), tapi bagian harga reseller-nya terkunci: <b>buka dulu patch 2f pakai kode pembuka patch</b> (scroll ke langkah 2f, masukin kode, klik Buka) <b>sebelum</b> menyalin patch revisi ini — kalau disalin sebelum dibuka, bagian 11 cuma berisi komentar terkunci dan harga reseller tetap “Tanya Harga”. Alternatifnya jalankan patch 2f terpisah sesudah patch revisi ini. Config &amp; secret gak diubah. Langkah live: upload <code>index.html</code> terbaru, buka patch 2f, jalankan patch ini sekali, lalu refresh web buyer &amp; Admin. Biar judul notif ikut memuat nama buyer + cuplikan pesan, <b>deploy ulang Edge Function</b> di langkah 4 dan <b>upload ulang <code>firebase-messaging-sw.js</code></b> di langkah 5 setelah patch ini jalan.</p>
+      <p class="hint" style="text-align:left">Database alorakaly yang sudah live cukup jalankan patch kecil ini sekali di SQL Editor (aman diulang): nambah tanda <b>Instant</b> per plan, tabel <b>pendaftaran reseller</b> &amp; <b>claim garansi</b> (password claim cuma bisa dibaca admin), <b>nama buyer di chat</b> + <b>cuplikan pesan terakhir</b> buat Inbox, plus <b>tanda katalog</b>: plan bertanda 🔐/📧/📄 <code>is_instant</code>-nya dimatikan, catatan per produk disimpan di <code>products.fulfillment_note</code> (DazzCam: email customer + OTP admin), dan rekapan order dapat kolom <code>buyer_email</code> + <code>order_notes</code> biar email buyer &amp; tanda order ikut tercatat. Patch ini juga sudah termasuk <b>Form Monitoring &amp; Aktivasi Garansi</b> lengkap dengan bucket privat <code>monitoring-proofs</code> (detailnya ada di langkah 2c) dan <b>Kode Reseller Otomatis</b> <code>ALORA-RESS-001</code>, <code>002</code>, dst lewat RPC atomik khusus Admin (detailnya ada di langkah 2d). Form <b>Join Reseller</b> &amp; <b>Claim Garansi</b> bersifat insert-only buat publik (anon cuma boleh insert, tanpa select/returning; Admin login yang membaca/mengubah) — kalau notif pendaftaran masuk tapi daftar Admin kosong, upload <code>index.html</code> terbaru lalu jalankan patch ini lagi. Patch ini juga sudah termasuk <b>Pricelist Buyer</b> (langkah 2e) dan <b>Pricelist Reseller</b> (langkah 2f), tapi bagian harga reseller-nya terkunci: <b>buka dulu patch 2f pakai kode pembuka patch</b> (scroll ke langkah 2f, masukin kode, klik Buka) <b>sebelum</b> menyalin patch revisi ini — kalau disalin sebelum dibuka, bagian 11 cuma berisi komentar terkunci dan harga reseller tetap “Tanya Harga”. Alternatifnya jalankan patch 2f terpisah sesudah patch revisi ini. Patch ini juga sudah termasuk <b>Hapus + Arsip Chat Buyer</b> (langkah 2g): kolom <code>archived_at</code> + hak delete chat khusus Admin login, biar history tes bisa dibersihkan dari inbox. Config &amp; secret gak diubah. Langkah live: upload <code>index.html</code> terbaru, buka patch 2f, jalankan patch ini sekali, lalu refresh web buyer &amp; Admin. Biar judul notif ikut memuat nama buyer + cuplikan pesan, <b>deploy ulang Edge Function</b> di langkah 4 dan <b>upload ulang <code>firebase-messaging-sw.js</code></b> di langkah 5 setelah patch ini jalan.</p>
       <textarea class="code" id="patchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="patchOut">📋 Copy SQL Patch Revisi</button>
       <h3>2c. SQL patch Form Monitoring &amp; Aktivasi Garansi</h3>
@@ -1872,6 +1901,10 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
       <p class="hint" style="text-align:left">Harga reseller di patch ini terenkripsi dan hanya terbuka dengan kode pembuka patch dari WIbuyyyy, biar tidak kebaca publik dari source web. Masukin kodenya, klik Buka, baru copy SQL-nya ke Supabase SQL Editor.</p>
       <textarea class="code" id="ressPatchOut" readonly></textarea>
       <button class="btn btn-soft btn-sm" type="button" data-copy="ressPatchOut">📋 Copy SQL Patch Pricelist Reseller</button>
+      <h3>2g. SQL patch Hapus + Arsip Chat Buyer</h3>
+      <p class="hint" style="text-align:left">Jalankan patch ini <b>sekali</b> di Supabase → SQL Editor (idempotent, aman diulang) biar tombol <b>📥 Arsipkan / Batal arsip</b> dan <b>🗑️ Hapus</b> di Admin &gt; Chat Buyer jalan penuh di database live. Patch menambah kolom <code>archived_at</code> di <code>chat_threads</code>, memastikan hanya Admin login (authenticated) yang bisa select/insert/update/<b>delete</b> <code>chat_threads</code> + <code>chat_messages</code> (anon/publik tidak dapat akses tabel chat sama sekali; buyer tetap lewat RPC token), dan chat yang diarsipkan otomatis muncul lagi di inbox Aktif kalau buyer kirim pesan baru. Hapus chat bersifat permanen dan ikut menghapus semua pesannya (cascade) — cocok buat bersihin history tes. Harga, katalog, config, dan secret tidak diubah. Setelah SQL sukses, upload <code>index.html</code> terbaru, refresh Admin, lalu tes: arsipkan satu chat tes (pindah ke filter Arsip), batalkan arsipnya, lalu hapus satu chat tes dan pastikan hilang dari inbox.</p>
+      <textarea class="code" id="chatPatchOut" readonly></textarea>
+      <button class="btn btn-soft btn-sm" type="button" data-copy="chatPatchOut">📋 Copy SQL Patch Hapus + Arsip Chat</button>
       <h3>3. Notif admin Firebase (FCM)</h3>
       <ol>
         <li>Firebase Console → buat project → <b>Add app → Web</b> → copy <code>firebaseConfig</code> (JSON) ke kolom bawah. Buat permanen tempel ke <code>FIREBASE_CONFIG</code> di CONFIG file.</li>
@@ -1901,6 +1934,17 @@ body.floatcart-on .wrap{padding-bottom:calc(var(--nav-h,76px) + 112px + max(env(
 
 
 <div class="overlay" id="overlay"></div>
+
+<div id="threadConfirm" role="dialog" aria-modal="true" aria-labelledby="threadConfirmTitle" aria-hidden="true">
+  <div class="threadconfirm-card">
+    <h3 id="threadConfirmTitle">Hapus chat ini?</h3>
+    <p id="threadConfirmText"></p>
+    <div class="threadconfirm-acts">
+      <button class="btn btn-soft" id="threadConfirmCancel" type="button">Batal</button>
+      <button class="btn btn-danger" id="threadConfirmYes" type="button">Ya, hapus permanen</button>
+    </div>
+  </div>
+</div>
 
 <section class="sheet" id="cartSheet" aria-label="Keranjang">
   <button class="x" data-close type="button" aria-label="Tutup">✕</button>
@@ -4310,6 +4354,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#aTabs button"),function
   b.onclick=function(){
     Array.prototype.forEach.call(document.querySelectorAll("#aTabs button"),function(x){x.classList.toggle("on",x===b)});
     Array.prototype.forEach.call(document.querySelectorAll("[data-pane]"),function(p){p.hidden=p.dataset.pane!==b.dataset.tab});
+    if(b.dataset.tab==="chat")renderThreads();
     if(b.dataset.tab==="monitoring")renderMonitoringAdmin();
     if(b.dataset.tab==="kode")renderCodes();
     if(b.dataset.tab==="join")renderApplications();
@@ -4355,6 +4400,9 @@ function loadAdminData(){
 function refreshAdmin(){
   if(!adminUser)return;
   loadAdminData().then(function(){
+    /* thread yang sedang dibuka sudah dihapus (perangkat Admin lain):
+       tutup ruang chatnya biar tidak membalas thread yang sudah hilang */
+    if(adminThreadId&&SB&&!demoAdmin&&!threadById(adminThreadId)){adminThreadId=null;$("adminChatBox").hidden=true}
     renderStats();renderOrders();renderThreads();renderCodes();renderApplications();renderClaims();renderMonitoringAdmin();
     if(adminThreadId)renderAdminMessages();
   });
@@ -4374,6 +4422,7 @@ function subscribeAdmin(){
         notify("💬 "+who+": "+previewText(p.new.body,80),"receive");
       }
     })
+    .on("postgres_changes",{event:"*",schema:"public",table:"chat_threads"},function(){if(adminUser)refreshAdmin()})
     .on("postgres_changes",{event:"INSERT",schema:"public",table:"reseller_applications"},function(){if(!adminUser)return;refreshAdmin();notify("🍡 Pendaftaran reseller baru","receive")})
     .on("postgres_changes",{event:"INSERT",schema:"public",table:"warranty_claims"},function(){if(!adminUser)return;refreshAdmin();notify("🛠️ Claim garansi baru","receive")})
     .on("postgres_changes",{event:"INSERT",schema:"public",table:"monitoring_submissions"},function(p){if(!adminUser)return;refreshAdmin();notify("🌱 Form monitoring baru — "+((p.new&&p.new.customer_name)||"customer")+" · "+((p.new&&p.new.app_name)||"app"),"receive")})
@@ -4385,7 +4434,7 @@ function renderStats(){
   $("stToday").textContent=DB.orders.filter(function(o){return new Date(o.created_at).toDateString()===today}).length;
   $("stOmzet").textContent=rp(DB.orders.filter(function(o){return o.status==="paid"||o.status==="done"}).reduce(function(a,o){return a+(o.total||0)},0));
   $("stPending").textContent=DB.orders.filter(function(o){return o.status==="proses"}).length;
-  var unreadTotal=DB.threads.reduce(function(a,t){return a+(t.unread_admin||0)},0);
+  var unreadTotal=DB.threads.reduce(function(a,t){return a+(t.archived_at?0:(t.unread_admin||0))},0);
   $("stChat").textContent=unreadTotal;
   var nab=$("navAdminBadge");
   if(nab){nab.hidden=!adminUser||unreadTotal<=0;nab.textContent=unreadTotal>99?"99+":String(unreadTotal)}
@@ -4442,29 +4491,175 @@ $("csvBtn").onclick=function(){
   toast("Rekapan CSV terunduh ⬇️");
 };
 
-/* chat admin */
+/* chat admin: inbox + arsip + hapus permanen (history tes) */
+var threadFilter="aktif";
+var pendingThreadAction=null;
+function threadById(id){return DB.threads.filter(function(x){return x.id===id})[0]}
+function isArchivedThread(t){return !!(t&&t.archived_at)}
+function syncThreadFilterUI(){
+  var aktif=DB.threads.filter(function(t){return !isArchivedThread(t)}).length;
+  var arsip=DB.threads.length-aktif;
+  var labels={aktif:"Aktif ("+aktif+")",arsip:"📥 Arsip ("+arsip+")",semua:"Semua ("+DB.threads.length+")"};
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tfilter]"),function(b){
+    b.setAttribute("aria-pressed",b.dataset.tfilter===threadFilter?"true":"false");
+    if(labels[b.dataset.tfilter])b.textContent=labels[b.dataset.tfilter];
+  });
+}
+function syncAdminChatActions(){
+  var t=threadById(adminThreadId);
+  var a=$("adminChatArchive"),d=$("adminChatDelete");
+  if(a){a.hidden=!t;a.textContent=isArchivedThread(t)?"↩️ Batal arsip":"📥 Arsipkan"}
+  if(d)d.hidden=!t;
+}
 function renderThreads(){
-  $("threadList").innerHTML=DB.threads.length?DB.threads.map(function(t){
+  syncThreadFilterUI();
+  var list=DB.threads.filter(function(t){
+    if(threadFilter==="arsip")return isArchivedThread(t);
+    if(threadFilter==="semua")return true;
+    return !isArchivedThread(t);
+  });
+  var emptyMsg=!DB.threads.length?"Belum ada chat buyer masuk 💬"
+    :threadFilter==="arsip"?"Belum ada chat yang diarsipkan 📥"
+    :"Inbox Aktif kosong 🎉 Chat yang diarsipkan ada di filter 📥 Arsip yaa.";
+  $("threadList").innerHTML=list.length?list.map(function(t){
     var last=t._preview||t.last_message_preview||"";
     if(!last&&t.messages&&t.messages.length)last=t.messages[t.messages.length-1].body;
     var sender=t._previewSender||(t.messages&&t.messages.length?t.messages[t.messages.length-1].sender:"");
     var preview=last?((sender==="admin"?"Kamu: ":"")+previewText(last,90)):"Belum ada pesan";
-    return '<button type="button" class="threadbtn'+(t.id===adminThreadId?" on":"")+(t.unread_admin?" unread":"")+'" data-thread="'+esc(t.id)+'">'+
+    var archived=isArchivedThread(t);
+    return '<div class="threadbtn'+(t.id===adminThreadId?" on":"")+(t.unread_admin&&!archived?" unread":"")+(archived?" archived":"")+'">'+
+      '<button type="button" class="threadopen" data-thread="'+esc(t.id)+'" aria-label="Buka chat '+esc(threadDisplayName(t))+'">'+
       '<span class="trow"><b>'+esc(threadDisplayName(t))+'</b>'+
+      (archived?' <span class="chipst">📥 Arsip</span>':"")+
       (t.unread_admin?' <span class="chipst no">'+t.unread_admin+' baru</span>':"")+
       '<span class="ttime">'+fmtTime(t.last_message_at)+'</span></span>'+
-      '<span class="preview">'+esc(preview)+'</span></button>';
-  }).join(""):'<p class="empty">Belum ada chat buyer masuk 💬</p>';
+      '<span class="preview">'+esc(preview)+'</span></button>'+
+      '<div class="threadacts">'+
+      '<button type="button" class="btn btn-soft btn-sm" data-thread-archive="'+esc(t.id)+'">'+(archived?"↩️ Batal arsip":"📥 Arsipkan")+'</button>'+
+      '<button type="button" class="btn btn-danger-soft btn-sm" data-thread-delete="'+esc(t.id)+'">🗑️ Hapus</button>'+
+      '</div></div>';
+  }).join(""):'<p class="empty">'+emptyMsg+'</p>';
   Array.prototype.forEach.call(document.querySelectorAll("[data-thread]"),function(b){
     b.onclick=function(){adminThreadId=b.dataset.thread;renderThreads();renderAdminMessages()};
   });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-thread-archive]"),function(b){
+    b.onclick=function(){
+      var t=threadById(b.dataset.threadArchive);
+      askThreadAction(isArchivedThread(t)?"unarchive":"archive",b.dataset.threadArchive);
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-thread-delete]"),function(b){
+    b.onclick=function(){askThreadAction("delete",b.dataset.threadDelete)};
+  });
+  syncAdminChatActions();
 }
+function askThreadAction(kind,id){
+  var t=threadById(id);
+  if(!t)return;
+  var name=threadDisplayName(t);
+  pendingThreadAction={kind:kind,id:id};
+  var title=$("threadConfirmTitle"),text=$("threadConfirmText"),yes=$("threadConfirmYes");
+  if(kind==="delete"){
+    title.textContent="🗑️ Hapus chat "+name+"?";
+    text.textContent="Chat ini dan semua pesannya hilang permanen dari inbox Admin dan tidak bisa dibatalkan. Rekapan order, form monitoring, dan claim garansi tidak ikut terhapus. Buat bersihin history tes, ini yang dipakai yaa.";
+    yes.textContent="Ya, hapus permanen";yes.className="btn btn-danger";
+  }else if(kind==="archive"){
+    title.textContent="📥 Arsipkan chat "+name+"?";
+    text.textContent="Chat pindah ke filter Arsip dan hilang dari inbox Aktif. Isi chat tetap tersimpan, arsip bisa dibatalkan kapan saja, dan chat muncul lagi sendiri kalau buyer kirim pesan baru.";
+    yes.textContent="Ya, arsipkan";yes.className="btn btn-pink";
+  }else{
+    title.textContent="↩️ Batalkan arsip chat "+name+"?";
+    text.textContent="Chat balik tampil di inbox Aktif yaa.";
+    yes.textContent="Ya, tampilkan lagi";yes.className="btn btn-pink";
+  }
+  yes.disabled=false;
+  var dlg=$("threadConfirm");
+  dlg.classList.add("open");dlg.setAttribute("aria-hidden","false");
+  $("threadConfirmCancel").focus();
+}
+function closeThreadConfirm(){
+  pendingThreadAction=null;
+  var dlg=$("threadConfirm");
+  dlg.classList.remove("open");dlg.setAttribute("aria-hidden","true");
+  $("threadConfirmYes").disabled=false;
+}
+function threadActionFail(kind,error){
+  var msg=(error&&error.message)||String(error||"");
+  var yes=$("threadConfirmYes");
+  yes.disabled=false;
+  yes.textContent=kind==="delete"?"Ya, hapus permanen":kind==="archive"?"Ya, arsipkan":"Ya, tampilkan lagi";
+  if(/archived_at|does not exist|schema cache/i.test(msg)){
+    toast("Belum bisa jalan — jalankan SQL patch 2g Hapus + Arsip Chat di Setup Backend dulu yaa");
+  }else if(/permission|row-level|policy|baris tidak berubah/i.test(msg)){
+    toast("Ditolak database — jalankan SQL patch 2g Hapus + Arsip Chat di Setup Backend dulu yaa");
+  }else{
+    toast("Gagal: "+msg);
+  }
+  sfx("fail");
+}
+function doThreadAction(){
+  if(!pendingThreadAction)return;
+  var kind=pendingThreadAction.kind,id=pendingThreadAction.id;
+  var t=threadById(id);
+  var name=t?threadDisplayName(t):"buyer";
+  var yes=$("threadConfirmYes");
+  yes.disabled=true;yes.textContent="Memproses…";
+  function done(){
+    closeThreadConfirm();
+    if(kind==="delete"){
+      DB.threads=DB.threads.filter(function(x){return x.id!==id});
+      if(adminThreadId===id){adminThreadId=null;$("adminChatBox").hidden=true}
+      if(visitorThread&&visitorThread.id===id){visitorThread=null;visitorSeen={}}
+      toast("Chat "+name+" sudah dihapus permanen 🗑️✓");
+    }else if(kind==="archive"){
+      if(t&&!t.archived_at)t.archived_at=new Date().toISOString();
+      if(adminThreadId===id&&threadFilter==="aktif"){adminThreadId=null;$("adminChatBox").hidden=true}
+      toast("Chat "+name+" diarsipkan 📥 Lihat di filter Arsip yaa");
+    }else{
+      if(t)t.archived_at=null;
+      if(adminThreadId===id&&threadFilter==="arsip"){adminThreadId=null;$("adminChatBox").hidden=true}
+      toast("Chat "+name+" balik ke inbox Aktif ↩️✓");
+    }
+    sfx("success");
+    renderStats();renderThreads();
+    if(adminThreadId)renderAdminMessages();
+  }
+  if(SB&&!demoAdmin){
+    var q=kind==="delete"
+      ?SB.from("chat_threads").delete().eq("id",id).select("id")
+      :SB.from("chat_threads").update({archived_at:kind==="archive"?new Date().toISOString():null}).eq("id",id).select("id,archived_at");
+    q.then(function(r){
+      if(r.error){threadActionFail(kind,r.error);return}
+      if(!r.data||!r.data.length){threadActionFail(kind,new Error("permission: baris tidak berubah"));return}
+      if(kind!=="delete"&&t)t.archived_at=r.data[0].archived_at;
+      done();
+    }).catch(function(e){threadActionFail(kind,e)});
+  }else{
+    done();
+  }
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-tfilter]"),function(b){
+  b.onclick=function(){threadFilter=b.dataset.tfilter;renderThreads()};
+});
+$("chatRefresh").onclick=function(){refreshAdmin();toast("Inbox chat di-refresh ↻")};
+$("adminChatArchive").onclick=function(){
+  var t=threadById(adminThreadId);
+  if(t)askThreadAction(isArchivedThread(t)?"unarchive":"archive",adminThreadId);
+};
+$("adminChatDelete").onclick=function(){if(adminThreadId)askThreadAction("delete",adminThreadId)};
+$("threadConfirmCancel").onclick=closeThreadConfirm;
+$("threadConfirmYes").onclick=doThreadAction;
+$("threadConfirm").addEventListener("click",function(e){if(e.target===this)closeThreadConfirm()});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("threadConfirm").classList.contains("open"))closeThreadConfirm();
+});
 function renderAdminMessages(){
   var box=$("adminChatBox"),body=$("adminChatBody");
   box.hidden=false;
   var t=DB.threads.filter(function(x){return x.id===adminThreadId})[0];
   var titleEl=$("adminChatTitle");
-  if(titleEl)titleEl.textContent=t?("Chat dengan "+threadDisplayName(t)):"";
+  if(titleEl)titleEl.textContent=t?("Chat dengan "+threadDisplayName(t)+(isArchivedThread(t)?" · 📥 Arsip":"")):"";
+  syncAdminChatActions();
   function paint(msgs){
     body.innerHTML="";
     msgs.forEach(function(m){
@@ -5092,6 +5287,82 @@ function sqlEsc(s){return String(s).replace(/'/g,"''")}
    textarea patch monitoring tersendiri. Idempotent: aman dijalankan ulang.
    Model admin sama seperti panel lain: hanya akun Supabase Auth yang
    dibuat admin dan pendaftaran publik dimatikan. */
+/* SQL Hapus + Arsip Chat Buyer dipakai di SQL lengkap, SQL patch
+   revisi, dan textarea patch 2g tersendiri. Idempotent.
+   Hapus thread ikut menghapus pesannya (on delete cascade di
+   chat_messages.thread_id). Hanya Admin login yang dapat akses
+   tabel chat; buyer tetap lewat RPC token. */
+function chatArchiveSQL(){
+  return String.raw`-- ===== PATCH HAPUS + ARSIP CHAT BUYER ALORAKALY =====
+-- Jalankan SEKALI di Supabase > SQL Editor (idempotent, aman diulang).
+-- Admin > Chat Buyer dapat tombol Arsipkan / Batal arsip + Hapus
+-- permanen per thread (inbox dan ruang chat), buat bersihin history
+-- tes. Hapus thread ikut menghapus semua pesannya (cascade).
+-- Hanya Admin login (authenticated) yang bisa select/insert/update/
+-- delete chat_threads + chat_messages. Anon/publik TIDAK dapat akses
+-- tabel chat sama sekali; buyer tetap lewat RPC token
+-- (create_chat_thread / send_visitor_message / get_visitor_messages).
+-- Chat yang diarsipkan otomatis muncul lagi di inbox Aktif kalau
+-- buyer kirim pesan baru. Rekapan order, monitoring, dan claim
+-- garansi tidak disentuh. Harga, katalog, config, secret tidak diubah.
+-- Pastikan Authentication > Providers > Email > Allow new users to
+-- sign up tetap MATI, supaya authenticated hanya akun Admin.
+
+-- 1) kolom arsip per thread (null = aktif, terisi = diarsipkan)
+alter table public.chat_threads add column if not exists archived_at timestamptz;
+create index if not exists idx_chat_threads_archived
+  on public.chat_threads (archived_at, last_message_at desc);
+
+-- 2) RLS: hanya Admin login, semua operasi termasuk DELETE
+alter table public.chat_threads enable row level security;
+alter table public.chat_messages enable row level security;
+drop policy if exists p_admin_threads on public.chat_threads;
+create policy p_admin_threads on public.chat_threads
+  for all to authenticated using (true) with check (true);
+drop policy if exists p_admin_messages on public.chat_messages;
+create policy p_admin_messages on public.chat_messages
+  for all to authenticated using (true) with check (true);
+
+-- 3) grant tabel: anon dicabut total, Admin dapat delete,
+--    service_role (Edge Function notif) tetap penuh
+revoke all on table public.chat_threads from public, anon, authenticated;
+revoke all on table public.chat_messages from public, anon, authenticated;
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on table public.chat_threads to authenticated;
+grant select, insert, update, delete on table public.chat_messages to authenticated;
+grant all on table public.chat_threads to service_role;
+grant all on table public.chat_messages to service_role;
+
+-- 4) pesan baru dari buyer: update cuplikan inbox + batalkan arsip
+--    otomatis (balasan Admin tidak membatalkan arsip)
+create or replace function public.touch_thread() returns trigger
+language plpgsql security definer set search_path=public as $$
+begin
+  update public.chat_threads
+     set last_message_at = new.created_at,
+         last_message_preview = left(new.body, 160),
+         archived_at = case when new.sender = 'visitor' then null else archived_at end
+   where id = new.thread_id;
+  return new;
+end $$;
+drop trigger if exists trg_touch_thread on public.chat_messages;
+create trigger trg_touch_thread after insert on public.chat_messages
+  for each row execute function public.touch_thread();
+
+-- 5) realtime panel admin (arsip/hapus dari perangkat Admin lain
+--    langsung kelihatan tanpa refresh manual)
+do $$ begin
+  alter publication supabase_realtime add table public.chat_threads;
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter publication supabase_realtime add table public.chat_messages;
+exception when duplicate_object then null; end $$;
+
+-- cek hasil (opsional):
+-- select count(*) filter (where archived_at is null) as aktif,
+--        count(*) filter (where archived_at is not null) as arsip
+--   from public.chat_threads;`;
+}
 function monitoringSQL(){
   return String.raw`-- ===== PATCH FORM MONITORING & AKTIVASI GARANSI ALORAKALY =====
 -- Jalankan di Supabase > SQL Editor (idempotent, aman diulang).
@@ -5777,7 +6048,7 @@ function buildSQL(){
 "  visitor_name text default 'Buyer',",
 "  visitor_token uuid unique default gen_random_uuid(),",
 "  unread_admin int default 0, last_message_at timestamptz default now(),",
-"  last_message_preview text,",
+"  last_message_preview text, archived_at timestamptz,",
 "  created_at timestamptz default now());",
 "create table if not exists public.chat_messages (",
 "  id uuid primary key default gen_random_uuid(),",
@@ -5925,7 +6196,8 @@ function buildSQL(){
 "begin",
 "  update public.chat_threads",
 "     set last_message_at = new.created_at,",
-"         last_message_preview = left(new.body, 160)",
+"         last_message_preview = left(new.body, 160),",
+"         archived_at = case when new.sender = 'visitor' then null else archived_at end",
 "   where id = new.thread_id;",
 "  return new;",
 "end $$;",
@@ -5953,6 +6225,8 @@ function buildSQL(){
 monitoringSQL(),
 "",
 autoCodeSQL(),
+"",
+chatArchiveSQL(),
 "",
 "-- ===== seed katalog reseller alorakaly (harga & stok diisi dari panel admin) =====",
 seed,
@@ -6329,7 +6603,11 @@ buyerCatalogSQL(),
 "",
 "-- 11) Pricelist Reseller Laura/Padlet (130 plan reseller_price keisi;",
 "--     harga buyer/stok/kode/order tidak dihapus)",
-resellerCatalogSQL()
+resellerCatalogSQL(),
+"",
+"-- 12) Hapus + Arsip Chat Buyer (archived_at + delete khusus Admin;",
+"--     buat bersihin history tes dari inbox)",
+chatArchiveSQL()
   ].join("\n");
 }
 function buildSetup(){
@@ -6339,6 +6617,7 @@ function buildSetup(){
   if($("autoCodePatchOut"))$("autoCodePatchOut").value=autoCodeSQL();
   if($("buyerPatchOut"))$("buyerPatchOut").value=buyerCatalogSQL();
   if($("ressPatchOut"))$("ressPatchOut").value=resellerCatalogSQL();
+  if($("chatPatchOut"))$("chatPatchOut").value=chatArchiveSQL();
   var unlockBtn=$("ressPatchUnlock");
   if(unlockBtn&&!unlockBtn.dataset.bound){
     unlockBtn.dataset.bound="1";
